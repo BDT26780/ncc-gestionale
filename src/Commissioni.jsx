@@ -8,7 +8,7 @@ const ordina=a=>[...a].sort((x,y)=>((x.data||"")+(x.ora||"")).localeCompare((y.d
 const METODI_RIC=[["contanti","Contanti"],["paypal","PayPal"],["altro","Altro"]];
 
 function Box({on,parz}){
-  return <span style={{width:22,height:22,flex:"none",boxSizing:"border-box",borderRadius:7,border:on?"none":"2px solid "+(parz?"#d6b46a":"#5a564e"),background:on?"#d6b46a":"transparent",color:"#0e0b08",fontSize:14,fontWeight:800,display:"flex",alignItems:"center",justifyContent:"center"}}>{on?"✓":(parz?"–":"")}</span>;
+  return <span style={{width:22,height:22,flex:"none",boxSizing:"border-box",borderRadius:7,border:on?"none":"2px solid "+(parz?"#f0cc7c":"#5a564e"),background:on?"#f0cc7c":"transparent",color:"#0e0b08",fontSize:14,fontWeight:800,display:"flex",alignItems:"center",justifyContent:"center"}}>{on?"✓":(parz?"–":"")}</span>;
 }
 
 function Commissioni({servizi,setServizi,clienti,driver}){
@@ -70,16 +70,16 @@ function Commissioni({servizi,setServizi,clienti,driver}){
   };
 
   const T=ric?{tot:"Ti devono i collaboratori",col:"#7fc99a",da:"Da ricevere",vuoto:"Nessuno ti deve commissioni",vuotoSt:"Nessuna commissione incassata negli ultimi 13 mesi",hint:"Tocca le commissioni che ti hanno pagato",az:"Segna incassate",fatte:["commissione incassata","commissioni incassate"],tit:"Da pagare"}
-             :{tot:"Da corrispondere ai committenti",col:"#d6b46a",da:"Da pagare",vuoto:"Nessuna commissione da pagare",vuotoSt:"Nessuna commissione corrisposta negli ultimi 13 mesi",hint:"Tocca le commissioni da segnare come corrisposte",az:"Segna corrisposte",fatte:["commissione corrisposta","commissioni corrisposte"],tit:"Da pagare"};
+             :{tot:"Da corrispondere ai committenti",col:"#f0cc7c",da:"Da pagare",vuoto:"Nessuna commissione da pagare",vuotoSt:"Nessuna commissione corrisposta negli ultimi 13 mesi",hint:"Tocca le commissioni da segnare come corrisposte",az:"Segna corrisposte",fatte:["commissione corrisposta","commissioni corrisposte"],tit:"Da pagare"};
 
   const pill=(id,l,c)=><button onClick={()=>{setLato(id);setTab("da");setSel({});setSelS({});}} style={{flex:1,height:38,borderRadius:19,cursor:"pointer",fontSize:14,fontWeight:600,border:"1px solid "+(lato===id?c+"88":"#2e271e"),background:lato===id?c+"22":"transparent",color:lato===id?c:"#a39a8a"}}>{l}</button>;
-  const segBtn=(id,l)=><button onClick={()=>{setTab(id);setSel({});}} style={{flex:1,height:38,border:"none",borderRadius:8,cursor:"pointer",fontSize:14,fontWeight:600,background:tab===id?"#d6b46a22":"transparent",color:tab===id?"#d6b46a":"#a39a8a"}}>{l}</button>;
+  const segBtn=(id,l)=><button onClick={()=>{setTab(id);setSel({});}} style={{flex:1,height:38,border:"none",borderRadius:8,cursor:"pointer",fontSize:14,fontWeight:600,background:tab===id?"#f0cc7c22":"transparent",color:tab===id?"#f0cc7c":"#a39a8a"}}>{l}</button>;
   const freccia=aperto=><span style={{color:"#a39a8a",display:"inline-block",transform:aperto?"rotate(90deg)":"none",transition:"transform 200ms ease",width:14}}>›</span>;
   const rigaBtn={width:"100%",display:"flex",alignItems:"center",gap:12,padding:"10px 12px",border:"none",borderTop:"1px solid #2e271e",color:"#f2efe8",cursor:"pointer",textAlign:"left",fontFamily:"inherit"};
   const nomeMet=k=>(METODI_RIC.find(x=>x[0]===k)||[k,k])[1];
 
   return <div style={{paddingBottom:selIds.length?110:20}}>
-    <div style={{display:"flex",gap:8,marginBottom:12}}>{pill("pag","Ai committenti","#d6b46a")}{pill("ric","Dai collaboratori","#7fc99a")}</div>
+    <div style={{display:"flex",gap:8,marginBottom:12}}>{pill("pag","Ai committenti","#f0cc7c")}{pill("ric","Dai collaboratori","#7fc99a")}</div>
     <div style={{...S.card,padding:"14px 16px"}}>
       <div style={S.lbl}>{T.tot}</div>
       <div style={{fontFamily:"Georgia,serif",color:T.col,fontSize:30,fontWeight:700}}>{fmt(somma(da))}</div>
@@ -92,10 +92,10 @@ function Commissioni({servizi,setServizi,clienti,driver}){
       {gruppi.map(g=>{const tutti=g.rr.every(s=>sel[s.id]);const alcuni=g.rr.some(s=>sel[s.id]);return <div key={g.id} style={{...S.card,padding:0,overflow:"hidden",marginBottom:12}}>
         <button onClick={()=>toggleG(g)} style={{...rigaBtn,borderTop:"none",background:"none",padding:"12px 14px"}}>
           <Box on={tutti} parz={alcuni&&!tutti}/>
-          <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:16,fontWeight:700,color:"#d6b46a"}}>{g.nome}</span><span style={{fontSize:12,color:"#a39a8a"}}>{g.rr.length} {g.rr.length===1?"commissione":"commissioni"}</span></span>
+          <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:16,fontWeight:700,color:"#f0cc7c"}}>{g.nome}</span><span style={{fontSize:12,color:"#a39a8a"}}>{g.rr.length} {g.rr.length===1?"commissione":"commissioni"}</span></span>
           <span style={{fontSize:16,fontWeight:700,color:T.col}}>{fmt(somma(g.rr))}</span>
         </button>
-        {g.rr.map(s=><button key={s.id} onClick={()=>toggle(s.id)} style={{...rigaBtn,background:sel[s.id]?"#d6b46a1f":"none"}}>
+        {g.rr.map(s=><button key={s.id} onClick={()=>toggle(s.id)} style={{...rigaBtn,background:sel[s.id]?"#f0cc7c1f":"none"}}>
           <Box on={!!sel[s.id]}/>
           <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:14}}>{l1(s)}</span><span style={{display:"block",fontSize:12,color:"#a39a8a",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{l2(s)}</span></span>
           <span style={{fontSize:14,fontWeight:600}}>{fmt(val(s))}</span>
@@ -116,7 +116,7 @@ function Commissioni({servizi,setServizi,clienti,driver}){
         {apM[km]&&<div style={{padding:"0 10px 10px"}}>{M.pag.map(P=><div key={P.k} style={{marginTop:8,borderRadius:10,background:"#201a14",border:"1px solid #2e271e",overflow:"hidden"}}>
           <button onClick={()=>setApP(p=>({...p,[P.k]:!p[P.k]}))} style={{...rigaBtn,borderTop:"none",background:"none"}}>
             {freccia(apP[P.k])}
-            <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:15,fontWeight:600,color:"#d6b46a"}}>{nomeGruppo(P.gid)}</span><span style={{fontSize:12,color:"#a39a8a"}}>{P.rr.length} {P.rr.length===1?T.fatte[0]:T.fatte[1]} il {fmtD(P.d)}{ric&&P.mt?" · "+nomeMet(P.mt):""}</span></span>
+            <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:15,fontWeight:600,color:"#f0cc7c"}}>{nomeGruppo(P.gid)}</span><span style={{fontSize:12,color:"#a39a8a"}}>{P.rr.length} {P.rr.length===1?T.fatte[0]:T.fatte[1]} il {fmtD(P.d)}{ric&&P.mt?" · "+nomeMet(P.mt):""}</span></span>
             <span style={{fontSize:15,fontWeight:700,color:"#7fc99a"}}>{fmt(somma(P.rr))}</span>
           </button>
           {apP[P.k]&&<>
@@ -145,7 +145,7 @@ function Commissioni({servizi,setServizi,clienti,driver}){
       {ric&&<>
         <div style={S.lbl}>Come ti hanno pagato</div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:6,marginBottom:14}}>
-          {METODI_RIC.map(([k,l])=><button key={k} onClick={()=>setMetodo(k)} style={{height:44,borderRadius:10,cursor:"pointer",fontSize:13,fontWeight:600,border:"1px solid "+(metodo===k?"#d6b46a88":"#3a3226"),background:metodo===k?"#d6b46a22":"transparent",color:metodo===k?"#d6b46a":"#a39a8a"}}>{l}</button>)}
+          {METODI_RIC.map(([k,l])=><button key={k} onClick={()=>setMetodo(k)} style={{height:44,borderRadius:10,cursor:"pointer",fontSize:13,fontWeight:600,border:"1px solid "+(metodo===k?"#f0cc7c88":"#3a3226"),background:metodo===k?"#f0cc7c22":"transparent",color:metodo===k?"#f0cc7c":"#a39a8a"}}>{l}</button>)}
         </div>
       </>}
       <div style={S.lbl}>Data del pagamento</div>

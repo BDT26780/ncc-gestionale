@@ -28,7 +28,7 @@ function Driver({driver,setDriver}){
       <div style={{display:"flex",justifyContent:"space-between"}}>
         <div>
           <div style={{color:"#f2efe8",fontWeight:600}}>{d.nome}</div>
-          {d.tipo==="esterno"&&(d.azienda||d.piva)&&<div style={{color:"#d6b46a",fontSize:12}}>{[d.azienda,d.piva&&"P.IVA "+d.piva,d.licenza&&"Lic. "+d.licenza].filter(Boolean).join(" · ")}</div>}
+          {d.tipo==="esterno"&&(d.azienda||d.piva)&&<div style={{color:"#f0cc7c",fontSize:12}}>{[d.azienda,d.piva&&"P.IVA "+d.piva,d.licenza&&"Lic. "+d.licenza].filter(Boolean).join(" · ")}</div>}
           <div style={{color:"#a39a8a",fontSize:12}}>{[d.modello,d.targa].filter(Boolean).join(" · ")}</div>
           {d.telefono&&<div style={{color:"#a39a8a",fontSize:12}}>WA: {d.telefono}</div>}
         </div>
@@ -52,7 +52,7 @@ function Driver({driver,setDriver}){
     {modal&&<Modal title={form.nome?"Modifica driver":"Nuovo driver"} onClose={()=>setModal(null)}>
       <F label="Tipo">
         <div style={{display:"flex",gap:8}}>
-          {[["interno","Autista interno"],["esterno","Collaboratore esterno"]].map(([v,l])=><button key={v} type="button" onClick={()=>setForm(p=>({...p,tipo:v}))} style={{flex:1,padding:"9px 7px",borderRadius:8,border:`1px solid ${(form.tipo||"interno")===v?"#d6b46a":"#2e271e"}`,background:(form.tipo||"interno")===v?"#d6b46a22":"#0e0b08",color:(form.tipo||"interno")===v?"#d6b46a":"#a39a8a",cursor:"pointer",fontSize:13,fontWeight:600}}>{l}</button>)}
+          {[["interno","Autista interno"],["esterno","Collaboratore esterno"]].map(([v,l])=><button key={v} type="button" onClick={()=>setForm(p=>({...p,tipo:v}))} style={{flex:1,padding:"9px 7px",borderRadius:8,border:`1px solid ${(form.tipo||"interno")===v?"#f0cc7c":"#2e271e"}`,background:(form.tipo||"interno")===v?"#f0cc7c22":"#0e0b08",color:(form.tipo||"interno")===v?"#f0cc7c":"#a39a8a",cursor:"pointer",fontSize:13,fontWeight:600}}>{l}</button>)}
         </div>
       </F>
       <F label="Nome e Cognome"><input style={S.inp} value={form.nome||""} onChange={set("nome")}/></F>
@@ -70,7 +70,7 @@ function Driver({driver,setDriver}){
       <F label="Genere (per messaggio WhatsApp)">
         <div style={{display:"flex",gap:8}}>
           {[["F","Femminile"],["M","Maschile"]].map(([v,l])=>(
-            <button key={v} type="button" onClick={()=>setForm(p=>({...p,genere:v}))} style={{flex:1,padding:"7px",borderRadius:6,border:`1px solid ${form.genere===v?"#d6b46a":"#2e271e"}`,background:form.genere===v?"#d6b46a22":"#0e0b08",color:form.genere===v?"#d6b46a":"#a39a8a",cursor:"pointer",fontWeight:600,fontSize:13}}>{l}</button>
+            <button key={v} type="button" onClick={()=>setForm(p=>({...p,genere:v}))} style={{flex:1,padding:"7px",borderRadius:6,border:`1px solid ${form.genere===v?"#f0cc7c":"#2e271e"}`,background:form.genere===v?"#f0cc7c22":"#0e0b08",color:form.genere===v?"#f0cc7c":"#a39a8a",cursor:"pointer",fontWeight:600,fontSize:13}}>{l}</button>
           ))}
         </div>
       </F>
@@ -93,7 +93,7 @@ function Driver({driver,setDriver}){
       </div>
       <div style={{marginBottom:10}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:6}}>
-          <div style={{fontSize:11,color:"#d6b46a",textTransform:"uppercase",letterSpacing:1}}>ZTL Autorizzazioni</div>
+          <div style={{fontSize:11,color:"#f0cc7c",textTransform:"uppercase",letterSpacing:1}}>ZTL Autorizzazioni</div>
           <button onClick={()=>setForm(p=>({...p,ztl:[...(p.ztl||[]),{comune:"",scadenza:""}]}))} style={{...S.bG,padding:"3px 10px",fontSize:11}}>+ Aggiungi</button>
         </div>
         {(form.ztl||[]).map((z,idx)=>(

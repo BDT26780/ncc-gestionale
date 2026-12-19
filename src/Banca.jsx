@@ -141,14 +141,14 @@ export default function Banca({servizi,clienti,setServizi}){
   const chiudi=()=>{setOpen(false);setErr("");setEsito("");};
 
   return <div style={{marginBottom:10}}>
-    <button onClick={()=>{setOpen(true);setErr("");setEsito("");carica();}} style={{background:"#2a2218",border:"1px solid #d6b46a",color:"#d6b46a",borderRadius:6,padding:"6px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>🏦 Movimenti banca{visibili.length>0?" ("+visibili.length+")":""}</button>
+    <button onClick={()=>{setOpen(true);setErr("");setEsito("");carica();}} style={{background:"#2a2218",border:"1px solid #f0cc7c",color:"#f0cc7c",borderRadius:6,padding:"6px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>🏦 Movimenti banca{visibili.length>0?" ("+visibili.length+")":""}</button>
     {open&&<Modal title="Movimenti banca" onClose={chiudi}>
       <div style={{color:"#a39a8a",fontSize:13,marginBottom:8}}>Carica il CSV di Hype Business: i bonifici restano salvati e vengono confrontati con i servizi. Nulla viene segnato come pagato finche' non confermi.</div>
       <label style={{display:"flex",alignItems:"center",gap:8,color:"#e6e0d4",fontSize:13,marginBottom:8}}><input type="checkbox" checked={giaCtrl} onChange={e=>setGiaCtrl(e.target.checked)}/> Gia' controllati a mano (salvali come gia' gestiti)</label>
       <input type="file" accept=".csv,text/csv" disabled={busy} onChange={leggi}/>
       {err&&<div style={{color:"#e8826b",fontSize:13,marginTop:10}}>{err}</div>}
       {esito&&<div style={{color:"#7fc99a",fontSize:13,marginTop:10}}>{esito}</div>}
-      <div style={{color:"#d6b46a",fontSize:13,fontWeight:700,margin:"14px 0 8px"}}>Da abbinare: {visibili.length} · abbinamenti sicuri: {nSicure}</div>
+      <div style={{color:"#f0cc7c",fontSize:13,fontWeight:700,margin:"14px 0 8px"}}>Da abbinare: {visibili.length} · abbinamenti sicuri: {nSicure}</div>
       {registrati.length>0&&<div style={{marginBottom:10}}>
         <button onClick={()=>setShowReg(v=>!v)} style={{background:"none",border:"1px solid #2e271e",color:"#a39a8a",borderRadius:4,padding:"3px 10px",cursor:"pointer",fontSize:12}}>{showReg?"Nascondi":"Mostra"} gia' registrati ({registrati.length})</button>
         {showReg&&registrati.map(r=><div key={r.id} style={{fontSize:12,color:"#a39a8a",padding:"5px 0",borderBottom:"1px solid #2e271e"}}>{fmtD(r.data)} — {r.nome} · {fmt(r.importo)} → {r.reg.ids.length} {r.reg.ids.length===1?"servizio":"servizi"} gia' pagati ({r.reg.cli}, pagati il {fmtD(r.reg.dp)})</div>)}
@@ -169,7 +169,7 @@ export default function Banca({servizi,clienti,setServizi}){
             </div>
           </div>
           {r.opts.length===0
-            ?<div style={{color:"#e9b949",fontSize:12,marginTop:6}}>Nessun servizio non pagato con questo importo, e non risulta gia' registrato: da controllare.</div>
+            ?<div style={{color:"#ffcf4d",fontSize:12,marginTop:6}}>Nessun servizio non pagato con questo importo, e non risulta gia' registrato: da controllare.</div>
             :<select style={{...S.inp,marginTop:6}} value={s===null?"":String(s)} onChange={e=>setScelta(r.id,e.target.value)}>
               <option value="">— non abbinare —</option>
               {r.opts.map((o,k)=><option key={k} value={String(k)}>{(o.sim?"✓ ":o.multi?"= ":"? ")+o.cli+" · "+o.label}</option>)}

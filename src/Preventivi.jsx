@@ -388,10 +388,10 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
     {preventivi.length===0&&<div style={{...S.card,textAlign:"center",color:"#5a564e",padding:40}}>Nessun preventivo. Creane uno!</div>}
     {[...preventivi].reverse().map(p=>{
       const c=calcolaPrev(p,tariff);
-      return <div key={p.id} style={{...S.card,borderLeft:"4px solid #d6b46a"}}>
+      return <div key={p.id} style={{...S.card,borderLeft:"4px solid #f0cc7c"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:8}}>
           <div>
-            <div style={{color:"#d6b46a",fontWeight:700,fontSize:13}}>{p.id}</div>
+            <div style={{color:"#f0cc7c",fontWeight:700,fontSize:13}}>{p.id}</div>
             <div style={{color:"#e6e0d4",fontWeight:600,fontSize:14}}>{p.clienteNome||"—"}</div>
             <div style={{color:"#a39a8a",fontSize:12}}>{p.data} · {p.veicolo||"—"}</div>
             {p.giornoServizio&&<div style={{color:"#a39a8a",fontSize:12}}>Giorno servizio: {p.giornoServizio}</div>}
@@ -402,7 +402,7 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
             <div style={{display:"flex",gap:6,flexWrap:"wrap",justifyContent:"flex-end"}}>
               <button onClick={()=>{setForm({...p});setUsaAnag(!!p.committenteId);setModal("edit");}} style={{...S.bGr,padding:"5px 12px",fontSize:12}}>Modifica</button>
               <button onClick={()=>creaServizioDaPrev(p,c,tariff,onCreaServizio)} style={{background:"#1a2a1e",border:"1px solid #7fc99a88",borderRadius:6,color:"#7fc99a",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>→ Servizio</button>
-              <button onClick={()=>stampaPDF(p)} style={{background:"#2a231c",border:"1px solid #d6b46a",borderRadius:6,color:"#d6b46a",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:600}}>PDF / Stampa</button>
+              <button onClick={()=>stampaPDF(p)} style={{background:"#2a231c",border:"1px solid #f0cc7c",borderRadius:6,color:"#f0cc7c",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:600}}>PDF / Stampa</button>
               <button onClick={()=>inviaWA(p)} style={{background:"#1a2a1e",border:"1px solid #25d36688",borderRadius:6,color:"#25d366",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>WhatsApp</button>
               <button onClick={()=>setDelId(p.id)} style={{...S.bR,padding:"5px 8px"}}>🗑</button>
             </div>
@@ -440,7 +440,7 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
         <div style={{flex:1,position:"relative"}}>
         </div>
       </div>
-      <div style={{fontSize:11,color:"#d6b46a",textTransform:"uppercase",letterSpacing:1,margin:"12px 0 8px",borderTop:"1px solid #2e271e",paddingTop:12}}>Voci del preventivo</div>
+      <div style={{fontSize:11,color:"#f0cc7c",textTransform:"uppercase",letterSpacing:1,margin:"12px 0 8px",borderTop:"1px solid #2e271e",paddingTop:12}}>Voci del preventivo</div>
       {(form.righe||[]).map((r)=>(
         <div key={r.id} style={{background:"#0e0b08",border:"1px solid #2e271e",borderRadius:6,padding:10,marginBottom:8}}>
           <div style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"flex-end"}}>
@@ -481,14 +481,14 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
           {r.tipo==="trasferimento"&&<div style={{display:"flex",gap:8,marginTop:8,alignItems:"flex-end"}}>
             <div style={{flex:"1 1 0",minWidth:0}}><div style={S.lbl}>Km</div><input style={S.inp} type="number" step="0.1" min="0" value={r.km||""} onChange={e=>updRigaKm(r.id,{km:e.target.value})} placeholder="Es. 52"/></div>
             <div style={{flex:"1 1 0",minWidth:0}}><div style={S.lbl}>€/km</div><input style={S.inp} type="number" step="0.01" min="0" value={r.prezzoKm||""} onChange={e=>updRigaKm(r.id,{prezzoKm:e.target.value})} placeholder="Es. 2.20"/></div>
-            <button type="button" onClick={()=>apriPercorso(r)} style={{background:"#2a231c",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"0 12px",height:34,cursor:"pointer",fontSize:12,whiteSpace:"nowrap"}}>📍 Percorso</button>
+            <button type="button" onClick={()=>apriPercorso(r)} style={{background:"#2a231c",border:"1px solid #f0cc7c44",borderRadius:5,color:"#f0cc7c",padding:"0 12px",height:34,cursor:"pointer",fontSize:12,whiteSpace:"nowrap"}}>📍 Percorso</button>
           </div>}
         </div>
       ))}
 
       <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:14}}>
         {[["trasferimento","+ Trasferimento"],["disposizione","+ Disposizione"],["pedaggio","+ Pedaggio"],["custom","+ Personalizzata"]].map(([tipo,label])=>(
-          <button key={tipo} onClick={()=>addRiga(tipo)} style={{background:"#2a231c",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"6px 12px",cursor:"pointer",fontSize:12}}>{label}</button>
+          <button key={tipo} onClick={()=>addRiga(tipo)} style={{background:"#2a231c",border:"1px solid #f0cc7c44",borderRadius:5,color:"#f0cc7c",padding:"6px 12px",cursor:"pointer",fontSize:12}}>{label}</button>
         ))}
       </div>
 

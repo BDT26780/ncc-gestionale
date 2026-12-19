@@ -40,7 +40,7 @@ function Calendario({servizi,setServizi,driver}){
   const sovr=lista=>{const o=new Set();for(let i=0;i<lista.length;i++)for(let j=i+1;j<lista.length;j++){const a=lista[i],b=lista[j];const s1=parseT(a.ora),e1=s1+dur(a),s2=parseT(b.ora),e2=s2+dur(b);if(s1<e2&&s2<e1){o.add(a.id);o.add(b.id);}}return o;};
   const ora=new Date();
   const lineaOra=ds(date)===todayStr&&<div style={{position:"absolute",top:0,bottom:0,left:(ora.getHours()+ora.getMinutes()/60)*HW,width:2,background:"#e0604a",zIndex:3}}/>;
-  const etichetta=t=><div key={"g"+t} style={{display:"flex",height:26,borderBottom:"1px solid #2e271e",background:"#1d1813"}}><div style={{position:"sticky",left:0,zIndex:4,padding:"6px 10px",fontSize:10,letterSpacing:0.6,textTransform:"uppercase",color:"#d6b46a",background:"#1d1813",whiteSpace:"nowrap"}}>{t}</div></div>;
+  const etichetta=t=><div key={"g"+t} style={{display:"flex",height:26,borderBottom:"1px solid #2e271e",background:"#1d1813"}}><div style={{position:"sticky",left:0,zIndex:4,padding:"6px 10px",fontSize:10,letterSpacing:0.6,textTransform:"uppercase",color:"#f0cc7c",background:"#1d1813",whiteSpace:"nowrap"}}>{t}</div></div>;
   const riga=(key,nome,sotto,col,lista)=>{const ov=sovr(lista);const fine=[],corsia={};lista.forEach(sv=>{const a=parseT(sv.ora);let k=fine.findIndex(e=>e<=a);if(k<0){k=fine.length;fine.push(0);}fine[k]=a+dur(sv);corsia[sv.id]=k;});const nC=Math.max(1,fine.length),BH=nC>1?40:RH-12,altR=nC>1?nC*(BH+4)+8:RH;return <div key={key} style={{display:"flex",height:altR,borderBottom:"1px solid #2a231c"}}>
     <div style={{position:"sticky",left:0,zIndex:4,width:NW,flex:"none",background:"#201a14",borderRight:"1px solid #2e271e",padding:"0 10px",boxSizing:"border-box",display:"flex",alignItems:"center",gap:8}}>
       <div style={{width:8,height:8,borderRadius:4,background:col,flex:"none"}}/>
@@ -73,8 +73,8 @@ function Calendario({servizi,setServizi,driver}){
       </div>
     </div>
     <div style={{display:"flex",gap:14,flexWrap:"wrap",padding:"8px 12px",borderTop:"1px solid #2e271e",fontSize:10,color:"#8c877c"}}>
-      <span><span style={{display:"inline-block",width:14,height:8,border:"1px solid #d6b46a",background:"#d6b46a33",borderRadius:2,marginRight:5,verticalAlign:"middle"}}/>Tuo</span>
-      <span><span style={{display:"inline-block",width:14,height:8,border:"1px dashed #d6b46a",borderRadius:2,marginRight:5,verticalAlign:"middle"}}/>Affidato</span>
+      <span><span style={{display:"inline-block",width:14,height:8,border:"1px solid #f0cc7c",background:"#f0cc7c33",borderRadius:2,marginRight:5,verticalAlign:"middle"}}/>Tuo</span>
+      <span><span style={{display:"inline-block",width:14,height:8,border:"1px dashed #f0cc7c",borderRadius:2,marginRight:5,verticalAlign:"middle"}}/>Affidato</span>
       <span><span style={{display:"inline-block",width:14,height:8,border:"2px solid #e8584a",borderRadius:2,marginRight:5,verticalAlign:"middle"}}/>Sovrapposto</span>
       {giornoS.length===0&&<span style={{marginLeft:"auto"}}>Nessun servizio in questo giorno</span>}
     </div>
@@ -83,7 +83,7 @@ function Calendario({servizi,setServizi,driver}){
   return <div>
     <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:14,flexWrap:"wrap"}}>
       <h2 style={{...S.gld,margin:0,flex:1}}>Calendario</h2>
-      <div style={{display:"flex",background:"#201a14",border:"1px solid #2e271e",borderRadius:10,padding:2}}>{[["persone","Autisti"],["day","Giorno"],["week","Settimana"]].map(([k,l])=><button key={k} onClick={()=>setView(k)} style={{border:"none",borderRadius:8,padding:"6px 10px",fontSize:12,cursor:"pointer",fontFamily:"inherit",background:view===k?"#d6b46a":"transparent",color:view===k?"#0e0b08":"#a39a8a",fontWeight:view===k?700:500}}>{l}</button>)}</div>
+      <div style={{display:"flex",background:"#201a14",border:"1px solid #2e271e",borderRadius:10,padding:2}}>{[["persone","Autisti"],["day","Giorno"],["week","Settimana"]].map(([k,l])=><button key={k} onClick={()=>setView(k)} style={{border:"none",borderRadius:8,padding:"6px 10px",fontSize:12,cursor:"pointer",fontFamily:"inherit",background:view===k?"#f0cc7c":"transparent",color:view===k?"#0e0b08":"#a39a8a",fontWeight:view===k?700:500}}>{l}</button>)}</div>
       <button style={S.bGr} onClick={()=>setDate(new Date())}>Oggi</button>
       <button style={S.bGr} onClick={()=>nav(-1)}>◀</button>
       <span style={{color:"#e6e0d4",fontSize:12,minWidth:140,textAlign:"center"}}>{navLabel()}</span>
@@ -103,7 +103,7 @@ function Calendario({servizi,setServizi,driver}){
           const isT=ds(d)===todayStr,ovlp=hasOvlp(d);
           return <div key={i} style={{textAlign:"center",padding:"5px 2px",borderBottom:"1px solid #2e271e",background:isT?"#2a2218":"#201a14",position:"relative"}}>
             <div style={{fontSize:10,color:"#a39a8a",textTransform:"uppercase"}}>{d.toLocaleDateString("it-IT",{weekday:"short"})}</div>
-            <div style={{fontSize:15,fontWeight:isT?700:400,color:isT?"#d6b46a":"#e6e0d4",fontFamily:"Georgia,serif"}}>{d.getDate()}</div>
+            <div style={{fontSize:15,fontWeight:isT?700:400,color:isT?"#f0cc7c":"#e6e0d4",fontFamily:"Georgia,serif"}}>{d.getDate()}</div>
             {ovlp&&<div title="Sovrapposizione!" style={{position:"absolute",top:3,right:3,background:"#d9634b",borderRadius:"50%",width:7,height:7}}/>}
           </div>;
         })}

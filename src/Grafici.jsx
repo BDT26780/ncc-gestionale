@@ -3,7 +3,7 @@ import {fmt,prezzoLordo,today} from "./shared.jsx";
 
 // ── GRAFICI FISCALITÀ: solo lettura, non cambiano nessun calcolo ─────────────
 const MESI=["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"];
-const COL_MET={contanti:"#7FC99A",bonifico:"#D6B46A",carta:"#6FA8DC",mypos:"#B48CE0",paypal:"#E8826B"};
+const COL_MET={contanti:"#7FC99A",bonifico:"#f0cc7c",carta:"#6FA8DC",mypos:"#B48CE0",paypal:"#E8826B"};
 const NOME_MET={contanti:"Contanti",bonifico:"Bonifico",carta:"Carta",mypos:"myPOS",paypal:"PayPal"};
 const box={background:"#231d17",border:"1px solid #2e271e",borderRadius:18,padding:"16px 18px",boxShadow:"0 10px 30px rgba(0,0,0,0.35)",minWidth:0};
 const tit={fontSize:15,fontWeight:600,color:"#f2efe8",margin:0};
@@ -49,7 +49,7 @@ export default function Grafici({servizi,tutti,clienti,anno}){
   return <div style={{marginBottom:18}}>
     <style>{"@keyframes gcr{from{transform:scaleY(0)}}.gbar{transform-box:fill-box;transform-origin:bottom;animation:gcr 600ms cubic-bezier(0.32,0.72,0,1) both}.g2{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}@media (min-width:900px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (prefers-reduced-motion: reduce){.gbar{animation:none}}"}</style>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(160px,1fr))",gap:12,marginBottom:12}}>
-      {[["Incassato "+A,fmt(d.totInc),"#7FC99A"],["Media a servizio",fmt(d.media),"#f2efe8"],["Giorni medi di pagamento",d.gMed===null?"—":d.gMed+" gg","#E9B949"],["Servizi "+A,String(d.n),"#d6b46a"]].map(([l,v,c])=><div key={l} style={{...box,padding:"12px 16px"}}>
+      {[["Incassato "+A,fmt(d.totInc),"#7FC99A"],["Media a servizio",fmt(d.media),"#f2efe8"],["Giorni medi di pagamento",d.gMed===null?"—":d.gMed+" gg","#ffcf4d"],["Servizi "+A,String(d.n),"#f0cc7c"]].map(([l,v,c])=><div key={l} style={{...box,padding:"12px 16px"}}>
         <div style={{fontSize:11,fontWeight:600,letterSpacing:1.2,textTransform:"uppercase",color:"#a39a8a"}}>{l}</div>
         <div style={{marginTop:6,fontSize:24,fontWeight:700,color:c,fontVariantNumeric:"tabular-nums"}}>{v}</div>
       </div>)}
@@ -67,9 +67,9 @@ export default function Grafici({servizi,tutti,clienti,anno}){
             {hI>0&&<rect className="gbar" x={x} y={H-hI} width={w} height={hI} rx="4" fill="url(#gOro)"/>}
             <text x={x+w/2} y={H+15} textAnchor="middle" fill={hm===i?"#f2efe8":"#a39a8a"} fontSize="11">{MESI[i]}</text>
           </g>;})}
-          <defs><linearGradient id="gOro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#E7C98A"/><stop offset="1" stopColor="#B08A45"/></linearGradient></defs>
+          <defs><linearGradient id="gOro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f7dc9e"/><stop offset="1" stopColor="#B08A45"/></linearGradient></defs>
         </svg>
-        <div style={{display:"flex",gap:14,fontSize:12,color:"#a39a8a",marginTop:4}}><span><span style={{display:"inline-block",width:10,height:10,borderRadius:3,background:"#D6B46A",marginRight:6}}/>Incassato</span><span><span style={{display:"inline-block",width:10,height:10,borderRadius:3,background:"#E8826B",opacity:0.6,marginRight:6}}/>Da incassare</span></div>
+        <div style={{display:"flex",gap:14,fontSize:12,color:"#a39a8a",marginTop:4}}><span><span style={{display:"inline-block",width:10,height:10,borderRadius:3,background:"#f0cc7c",marginRight:6}}/>Incassato</span><span><span style={{display:"inline-block",width:10,height:10,borderRadius:3,background:"#E8826B",opacity:0.6,marginRight:6}}/>Da incassare</span></div>
       </div>
 
       <div style={box}>
@@ -96,11 +96,11 @@ export default function Grafici({servizi,tutti,clienti,anno}){
         <svg viewBox={`0 0 ${LW} ${LH+18}`} style={{width:"100%",height:"auto",marginTop:8}}>
           <line x1="10" x2={LW-10} y1={LH-10} y2={LH-10} stroke="#3a3020"/>
           <polyline points={pt(d.cP,12)} fill="none" stroke="#8c877c" strokeWidth="2" strokeDasharray="5 5"/>
-          <polyline points={pt(d.cA,meseOra)} fill="none" stroke="#D6B46A" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"/>
-          {meseOra>0&&<circle cx={(meseOra-1)*(LW-20)/11+10} cy={LH-10-d.cA[meseOra-1]/maxL*(LH-30)} r="5" fill="#D6B46A"/>}
+          <polyline points={pt(d.cA,meseOra)} fill="none" stroke="#f0cc7c" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round"/>
+          {meseOra>0&&<circle cx={(meseOra-1)*(LW-20)/11+10} cy={LH-10-d.cA[meseOra-1]/maxL*(LH-30)} r="5" fill="#f0cc7c"/>}
           {MESI.map((m,i)=>i%2===0&&<text key={m} x={i*(LW-20)/11+10} y={LH+8} textAnchor="middle" fill="#a39a8a" fontSize="11">{m}</text>)}
         </svg>
-        <div style={{display:"flex",gap:14,fontSize:12,color:"#a39a8a"}}><span style={{color:"#D6B46A"}}>━ {A}: {fmt(d.cA[meseOra-1]||0)}</span><span>┅ {P}: {fmt(d.cP[meseOra-1]||0)} allo stesso mese</span></div>
+        <div style={{display:"flex",gap:14,fontSize:12,color:"#a39a8a"}}><span style={{color:"#f0cc7c"}}>━ {A}: {fmt(d.cA[meseOra-1]||0)}</span><span>┅ {P}: {fmt(d.cP[meseOra-1]||0)} allo stesso mese</span></div>
       </div>
 
       <div style={box}>

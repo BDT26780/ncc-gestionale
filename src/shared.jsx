@@ -149,11 +149,11 @@ export const S={
   cnt:{padding:"18px 14px",maxWidth:1200,margin:"0 auto"},
   card:{background:"rgba(40,33,26,0.9)",border:"1px solid #4a3d2a",borderRadius:14,padding:"11px 13px",marginBottom:8},
   inp:{width:"100%",minWidth:0,maxWidth:"100%",background:"#3a3127",border:"1px solid #7d6744",borderRadius:9,color:"#ffffff",padding:"0 12px",height:44,lineHeight:"44px",fontSize:17,fontWeight:500,fontFamily:"inherit",boxSizing:"border-box"},
-  bG:{background:"#d6b46a",color:"#0e0b08",border:"none",borderRadius:6,padding:"7px 14px",cursor:"pointer",fontWeight:700,display:"flex",alignItems:"center",gap:5},
+  bG:{background:"#f0cc7c",color:"#0e0b08",border:"none",borderRadius:6,padding:"7px 14px",cursor:"pointer",fontWeight:700,display:"flex",alignItems:"center",gap:5},
   bGr:{background:"#3a3226",border:"none",color:"#e6dccb",borderRadius:6,padding:"7px 14px",cursor:"pointer"},
   bR:{background:"#3a1a14",border:"none",color:"#e8826b",borderRadius:4,padding:"4px 7px",cursor:"pointer"},
   lbl:{display:"block",fontSize:13,fontWeight:600,color:"#efe6d6",textTransform:"uppercase",letterSpacing:0.8,marginBottom:5},
-  gld:{color:"#d6b46a",fontFamily:"Georgia,serif"},
+  gld:{color:"#f0cc7c",fontFamily:"Georgia,serif"},
 };
 
 // ── COMPONENTI BASE ───────────────────────────────────────────────────────────
@@ -180,7 +180,7 @@ export const Ic=({n,z=16})=>{
 };
 
 export const Badge=({color,children})=>{
-  const C={green:"#5fae7e",red:"#d9634b",amber:"#d99a2b",blue:"#c9a55c",gray:"#5a564e",teal:"#0d9488"};
+  const C={green:"#5fae7e",red:"#d9634b",amber:"#d99a2b",blue:"#dcb767",gray:"#5a564e",teal:"#0d9488"};
   const col=C[color]||C.gray;
   return <span style={{background:col+"33",color:col,border:`1px solid ${col}55`,borderRadius:20,padding:"2px 8px",fontSize:11,fontWeight:600}}>{children}</span>;
 };
@@ -266,7 +266,7 @@ export const PagModal=({onClose,onConfirm})=>{
   const EMO={contanti:"💵",bonifico:"🏦",carta:"💳",mypos:"📱",paypal:"🅿️"};
   return <Modal title="Metodo di pagamento" onClose={onClose}>
     <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:14}}>
-      {MT.map(x=><button key={x} onClick={()=>setM(x)} style={{background:m===x?"#d6b46a33":"#2e271e",border:`1px solid ${m===x?"#d6b46a":"#3a3226"}`,borderRadius:8,padding:14,color:m===x?"#d6b46a":"#f2efe8",fontSize:13,cursor:"pointer",fontWeight:600}}>{EMO[x]} {x}</button>)}
+      {MT.map(x=><button key={x} onClick={()=>setM(x)} style={{background:m===x?"#f0cc7c33":"#2e271e",border:`1px solid ${m===x?"#f0cc7c":"#3a3226"}`,borderRadius:8,padding:14,color:m===x?"#f0cc7c":"#f2efe8",fontSize:13,cursor:"pointer",fontWeight:600}}>{EMO[x]} {x}</button>)}
     </div>
     <div style={{marginBottom:14}}>
       <div style={{color:"#a39a8a",fontSize:12,marginBottom:6}}>Data pagamento</div>

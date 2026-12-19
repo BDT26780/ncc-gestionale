@@ -33,7 +33,7 @@ export default function Indirizzo({value,onChange,placeholder,storico=[]}){
     <input style={S.inp} value={value||""} placeholder={placeholder} autoComplete="off" onChange={e=>{onChange(e.target.value);setAperto(true);}} onFocus={()=>setAperto(true)} onBlur={()=>setTimeout(()=>setAperto(false),150)}/>
     {aperto&&voci.length>0&&<div style={{position:"absolute",left:0,right:0,top:"calc(100% + 4px)",zIndex:1200,background:"#262019",border:"1px solid #3a3020",borderRadius:12,boxShadow:"0 12px 30px rgba(0,0,0,0.55)",overflow:"hidden"}}>
       {voci.map((v,i)=><button key={v.t} type="button" onPointerDown={e=>{e.preventDefault();scegli(v.t);}} style={{width:"100%",display:"flex",alignItems:"center",gap:10,padding:"11px 12px",border:"none",borderTop:i?"1px solid #2e271e":"none",background:"none",color:"#f2efe8",fontSize:14,textAlign:"left",cursor:"pointer",fontFamily:"inherit"}}>
-        <span style={{color:v.g?"#d6b46a":"#a39a8a",fontSize:12,width:16,flex:"none"}}>{v.g?"◉":"↺"}</span><span style={{flex:1,minWidth:0}}>{v.t}</span>
+        <span style={{color:v.g?"#f0cc7c":"#a39a8a",fontSize:12,width:16,flex:"none"}}>{v.g?"◉":"↺"}</span><span style={{flex:1,minWidth:0}}>{v.t}</span>
       </button>)}
       {google.length>0&&<div style={{padding:"4px 10px",fontSize:10,color:"#8c877c",textAlign:"right",borderTop:"1px solid #2e271e"}}>powered by Google</div>}
     </div>}

@@ -9,7 +9,7 @@ const compenso=s=>parseFloat(s.prezzoDriver)||0;
 const idSpesa=s=>"cs"+s.id;
 
 function Box({on}){
-  return <span style={{width:22,height:22,flex:"none",boxSizing:"border-box",borderRadius:7,border:on?"none":"2px solid #5a564e",background:on?"#d6b46a":"transparent",color:"#0e0b08",fontSize:14,fontWeight:800,display:"flex",alignItems:"center",justifyContent:"center"}}>{on?"✓":""}</span>;
+  return <span style={{width:22,height:22,flex:"none",boxSizing:"border-box",borderRadius:7,border:on?"none":"2px solid #5a564e",background:on?"#f0cc7c":"transparent",color:"#0e0b08",fontSize:14,fontWeight:800,display:"flex",alignItems:"center",justifyContent:"center"}}>{on?"✓":""}</span>;
 }
 
 function Collaboratori({servizi,setServizi,driver,clienti,setSpese,onVai}){
@@ -73,7 +73,7 @@ function Collaboratori({servizi,setServizi,driver,clienti,setSpese,onVai}){
       return <div key={d.id} style={{...S.card,padding:0,overflow:"hidden",marginBottom:14}}>
         <div style={{padding:"14px 14px 10px"}}>
           <div style={{fontSize:18,fontWeight:700,color:"#f2efe8"}}>{d.nome}</div>
-          {d.azienda&&<div style={{fontSize:14,color:"#d6b46a"}}>{d.azienda}</div>}
+          {d.azienda&&<div style={{fontSize:14,color:"#f0cc7c"}}>{d.azienda}</div>}
           <div style={{fontSize:12,color:"#a39a8a",lineHeight:1.6,marginTop:4}}>
             {[d.piva&&"P.IVA "+d.piva,d.cf&&"C.F. "+d.cf,d.licenza&&"Licenza NCC "+d.licenza].filter(Boolean).join(" · ")}
             {d.indirizzo&&<div>{d.indirizzo}</div>}
@@ -86,7 +86,7 @@ function Collaboratori({servizi,setServizi,driver,clienti,setSpese,onVai}){
         </div>
         <div style={{padding:"6px 14px",fontSize:12,fontWeight:600,color:"#a39a8a",borderTop:"1px solid #2e271e"}}>Fatture da saldare</div>
         {ds.length===0&&<div style={{padding:"4px 14px 12px",fontSize:13,color:"#7fc99a"}}>Nessuna fattura da saldare</div>}
-        {ds.map(s=><button key={s.id} onClick={()=>setSel(p=>({...p,[s.id]:!p[s.id]}))} style={{...rigaBtn,background:sel[s.id]?"#d6b46a1f":"none"}}>
+        {ds.map(s=><button key={s.id} onClick={()=>setSel(p=>({...p,[s.id]:!p[s.id]}))} style={{...rigaBtn,background:sel[s.id]?"#f0cc7c1f":"none"}}>
           <Box on={!!sel[s.id]}/>
           <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:14}}>{l1(s)}</span><span style={{display:"block",fontSize:12,color:"#a39a8a",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{l2(s)}</span></span>
           <span style={{fontSize:14,fontWeight:600}}>{fmt(compenso(s))}{s.ivaSeparata?" + IVA":""}</span>
@@ -110,11 +110,11 @@ function Collaboratori({servizi,setServizi,driver,clienti,setSpese,onVai}){
       <div style={{color:"#a39a8a",marginBottom:14}}>{modal.d.nome} · {modal.ids.length} {modal.ids.length===1?"fattura":"fatture"} · <span style={{...S.gld,fontWeight:700}}>{fmt(somma(servizi.filter(s=>modal.ids.includes(s.id))))}</span></div>
       <div style={S.lbl}>Come l'hai pagato</div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:6,marginBottom:14}}>
-        {MET.map(([k,l])=><button key={k} onClick={()=>setMetodo(k)} style={{height:44,borderRadius:10,cursor:"pointer",fontSize:13,fontWeight:600,border:"1px solid "+(metodo===k?"#d6b46a88":"#3a3226"),background:metodo===k?"#d6b46a22":"transparent",color:metodo===k?"#d6b46a":"#a39a8a"}}>{l}</button>)}
+        {MET.map(([k,l])=><button key={k} onClick={()=>setMetodo(k)} style={{height:44,borderRadius:10,cursor:"pointer",fontSize:13,fontWeight:600,border:"1px solid "+(metodo===k?"#f0cc7c88":"#3a3226"),background:metodo===k?"#f0cc7c22":"transparent",color:metodo===k?"#f0cc7c":"#a39a8a"}}>{l}</button>)}
       </div>
       <div style={S.lbl}>IVA nella fattura del collaboratore</div>
       <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:6,marginBottom:14}}>
-        {[["10","10%"],["0","Senza IVA (forfettario)"]].map(([k,l])=><button key={k} onClick={()=>setAliq(k)} style={{height:44,borderRadius:10,cursor:"pointer",fontSize:13,fontWeight:600,border:"1px solid "+(aliq===k?"#d6b46a88":"#3a3226"),background:aliq===k?"#d6b46a22":"transparent",color:aliq===k?"#d6b46a":"#a39a8a"}}>{l}</button>)}
+        {[["10","10%"],["0","Senza IVA (forfettario)"]].map(([k,l])=><button key={k} onClick={()=>setAliq(k)} style={{height:44,borderRadius:10,cursor:"pointer",fontSize:13,fontWeight:600,border:"1px solid "+(aliq===k?"#f0cc7c88":"#3a3226"),background:aliq===k?"#f0cc7c22":"transparent",color:aliq===k?"#f0cc7c":"#a39a8a"}}>{l}</button>)}
       </div>
       <div style={S.lbl}>Data del pagamento</div>
       <input type="date" value={dataPag} onChange={e=>setDataPag(e.target.value)} style={{...S.inp,height:44,fontSize:16}}/>

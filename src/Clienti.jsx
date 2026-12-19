@@ -33,7 +33,7 @@ function Clienti({clienti,setClienti,servizi}){
           {!c.ragioneSociale&&<div style={{color:"#f59e0b",fontSize:12}}>Non in anagrafica fatturazione</div>}
           <div style={{color:"#a39a8a",fontSize:13}}>{[c.piva&&"P.IVA "+c.piva,c.cf&&"CF "+c.cf,c.email,c.pec&&"PEC "+c.pec,c.codiceDestinatario&&"SDI "+c.codiceDestinatario].filter(Boolean).join(" · ")}</div>
           <div style={{color:"#a39a8a",fontSize:13}}>{c.telefono}{c.referente&&" · "+c.referente}</div>
-          {mediaGiorni(c.id)!==null&&(()=>{const m=mediaGiorni(c.id);return<div style={{color:"#d6b46a",fontSize:13,fontWeight:600,marginTop:3}}>⏱ Media pagamento: {m.valore} giorni{m.n<3&&<span style={{color:"#a39a8a",fontWeight:400}}> (dato provvisorio, {m.n} servizi)</span>}</div>;})()}
+          {mediaGiorni(c.id)!==null&&(()=>{const m=mediaGiorni(c.id);return<div style={{color:"#f0cc7c",fontSize:13,fontWeight:600,marginTop:3}}>⏱ Media pagamento: {m.valore} giorni{m.n<3&&<span style={{color:"#a39a8a",fontWeight:400}}> (dato provvisorio, {m.n} servizi)</span>}</div>;})()}
         </div>
         <div style={{display:"flex",gap:6}}>
           <button style={S.bGr} onClick={()=>{setForm({...c});setModal(1)}}><Ic n="edt" z={13}/></button>

@@ -51,18 +51,18 @@ function FatturatoMensile({servizi,anno,setVista,tracc}){
 
   return <div>
     <button onClick={()=>setVista("dashboard")} style={{...S.bGr,marginBottom:12}}>← Torna a Dashboard</button>
-    <h2 style={{...S.gld,marginTop:0}}>Fatturato diviso per mesi {anno!=="tutti"&&<span style={{fontSize:14,color:"#d6b46a"}}>— {anno}</span>}</h2>
+    <h2 style={{...S.gld,marginTop:0}}>Fatturato diviso per mesi {anno!=="tutti"&&<span style={{fontSize:14,color:"#f0cc7c"}}>— {anno}</span>}</h2>
     {dati.length===0&&<div style={{color:"#5a564e",textAlign:"center",padding:40}}>Nessun servizio</div>}
     {dati.map(m=>{
       const nomeM=new Date(m.mese+"-15").toLocaleDateString("it-IT",{month:"long",year:"numeric"});
       const aperto=apertoMese===m.mese;
       return <div key={m.mese} style={{...S.card,marginBottom:12}}>
-        <div style={{fontSize:11,color:"#d6b46a",textTransform:"uppercase",letterSpacing:2,marginBottom:10}}>{nomeM}</div>
+        <div style={{fontSize:11,color:"#f0cc7c",textTransform:"uppercase",letterSpacing:2,marginBottom:10}}>{nomeM}</div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(140px,1fr))",gap:10}}>
-          <div><div style={{fontSize:11,color:"#a39a8a",marginBottom:3}}>Totale mese</div><div style={{color:"#d6b46a",fontSize:18,fontFamily:"Georgia,serif",fontWeight:700}}>{fmt(m.totale)}</div></div>
+          <div><div style={{fontSize:11,color:"#a39a8a",marginBottom:3}}>Totale mese</div><div style={{color:"#f0cc7c",fontSize:18,fontFamily:"Georgia,serif",fontWeight:700}}>{fmt(m.totale)}</div></div>
           <div onClick={()=>m.nonPagati.length&&setApertoMese(aperto?null:m.mese)} style={{cursor:m.nonPagati.length?"pointer":"default"}}><div style={{fontSize:11,color:"#a39a8a",marginBottom:3}}>Non incassato {m.nonPagati.length>0&&(aperto?"▾":"▸")}</div><div style={{color:"#e8826b",fontSize:18,fontFamily:"Georgia,serif",fontWeight:700}}>{fmt(m.nonIncassato)}</div></div>
           <div><div style={{fontSize:11,color:"#a39a8a",marginBottom:3}}>Tracciato</div><div style={{color:"#7fc99a",fontSize:18,fontFamily:"Georgia,serif",fontWeight:700}}>{fmt(m.tracciato)}</div></div>
-          <div><div style={{fontSize:11,color:"#a39a8a",marginBottom:3}}>Non tracciato</div><div style={{color:"#d6b46a",fontSize:18,fontFamily:"Georgia,serif",fontWeight:700}}>{fmt(m.nonTracciato)}</div></div>
+          <div><div style={{fontSize:11,color:"#a39a8a",marginBottom:3}}>Non tracciato</div><div style={{color:"#f0cc7c",fontSize:18,fontFamily:"Georgia,serif",fontWeight:700}}>{fmt(m.nonTracciato)}</div></div>
         </div>
         {m.mance>0&&<div style={{color:"#a39a8a",fontSize:11,marginTop:8}}>di cui mance: {fmt(m.mance)}</div>}
         {aperto&&<div style={{marginTop:12,borderTop:"1px solid #2e271e",paddingTop:10}}>
@@ -152,30 +152,30 @@ function Home({servizi,spese,anno,tutteSpese,tracc}){
 
   const Row=({l,v,s})=><div style={{display:"flex",justifyContent:"space-between",padding:"4px 0",borderBottom:"1px solid #2a231c"}}>
     <span style={{color:s?"#a39a8a":"#e6e0d4",fontSize:s?11:13}}>{l}</span>
-    <span style={{color:s?"#a39a8a":"#d6b46a",fontWeight:600,fontFamily:"Georgia,serif"}}>{v}</span>
+    <span style={{color:s?"#a39a8a":"#f0cc7c",fontWeight:600,fontFamily:"Georgia,serif"}}>{v}</span>
   </div>;
   const Card=({title,col,children})=><div style={{background:"#262019",border:`1px solid ${col||"#2e271e"}`,borderRadius:10,padding:14,marginBottom:12}}>
     <div style={{fontSize:11,color:col||"#a39a8a",textTransform:"uppercase",letterSpacing:1.5,marginBottom:10}}>{title}</div>
     {children}
   </div>;
-  const Big=({val,col})=><div style={{color:col||"#d6b46a",fontSize:24,fontFamily:"Georgia,serif",fontWeight:700,marginBottom:8}}>{fmt(val)}</div>;
+  const Big=({val,col})=><div style={{color:col||"#f0cc7c",fontSize:24,fontFamily:"Georgia,serif",fontWeight:700,marginBottom:8}}>{fmt(val)}</div>;
 
   return <div>{vista==="dashboard"?<>
-    <h2 style={{...S.gld,marginTop:0}}>Dashboard {anno!=="tutti"&&<span style={{fontSize:14,color:"#d6b46a"}}>— {anno}</span>}</h2>
+    <h2 style={{...S.gld,marginTop:0}}>Dashboard {anno!=="tutti"&&<span style={{fontSize:14,color:"#f0cc7c"}}>— {anno}</span>}</h2>
     <div style={{display:"flex",gap:8,marginBottom:16}}><button onClick={()=>setVista("dashboard")} style={vista==="dashboard"?S.bG:S.bGr}>Dashboard</button><button onClick={()=>setVista("fatturato")} style={vista==="fatturato"?S.bG:S.bGr}>Fatturato</button></div>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:12}}>
-      <Card title="Entrate totali" col="#d6b46a">
+      <Card title="Entrate totali" col="#f0cc7c">
         <Big val={st.totCommissioni>0?st.tot-st.totCommissioni:st.tot}/>
         {Object.entries(st.xm).map(([k,v])=><Row key={k} l={k} v={fmt(v)} s/>)}
         {st.totCommissioni>0&&<><Row l="Totale lordo" v={fmt(st.tot)} s/><Row l="— Commissioni" v={"- "+fmt(st.totCommissioni)} s/></>}
       </Card>
       {anno==="2025"&&<Card title="Reddito Taxi 2025 (esente IVA)" col="#f59e0b">
         <div style={{fontSize:11,color:"#e6e0d4",marginBottom:8}}>Reddito da attività taxi precedente all'NCC — esente IVA, sommato al reddito NCC per IRPEF</div>
-        <div style={{display:"flex",gap:8,alignItems:"center"}}><input type="number" id="taxi-input" style={{background:"#262019",border:"1px solid #f59e0b66",borderRadius:6,padding:"6px 10px",color:"#d6b46a",fontSize:15,fontFamily:"Georgia,serif",flex:1}} defaultValue={redditoTaxi||""} placeholder="0"/><button onClick={()=>{const v=parseFloat(document.getElementById("taxi-input").value)||0;setRedditoTaxi(v);supa.from("tariffario").update({reddito_taxi_2025:v}).eq("id","default").then(({error})=>{if(error)console.error("Errore salvataggio reddito taxi:",error);});}} style={{background:"#f59e0b",color:"#000",border:"none",borderRadius:6,padding:"6px 12px",cursor:"pointer",fontWeight:700,fontSize:12}}>Salva</button></div>
+        <div style={{display:"flex",gap:8,alignItems:"center"}}><input type="number" id="taxi-input" style={{background:"#262019",border:"1px solid #f59e0b66",borderRadius:6,padding:"6px 10px",color:"#f0cc7c",fontSize:15,fontFamily:"Georgia,serif",flex:1}} defaultValue={redditoTaxi||""} placeholder="0"/><button onClick={()=>{const v=parseFloat(document.getElementById("taxi-input").value)||0;setRedditoTaxi(v);supa.from("tariffario").update({reddito_taxi_2025:v}).eq("id","default").then(({error})=>{if(error)console.error("Errore salvataggio reddito taxi:",error);});}} style={{background:"#f59e0b",color:"#000",border:"none",borderRadius:6,padding:"6px 12px",cursor:"pointer",fontWeight:700,fontSize:12}}>Salva</button></div>
         <div style={{fontSize:11,color:"#f59e0b"}}>Totale incluso nel reddito: € {fmt(redditoTaxi)}</div>
       </Card>}
-      <Card title="Reddito totale 2025" col="#d6b46a">
-        <Big val={st.dich} col="#d6b46a"/>
+      <Card title="Reddito totale 2025" col="#f0cc7c">
+        <Big val={st.dich} col="#f0cc7c"/>
         <Row l="NCC (metodi tracciati)" v={fmt(st.dichNCC)}/>
         {redditoTaxi>0&&anno==="2025"&&<Row l="Taxi (esente IVA)" v={fmt(redditoTaxi)}/>}
         <Row l="Imponibile netto NCC" v={fmt((st.dichNCC||(st.dich-redditoTaxi))-st.iva)}/>
@@ -186,7 +186,7 @@ function Home({servizi,spese,anno,tutteSpese,tracc}){
         <Row l="× 67% = Reddito imponibile" v={fmt(st.baseForf)} s/>
         <div style={{background:"#b08a4522",border:"1px solid #b08a4566",borderRadius:6,padding:"8px 10px",margin:"8px 0"}}>
           <div style={{color:"#b08a45",fontWeight:700,fontSize:13}}>Imposta sostitutiva 15%</div>
-          <div style={{color:"#d6b46a",fontFamily:"Georgia,serif",fontSize:22,fontWeight:700}}>{fmt(st.tassaForf)}</div>
+          <div style={{color:"#f0cc7c",fontFamily:"Georgia,serif",fontSize:22,fontWeight:700}}>{fmt(st.tassaForf)}</div>
           <div style={{fontSize:10,color:"#8c877c",marginTop:2}}>5% per i primi 5 anni</div>
         </div>
       </Card>
@@ -201,29 +201,29 @@ function Home({servizi,spese,anno,tutteSpese,tracc}){
         <div style={{background:"#f9731622",border:"1px solid #f9731644",borderRadius:6,padding:"8px 10px",margin:"8px 0"}}>
           <div style={{color:"#f97316",fontSize:11,fontWeight:700,marginBottom:4}}>Scaglioni IRPEF 2024</div>
           {st.detIRPEF.map((s,i)=><div key={i} style={{display:"flex",justifyContent:"space-between",fontSize:11,color:"#e6e0d4",marginBottom:2}}>
-            <span>{s.label}</span><span style={{color:"#d6b46a",fontWeight:600}}>{fmt(s.base*s.a)}</span>
+            <span>{s.label}</span><span style={{color:"#f0cc7c",fontWeight:600}}>{fmt(s.base*s.a)}</span>
           </div>)}
           <div style={{borderTop:"1px solid #f9731644",marginTop:4,paddingTop:4,display:"flex",justifyContent:"space-between",fontSize:12,fontWeight:700}}>
-            <span style={{color:"#f97316"}}>IRPEF lorda</span><span style={{color:"#d6b46a",fontFamily:"Georgia,serif"}}>{fmt(st.irpef)}</span>
+            <span style={{color:"#f97316"}}>IRPEF lorda</span><span style={{color:"#f0cc7c",fontFamily:"Georgia,serif"}}>{fmt(st.irpef)}</span>
           </div>
         </div>
         {st.det19>0&&<div style={{background:"#b08a4522",border:"1px solid #b08a4544",borderRadius:6,padding:"8px 10px",marginBottom:8}}>
           <div style={{display:"flex",justifyContent:"space-between",fontSize:12}}>
             <span style={{color:"#b08a45"}}>Detrazioni 19% (su {fmt(st.impDet)})</span>
-            <span style={{color:"#d6b46a",fontFamily:"Georgia,serif",fontWeight:700}}>- {fmt(st.det19)}</span>
+            <span style={{color:"#f0cc7c",fontFamily:"Georgia,serif",fontWeight:700}}>- {fmt(st.det19)}</span>
           </div>
           <div style={{display:"flex",justifyContent:"space-between",fontSize:13,fontWeight:700,marginTop:4}}>
-            <span style={{color:"#b08a45"}}>IRPEF netta</span><span style={{color:"#d6b46a",fontFamily:"Georgia,serif"}}>{fmt(st.irpefN)}</span>
+            <span style={{color:"#b08a45"}}>IRPEF netta</span><span style={{color:"#f0cc7c",fontFamily:"Georgia,serif"}}>{fmt(st.irpefN)}</span>
           </div>
         </div>}
         <Row l="INPS gest. separata (26,72%)" v={fmt(st.inps)}/>
         <div style={{background:"#f9731633",border:"1px solid #f97316",borderRadius:6,padding:"8px 10px",marginTop:8}}>
           <div style={{color:"#f97316",fontWeight:700}}>Totale IRPEF netta + INPS</div>
-          <div style={{color:"#d6b46a",fontFamily:"Georgia,serif",fontSize:22,fontWeight:700}}>{fmt(st.tassaOrd)}</div>
+          <div style={{color:"#f0cc7c",fontFamily:"Georgia,serif",fontSize:22,fontWeight:700}}>{fmt(st.tassaOrd)}</div>
         </div>
         <div style={{fontSize:10,color:"#8c877c",marginTop:6}}>* Verificare con commercialista.</div>
       </Card>
-      <Card title="Mance" col="#d6b46a">
+      <Card title="Mance" col="#f0cc7c">
         <Big val={manciaTot}/>
         <Row l="Tracciate" v={fmt(manciaTr)}/>
         <Row l="Non tracciate" v={fmt(manciaNonTr)}/>
@@ -251,7 +251,7 @@ function Home({servizi,spese,anno,tutteSpese,tracc}){
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12}}>
         <h3 style={{...S.gld,margin:0,fontSize:15}}>IVA — Compensazione {anno!=="tutti"?anno:""}</h3>
         {anno!=="tutti"&&<div style={{display:"flex",gap:6}}>
-          <button onClick={salvaRiportoAnno} style={{background:"#2a231c",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"5px 12px",cursor:"pointer",fontSize:11}}>📋 Riporta IVA anno succ.</button>
+          <button onClick={salvaRiportoAnno} style={{background:"#2a231c",border:"1px solid #f0cc7c44",borderRadius:5,color:"#f0cc7c",padding:"5px 12px",cursor:"pointer",fontSize:11}}>📋 Riporta IVA anno succ.</button>
           <button onClick={async()=>{const credito=st.trim[3]?.nuovoCred||0;if(credito<=0){alert("Nessun credito IVA residuo da compensare");return;}const usato=parseFloat(prompt("Quanto IVA hai usato in compensazione F24? (Credito disponibile: "+credito.toFixed(2)+"€)",""));if(isNaN(usato)||usato<=0)return;const residuo=Math.max(0,credito-usato);const {data}=await supa.from("tariffario").select("iva_credito_riportato").eq("id","default").single();const r=data?.iva_credito_riportato||{};r[anno]=residuo;await supa.from("tariffario").update({iva_credito_riportato:r}).eq("id","default");alert("Usati "+usato.toFixed(2)+"€ in F24. Residuo riportato: "+residuo.toFixed(2)+"€");}} style={{background:"#2a231c",border:"1px solid #e8826b",borderRadius:5,color:"#e8826b",padding:"5px 12px",cursor:"pointer",fontSize:11}}>✓ Usata in compensazione F24</button>
         </div>}
       </div>
@@ -260,7 +260,7 @@ function Home({servizi,spese,anno,tutteSpese,tracc}){
         {[
           {label:"IVA a Debito",val:st.iva,col:"#e8826b",sub:"Servizi con metodi tracciati"},
           {label:"IVA a Credito",val:st.ivaCred,col:"#7fc99a",sub:"Dalle spese con IVA"},
-          {label:st.ivaNet>0?"Netto annuale da versare":"Netto annuale a credito",val:Math.abs(st.ivaNet),col:st.ivaNet>0?"#e9b949":"#7fc99a",sub:st.ivaNet<=0?"Compensazione totale — versamento €0":"Debito totale - Credito totale"},
+          {label:st.ivaNet>0?"Netto annuale da versare":"Netto annuale a credito",val:Math.abs(st.ivaNet),col:st.ivaNet>0?"#ffcf4d":"#7fc99a",sub:st.ivaNet<=0?"Compensazione totale — versamento €0":"Debito totale - Credito totale"},
         ].map((x,i)=><div key={i} style={{background:"#262019",border:`1px solid ${x.col}`,borderRadius:8,padding:"10px 13px"}}>
           <div style={{fontSize:10,color:x.col,textTransform:"uppercase",marginBottom:3}}>{x.label}</div>
           <div style={{color:x.col,fontSize:20,fontFamily:"Georgia,serif",fontWeight:700}}>{fmt(x.val)}</div>
@@ -279,13 +279,13 @@ function Home({servizi,spese,anno,tutteSpese,tracc}){
             <div style={{fontSize:11,color:"#a39a8a",marginBottom:5}}>{t.label}</div>
             <div style={{fontSize:11,color:"#e8826b"}}>Debito: {fmt(t.iva)}</div>
             <div style={{fontSize:11,color:"#7fc99a"}}>Credito: {fmt(t.cred)}</div>
-            {t.riportoPre>0&&<div style={{fontSize:11,color:"#d6b46a"}}>Riporto prec.: {fmt(t.riportoPre)}</div>}
+            {t.riportoPre>0&&<div style={{fontSize:11,color:"#f0cc7c"}}>Riporto prec.: {fmt(t.riportoPre)}</div>}
             <div style={{borderTop:"1px solid #2e271e",marginTop:6,paddingTop:5}}>
               {t.daVersare>0
-                ?<div style={{color:isCur?"#e9b949":"#d6b46a",fontSize:16,fontFamily:"Georgia,serif",fontWeight:700}}>Da versare: {fmt(t.daVersare)}</div>
+                ?<div style={{color:isCur?"#ffcf4d":"#f0cc7c",fontSize:16,fontFamily:"Georgia,serif",fontWeight:700}}>Da versare: {fmt(t.daVersare)}</div>
                 :<div>
                   <div style={{color:"#7fc99a",fontSize:12,fontWeight:700}}>Compensato ✓</div>
-                  {t.nuovoCred>0&&<div style={{color:"#d6b46a",fontSize:11}}>Credito riportato: {fmt(t.nuovoCred)}</div>}
+                  {t.nuovoCred>0&&<div style={{color:"#f0cc7c",fontSize:11}}>Credito riportato: {fmt(t.nuovoCred)}</div>}
                 </div>
               }
             </div>
@@ -309,7 +309,7 @@ function Home({servizi,spese,anno,tutteSpese,tracc}){
             <div style={{textAlign:"right"}}>
               <div style={{color:"#e8826b",fontSize:11}}>Totale: {fmt(b.totale)}</div>
               <div style={{color:"#7fc99a",fontSize:11}}>Dedotto: {fmt(b.ded)}</div>
-              <div style={{color:b.res>0?"#e9b949":"#7fc99a",fontWeight:700,fontFamily:"Georgia,serif"}}>{b.res>0?"Residuo: "+fmt(b.res):"Completato ✓"}</div>
+              <div style={{color:b.res>0?"#ffcf4d":"#7fc99a",fontWeight:700,fontFamily:"Georgia,serif"}}>{b.res>0?"Residuo: "+fmt(b.res):"Completato ✓"}</div>
             </div>
           </div>
           <div style={{background:"#0e0b08",borderRadius:20,height:6,marginBottom:6,overflow:"hidden"}}>
@@ -318,7 +318,7 @@ function Home({servizi,spese,anno,tutteSpese,tracc}){
           <div style={{fontSize:10,color:"#8c877c",marginBottom:b.future.length?6:0}}>{pct}% ammortizzato</div>
           {b.future.length>0&&<div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
             {b.future.map((q,j)=><div key={j} style={{background:"#0e0b08",border:"1px solid #2e271e",borderRadius:6,padding:"3px 9px",fontSize:11}}>
-              <span style={{color:"#a39a8a"}}>{q.anno}: </span><span style={{color:"#d6b46a",fontFamily:"Georgia,serif",fontWeight:600}}>{fmt(q.imp)}</span>
+              <span style={{color:"#a39a8a"}}>{q.anno}: </span><span style={{color:"#f0cc7c",fontFamily:"Georgia,serif",fontWeight:600}}>{fmt(q.imp)}</span>
             </div>)}
           </div>}
         </div>;
@@ -377,14 +377,14 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
       <span style={{position:"absolute",left:10,top:"50%",transform:"translateY(-50%)",color:"#a39a8a",pointerEvents:"none"}}>🔍</span>
     </div>
     {perCli.filter(g=>meseGruppo(g)>=oggiMese).length>0&&<div style={{marginBottom:20}}>
-      <div style={{fontSize:11,color:"#d6b46a",textTransform:"uppercase",letterSpacing:1,marginBottom:10}}>Da fatturare e incassare</div>
+      <div style={{fontSize:11,color:"#f0cc7c",textTransform:"uppercase",letterSpacing:1,marginBottom:10}}>Da fatturare e incassare</div>
       {perCli.filter(g=>meseGruppo(g)>=oggiMese).map(({gid,cli,ss,chiuso,tot:totG})=>(
-        <div key={gid} style={{...S.card,border:chiuso?"2px solid #7fc99a":"2px solid #d6b46a",marginBottom:10}}>
+        <div key={gid} style={{...S.card,border:chiuso?"2px solid #7fc99a":"2px solid #f0cc7c",marginBottom:10}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:8,marginBottom:8}}>
-            <div style={{flex:1,minWidth:0}}><div style={{color:"#d6b46a",fontWeight:700,fontSize:14}}>{cli.nome}{chiuso&&<span style={{color:"#7fc99a",fontSize:11,fontWeight:600,marginLeft:8}}>✅ Fatturato</span>}</div><div style={{color:"#a39a8a",fontSize:12}}>{ss.length} servizi</div></div>
+            <div style={{flex:1,minWidth:0}}><div style={{color:"#f0cc7c",fontWeight:700,fontSize:14}}>{cli.nome}{chiuso&&<span style={{color:"#7fc99a",fontSize:11,fontWeight:600,marginLeft:8}}>✅ Fatturato</span>}</div><div style={{color:"#a39a8a",fontSize:12}}>{ss.length} servizi</div></div>
             <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:6,flexShrink:0}}>
               <div style={{color:"#7fc99a",fontFamily:"Georgia,serif",fontSize:18,fontWeight:700}}>{fmt(totG)}</div>
-              {!chiuso&&<button onClick={()=>setFattModal(ss.map(s=>s.id))} style={{background:"#2a2218",border:"1px solid #d6b46a",color:"#d6b46a",borderRadius:6,padding:"6px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>📄 Emetti fattura</button>}
+              {!chiuso&&<button onClick={()=>setFattModal(ss.map(s=>s.id))} style={{background:"#2a2218",border:"1px solid #f0cc7c",color:"#f0cc7c",borderRadius:6,padding:"6px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>📄 Emetti fattura</button>}
               <button onClick={()=>{const ids=ss.filter(s=>!s.dataPagamento).map(s=>s.id);if(ids.length)setPagBulkModal(ids);}} style={{background:"#5fae7e",border:"none",color:"white",borderRadius:6,padding:"6px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>💳 Segna tutti pagati</button>
             </div>
           </div>
@@ -392,7 +392,7 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
             {ss.map(s=>{
               const drv=driver.find(d=>d.id===s.driverId);
               const sf=s.statoFattura||"mancante";
-              const fattColor=sf==="emessa"?"#7fc99a":sf==="preparata"?"#e9b949":"#e8826b";
+              const fattColor=sf==="emessa"?"#7fc99a":sf==="preparata"?"#ffcf4d":"#e8826b";
               const fattLabel=sf==="emessa"?"✅ Emessa":sf==="preparata"?"🟡 Preparata":"🔴 Mancante";
               const pagato=!!s.dataPagamento;
               const scaduto=!pagato&&s.data&&(new Date()-new Date(s.data+"T00:00:00"))/86400000>30;
@@ -424,14 +424,14 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
       const gruppiMese=perCli.filter(g=>meseGruppo(g)<oggiMese&&meseGruppo(g)===mese);
       const totPag=pagati.reduce((a,s)=>a+prezzoLordo(s),0);const togglePag=<div onClick={()=>setPagAperti(p=>({...p,[mese]:!p[mese]}))} style={{display:"flex",justifyContent:"space-between",alignItems:"center",background:"#13221a",border:"2px solid #7fc99a",borderRadius:8,padding:"10px 12px",marginBottom:8,cursor:"pointer",color:"#7fc99a",fontSize:13}}><span>✓ Pagati · {pagati.length} {pagati.length===1?"servizio":"servizi"}</span><span>{fmt(totPag)} {pagAperti[mese]?"▾":"▸"}</span></div>;
       return <div key={mese} style={{marginBottom:20}}>
-        <div style={{fontSize:11,color:"#d6b46a",textTransform:"uppercase",letterSpacing:2,marginBottom:8,borderBottom:"1px solid #2e271e",paddingBottom:6}}>{nomeM}</div>
+        <div style={{fontSize:11,color:"#f0cc7c",textTransform:"uppercase",letterSpacing:2,marginBottom:8,borderBottom:"1px solid #2e271e",paddingBottom:6}}>{nomeM}</div>
         {gruppiMese.map(({gid,cli,ss,chiuso,tot:totG})=>(
-          <div key={gid} style={{...S.card,border:chiuso?"2px solid #7fc99a":"2px solid #d6b46a",marginBottom:10}}>
+          <div key={gid} style={{...S.card,border:chiuso?"2px solid #7fc99a":"2px solid #f0cc7c",marginBottom:10}}>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:8,marginBottom:8}}>
-              <div style={{flex:1,minWidth:0}}><div style={{color:"#d6b46a",fontWeight:700,fontSize:14}}>{cli.nome}{chiuso&&<span style={{color:"#7fc99a",fontSize:11,fontWeight:600,marginLeft:8}}>✅ Fatturato</span>}</div><div style={{color:"#a39a8a",fontSize:12}}>{ss.length} servizi</div></div>
+              <div style={{flex:1,minWidth:0}}><div style={{color:"#f0cc7c",fontWeight:700,fontSize:14}}>{cli.nome}{chiuso&&<span style={{color:"#7fc99a",fontSize:11,fontWeight:600,marginLeft:8}}>✅ Fatturato</span>}</div><div style={{color:"#a39a8a",fontSize:12}}>{ss.length} servizi</div></div>
               <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:6,flexShrink:0}}>
                 <div style={{color:"#7fc99a",fontFamily:"Georgia,serif",fontSize:18,fontWeight:700}}>{fmt(totG)}</div>
-                {!chiuso&&<button onClick={()=>setFattModal(ss.map(s=>s.id))} style={{background:"#2a2218",border:"1px solid #d6b46a",color:"#d6b46a",borderRadius:6,padding:"6px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>📄 Emetti fattura</button>}
+                {!chiuso&&<button onClick={()=>setFattModal(ss.map(s=>s.id))} style={{background:"#2a2218",border:"1px solid #f0cc7c",color:"#f0cc7c",borderRadius:6,padding:"6px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>📄 Emetti fattura</button>}
                 <button onClick={()=>{const ids=ss.filter(s=>!s.dataPagamento).map(s=>s.id);if(ids.length)setPagBulkModal(ids);}} style={{background:"#5fae7e",border:"none",color:"white",borderRadius:6,padding:"6px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>💳 Segna tutti pagati</button>
               </div>
             </div>
@@ -439,7 +439,7 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
               {ss.map(s=>{
                 const drv=driver.find(d=>d.id===s.driverId);
                 const sf=s.statoFattura||"mancante";
-                const fattColor=sf==="emessa"?"#7fc99a":sf==="preparata"?"#e9b949":"#e8826b";
+                const fattColor=sf==="emessa"?"#7fc99a":sf==="preparata"?"#ffcf4d":"#e8826b";
                 const fattLabel=sf==="emessa"?"✅ Emessa":sf==="preparata"?"🟡 Preparata":"🔴 Mancante";
                 const pagato=!!s.dataPagamento;
                 const scaduto=!pagato&&s.data&&(new Date()-new Date(s.data+"T00:00:00"))/86400000>30;
@@ -469,11 +469,11 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
           const pagato=!!s.dataPagamento;
           const noFatt=["contanti","paypal","mypos"].includes(s.metodoPagamento);
           const sf=s.statoFattura||"mancante";
-          const fattColor=sf==="emessa"?"#7fc99a":sf==="preparata"?"#e9b949":"#e8826b";
+          const fattColor=sf==="emessa"?"#7fc99a":sf==="preparata"?"#ffcf4d":"#e8826b";
           const fattLabel=sf==="emessa"?"✅ Fattura emessa":sf==="preparata"?"🟡 Preparata":"🔴 Mancante";
           const scaduto=!pagato&&s.data&&(new Date()-new Date(s.data+"T00:00:00"))/86400000>30;
           const giallo=!pagato&&!s.inFattura&&sf==="preparata";
-          return <React.Fragment key={s.id}>{primoPag?togglePag:null}<div key={s.id} onClick={apriDa(s.id)} style={{cursor:"pointer",...S.card,border:s.noShow?"3px solid #00d4ff":pagato?"2px solid #7fc99a":s.statoFattura==="emessa"?"2px solid #7fc99a":scaduto?"3px solid #e8584a":giallo?"3px solid #e9b949":"2px solid #d9634b",boxShadow:s.noShow?"0 0 10px #00d4ff66":pagato?"0 0 8px #7fc99a66":s.statoFattura==="emessa"?"0 0 8px #7fc99a66":scaduto?"0 0 10px #e8584a66":giallo?"0 0 8px #e9b94966":"none",background:pagato?"#1d4029":"#43180f",marginBottom:8,opacity:pagato?0.7:1}}>
+          return <React.Fragment key={s.id}>{primoPag?togglePag:null}<div key={s.id} onClick={apriDa(s.id)} style={{cursor:"pointer",...S.card,border:s.noShow?"3px solid #00d4ff":pagato?"2px solid #7fc99a":s.statoFattura==="emessa"?"2px solid #7fc99a":scaduto?"3px solid #e8584a":giallo?"3px solid #ffcf4d":"2px solid #d9634b",boxShadow:s.noShow?"0 0 10px #00d4ff66":pagato?"0 0 8px #7fc99a66":s.statoFattura==="emessa"?"0 0 8px #7fc99a66":scaduto?"0 0 10px #e8584a66":giallo?"0 0 8px #ffcf4d66":"none",background:pagato?"#1d4029":"#43180f",marginBottom:8,opacity:pagato?0.7:1}}>
             <div style={{marginBottom:6}}>
               <div style={{display:"flex",gap:5,marginBottom:4,flexWrap:"wrap",alignItems:"center"}}>
                 <Badge color={s.tipo==="trasferimento"?"blue":s.tipo==="ar"?"teal":s.tipo==="combinato"?"green":"amber"}>{s.tipo==="trasferimento"?"Trasf.":s.tipo==="ar"?"A/R":s.tipo==="combinato"?"Comb. "+(s.oreDisp||"?")+"h":"Disp. "+(s.oreDisp||"?")+"h"}</Badge>
@@ -481,13 +481,13 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
                 {pagato&&<span style={{color:"#7fc99a",fontSize:11}}>✓ {fmtD(s.dataPagamento)} · {s.metodoPagamento}</span>}
               </div>
               <div style={{color:"#e6e0d4",fontSize:15,fontWeight:600}}>{fmtD(s.data)} {s.ora} — {s.nomeUtente||"—"}</div>
-              <div style={{color:"#a39a8a",fontSize:13}}><span style={{fontWeight:700,color:"#d6b46a",fontSize:15}}>{cli?.nome}</span> · {drv?.nome}</div>
+              <div style={{color:"#a39a8a",fontSize:13}}><span style={{fontWeight:700,color:"#f0cc7c",fontSize:15}}>{cli?.nome}</span> · {drv?.nome}</div>
               <div style={{color:"#a39a8a",fontSize:13}}>{[s.pickup,s.dropoff].filter(Boolean).join(" → ")}</div>
             </div>
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:8,borderTop:"1px solid #2e271e",paddingTop:6}}>
               <span style={{color:"#7fc99a",fontWeight:700,fontFamily:"Georgia,serif",fontSize:16}}>{fmt(prezzoLordo(s))}</span>
               <div style={{display:"flex",gap:6}}>
-                {!pagato&&!s.inFattura&&<button onClick={()=>toggleFattura(s)} style={{background:"#2a2218",border:"1px solid #d6b46a",color:"#d6b46a",borderRadius:6,padding:"4px 10px",cursor:"pointer",fontSize:11,fontWeight:600}}>+ Aggiungi</button>}
+                {!pagato&&!s.inFattura&&<button onClick={()=>toggleFattura(s)} style={{background:"#2a2218",border:"1px solid #f0cc7c",color:"#f0cc7c",borderRadius:6,padding:"4px 10px",cursor:"pointer",fontSize:11,fontWeight:600}}>+ Aggiungi</button>}
                 {!pagato&&<button onClick={()=>setPagId(s.id)} style={{background:"#5fae7e",border:"none",color:"white",borderRadius:6,padding:"6px 12px",cursor:"pointer",fontSize:12,fontWeight:600}}>Paga</button>}
                 {pagato&&<input type="date" value={s.dataPagamento||""} onChange={e=>upd(s.id,{dataPagamento:e.target.value})} style={{background:"#0e0b08",border:"1px solid #5fae7e",borderRadius:4,color:"#7fc99a",padding:"3px 6px",fontSize:11,cursor:"pointer"}}/>}
                 {pagato&&<button onClick={()=>setDelPagId(s.id)} style={{background:"#5fae7e44",border:"1px solid #5fae7e",borderRadius:4,padding:"3px 8px",cursor:"pointer",color:"#7fc99a",fontSize:11}}>✓ Pagato</button>}
@@ -574,7 +574,7 @@ function Report({servizi,spese,clienti,driver,anno}){
         w.document.write("</body></html>");
         w.document.close();
         setTimeout(()=>w.print(),500);
-      }} style={{background:"#d6b46a",color:"#000",border:"none",borderRadius:6,padding:"7px 16px",cursor:"pointer",fontSize:13,fontWeight:700}}>📄 Esporta PDF</button>
+      }} style={{background:"#f0cc7c",color:"#000",border:"none",borderRadius:6,padding:"7px 16px",cursor:"pointer",fontSize:13,fontWeight:700}}>📄 Esporta PDF</button>
     </div>
     <div style={{display:"flex",gap:10,marginBottom:16,flexWrap:"wrap"}}>
       <select style={{...S.inp,flex:1,minWidth:160}} value={filtroC} onChange={e=>setFiltroC(e.target.value)}>
@@ -600,14 +600,14 @@ function Report({servizi,spese,clienti,driver,anno}){
         <div style={{color:"#e8826b",fontSize:11,textTransform:"uppercase",letterSpacing:1}}>Totale Spese</div>
         <div style={{color:"#e8826b",fontFamily:"Georgia,serif",fontSize:26,fontWeight:700}}>{fmt(totSpese)}</div>
       </div>
-      <div style={{...S.card,border:"1px solid #d6b46a44",textAlign:"center"}}>
-        <div style={{color:"#d6b46a",fontSize:11,textTransform:"uppercase",letterSpacing:1}}>Utile Lordo</div>
-        <div style={{color:"#d6b46a",fontFamily:"Georgia,serif",fontSize:26,fontWeight:700}}>{fmt(totEntrate-totSpese)}</div>
+      <div style={{...S.card,border:"1px solid #f0cc7c44",textAlign:"center"}}>
+        <div style={{color:"#f0cc7c",fontSize:11,textTransform:"uppercase",letterSpacing:1}}>Utile Lordo</div>
+        <div style={{color:"#f0cc7c",fontFamily:"Georgia,serif",fontSize:26,fontWeight:700}}>{fmt(totEntrate-totSpese)}</div>
       </div>
     </div>
     {mesiDati.map(m=><div key={m.mm} style={{...S.card,marginBottom:10}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
-        <div style={{color:"#d6b46a",fontWeight:700,fontSize:15}}>{m.nome}</div>
+        <div style={{color:"#f0cc7c",fontWeight:700,fontSize:15}}>{m.nome}</div>
         <div style={{color:"#7fc99a",fontFamily:"Georgia,serif",fontWeight:700,fontSize:16}}>{fmt(m.entrate)}</div>
       </div>
       <div style={{display:"flex",gap:16,flexWrap:"wrap",fontSize:12,color:"#a39a8a"}}>
@@ -651,7 +651,7 @@ function Login({onLogin}){
       </div>
       {err&&<div style={{color:"#e8826b",fontSize:13,marginBottom:16,textAlign:"center"}}>{err}</div>}
       <div style={{textAlign:"center",marginBottom:16}}><button type="button" onClick={async()=>{if(!email){setErr("Inserisci prima la tua email");return;}const{error}=await supa.auth.resetPasswordForEmail(email,{redirectTo:"https://gestionale.blackdiamondtransfert.it"});if(error)setErr("Errore: "+error.message);else setErr("✓ Email di reset inviata — controlla la tua casella");}} style={{background:"none",border:"none",color:"#a39a8a",fontSize:12,cursor:"pointer",textDecoration:"underline"}}>Password dimenticata?</button></div>
-      <button onClick={accedi} disabled={loading} style={{width:"100%",background:"#d6b46a",border:"none",color:"#0b0906",borderRadius:8,padding:"12px",fontSize:15,fontWeight:700,cursor:"pointer",fontFamily:"Georgia,serif",letterSpacing:1}}>{loading?"Accesso in corso...":"Accedi"}</button>
+      <button onClick={accedi} disabled={loading} style={{width:"100%",background:"#f0cc7c",border:"none",color:"#0b0906",borderRadius:8,padding:"12px",fontSize:15,fontWeight:700,cursor:"pointer",fontFamily:"Georgia,serif",letterSpacing:1}}>{loading?"Accesso in corso...":"Accedi"}</button>
     </div>
   </div>;
 }
@@ -846,7 +846,7 @@ function AppContent(){
    +"@media (prefers-reduced-motion: reduce){.p3,.lato,.sb,.sb .sbi,.sb .sbt{transition:none}.sb:active,.sb .sbi,.sb .sbt{transform:none!important}.pg3d{animation:none}}"
    +"@media (prefers-reduced-transparency: reduce){.gl{background:#262019;backdrop-filter:none;-webkit-backdrop-filter:none}}";
   const voce3={width:"100%",height:44,flex:"none",display:"flex",alignItems:"center",gap:12,padding:"0 13px",boxSizing:"border-box",border:"none",borderRadius:14,cursor:"pointer",fontFamily:"inherit",fontSize:15,textAlign:"left",whiteSpace:"nowrap",position:"relative"};
-  const ctl={height:34,padding:"0 12px",borderRadius:11,border:"1px solid rgba(255,226,170,0.12)",background:"rgba(255,236,200,0.05)",color:"#d6b46a",fontSize:13,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:6};
+  const ctl={height:34,padding:"0 12px",borderRadius:11,border:"1px solid rgba(255,226,170,0.12)",background:"rgba(255,236,200,0.05)",color:"#f0cc7c",fontSize:13,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:6};
   const mostraDestra=largo3D&&page!=="calendario"&&page!=="collaboratori";
   const tiltOn=!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const muovi=e=>{if(!tiltOn||e.pointerType!=="mouse"||!rif3D.current)return;const x=e.clientX/window.innerWidth-0.5,y=e.clientY/window.innerHeight-0.5;rif3D.current.style.setProperty("--tx",(-y*3).toFixed(2)+"deg");rif3D.current.style.setProperty("--ty",(x*4).toFixed(2)+"deg");};
@@ -865,7 +865,7 @@ function AppContent(){
             <img src={logoBDT} alt="BDT" style={{height:34,width:"auto",flex:"none"}}/>
             {largoL&&<span style={{whiteSpace:"nowrap",fontFamily:"Georgia,serif",fontSize:15,fontWeight:700,backgroundImage:"linear-gradient(180deg,#f8e9b6 0%,#e0b84e 40%,#c08f22 70%,#8a6212 100%)",WebkitBackgroundClip:"text",backgroundClip:"text",WebkitTextFillColor:"transparent"}}>BDT Gestionale</span>}
           </div>
-          {NAV.map(n=>{const att=page===n.id;return <button key={n.id} className={"sb"+(att?" att":"")} onClick={()=>vai3(n.id)} aria-label={n.l} aria-current={att?"page":undefined} title={largoL?undefined:n.l} style={{...voce3,background:att?"linear-gradient(180deg,#E7C98A,#C9A55C)":"none",color:att?"#0E0B08":"#E6E0D4",fontWeight:att?700:400,boxShadow:att?"0 6px 16px rgba(214,180,106,0.35), inset 0 1px 0 rgba(255,255,255,0.35)":"none"}}>
+          {NAV.map(n=>{const att=page===n.id;return <button key={n.id} className={"sb"+(att?" att":"")} onClick={()=>vai3(n.id)} aria-label={n.l} aria-current={att?"page":undefined} title={largoL?undefined:n.l} style={{...voce3,background:att?"linear-gradient(180deg,#f7dc9e,#dcb767)":"none",color:att?"#0E0B08":"#E6E0D4",fontWeight:att?700:400,boxShadow:att?"0 6px 16px rgba(214,180,106,0.35), inset 0 1px 0 rgba(255,255,255,0.35)":"none"}}>
             <span className="sbi" style={{display:"flex",flex:"none",position:"relative"}}><Ic n={n.i} z={21}/>{n.badge>0&&<span style={{position:"absolute",top:-6,left:13,minWidth:16,height:16,boxSizing:"border-box",padding:"0 4px",borderRadius:8,background:"#D9634B",color:"#fff",fontSize:10,fontWeight:700,lineHeight:"16px",textAlign:"center"}}>{n.badge}</span>}</span>
             {largoL&&<span className="sbt" style={{flex:1,overflow:"hidden",textOverflow:"ellipsis"}}>{n.l}</span>}
           </button>;})}
@@ -889,12 +889,12 @@ function AppContent(){
             {saveStatus&&<span style={{fontSize:12,color:saveStatus.includes("Errore")?"#e8826b":"#7fc99a"}}>{saveStatus}</span>}
             {alerts.length>0&&<button onClick={()=>vai3("driver")} style={{...ctl,color:"#e8826b",borderColor:"#d9634b88",background:"#7a2e1e33"}}><Ic n="wrn" z={13}/>{alerts.length} scadenz{alerts.length===1?"a":"e"}</button>}
             <div style={{...ctl,cursor:"default",gap:4}}><span style={{color:"#a39a8a",fontSize:12}}>Anno</span>
-              <select value={anno} onChange={e=>setAnno(e.target.value)} style={{background:"transparent",border:"none",color:"#d6b46a",fontSize:13,fontWeight:700,cursor:"pointer",outline:"none",fontFamily:"Georgia,serif"}}><option value="tutti">Tutti</option>{anni.map(a=><option key={a} value={a}>{a}</option>)}</select></div>
+              <select value={anno} onChange={e=>setAnno(e.target.value)} style={{background:"transparent",border:"none",color:"#f0cc7c",fontSize:13,fontWeight:700,cursor:"pointer",outline:"none",fontFamily:"Georgia,serif"}}><option value="tutti">Tutti</option>{anni.map(a=><option key={a} value={a}>{a}</option>)}</select></div>
             <button onClick={refreshData} style={ctl}>⟳ Aggiorna</button>
             <button onClick={()=>setImpAperte(true)} aria-label="Impostazioni" style={{...ctl,fontSize:15,padding:"0 10px"}}>⚙️</button>
             <button onClick={exportBk} style={{...ctl,color:"#7fc99a"}}>Backup</button>
             <button onClick={importBk} style={ctl}>Ripristina</button>
-            <button onClick={()=>{setBozzaServizio({});setPage("servizi");}} style={{...ctl,border:"none",background:"#D6B46A",color:"#0E0B08",fontWeight:700,fontSize:14,padding:"0 14px",boxShadow:"0 6px 16px rgba(214,180,106,0.3)"}}>+ Nuovo servizio</button>
+            <button onClick={()=>{setBozzaServizio({});setPage("servizi");}} style={{...ctl,border:"none",background:"#f0cc7c",color:"#0E0B08",fontWeight:700,fontSize:14,padding:"0 14px",boxShadow:"0 6px 16px rgba(214,180,106,0.3)"}}>+ Nuovo servizio</button>
           </div>
         </div>
         <div key={page} className="pg3d" style={{position:"relative",zIndex:1,flex:1,minHeight:0,overflowY:"auto",paddingBottom:24}}>{contenuto}</div>
@@ -903,14 +903,14 @@ function AppContent(){
         {sezione("Incassato "+annoRif,"vs "+annoPrec,<div style={{position:"relative",width:200,height:110,margin:"12px auto 0"}}>
           <svg width="200" height="110" viewBox="0 0 200 110" role="img" aria-label={"Incassato "+annoRif}>
             <path d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke="#2E271E" strokeWidth="14" strokeLinecap="round"/>
-            {archi>0&&<path d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke="#D6B46A" strokeWidth="14" strokeLinecap="round" pathLength="100" strokeDasharray={archi+" 100"} style={{filter:"drop-shadow(0 0 6px rgba(214,180,106,0.5))"}}/>}
+            {archi>0&&<path d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke="#f0cc7c" strokeWidth="14" strokeLinecap="round" pathLength="100" strokeDasharray={archi+" 100"} style={{filter:"drop-shadow(0 0 6px rgba(214,180,106,0.5))"}}/>}
           </svg>
           <div style={{position:"absolute",left:0,right:0,bottom:2,textAlign:"center"}}><div style={{fontSize:22,fontWeight:700,fontVariantNumeric:"tabular-nums"}}>{fmt(incAnno)}</div><div style={{fontSize:12,color:varPerc===null?"#a39a8a":varPerc>=0?"#7FC99A":"#E8826B"}}>{varPerc===null?"nessun dato "+annoPrec:(varPerc>=0?"+":"")+varPerc+"% · "+annoPrec+": "+fmt(incPrec)}</div></div>
         </div>)}
         <section className="gl" style={{padding:"16px 18px"}}>
           <div style={{fontSize:11,fontWeight:600,letterSpacing:1.2,textTransform:"uppercase",color:"#A39A8A"}}>Prossimo servizio</div>
           {prossimo?<div className="pr" onClick={()=>{setApriServizioId(prossimo.id);setPage("servizi");}} style={{cursor:"pointer",borderRadius:10,margin:"4px -6px 0",padding:"2px 6px"}}>
-            <div style={{fontSize:22,fontWeight:700,color:"#D6B46A"}}>{prossimo.ora}{prossimo.data!==oggiISO&&<span style={{fontSize:13,fontWeight:500,color:"#a39a8a"}}> · {fmtD?fmtD(prossimo.data):prossimo.data}</span>}</div>
+            <div style={{fontSize:22,fontWeight:700,color:"#f0cc7c"}}>{prossimo.ora}{prossimo.data!==oggiISO&&<span style={{fontSize:13,fontWeight:500,color:"#a39a8a"}}> · {fmtD?fmtD(prossimo.data):prossimo.data}</span>}</div>
             <div style={{fontSize:13,color:"#E6E0D4"}}>{prossimo.nomeUtente||"—"}{clienti.find(c=>c.id===prossimo.committenteId)?" · "+clienti.find(c=>c.id===prossimo.committenteId).nome:""}</div>
             <div style={{fontSize:12,color:"#A39A8A"}}>{[prossimo.pickup,prossimo.dropoff].filter(Boolean).join(" → ")}</div>
           </div>:<div style={{fontSize:13,color:"#8c877c",marginTop:6}}>Nessun servizio in programma</div>}
@@ -921,7 +921,7 @@ function AppContent(){
           {oggiLista.length===0&&<div style={{fontSize:13,color:"#8c877c"}}>Nessun servizio oggi</div>}
           {oggiLista.map(x=><div key={x.id} className="pr" onClick={()=>{setApriServizioId(x.id);setPage("servizi");}} style={{display:"flex",alignItems:"center",gap:10,padding:"6px",borderRadius:10,cursor:"pointer"}}>
             <span style={{width:8,height:8,borderRadius:4,background:dcol(x.driverId,driver),flex:"none"}}/>
-            <span style={{fontWeight:700,color:"#d6b46a",fontSize:13,fontVariantNumeric:"tabular-nums"}}>{x.ora}</span>
+            <span style={{fontWeight:700,color:"#f0cc7c",fontSize:13,fontVariantNumeric:"tabular-nums"}}>{x.ora}</span>
             <span style={{flex:1,minWidth:0,fontSize:13,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{x.nomeUtente||x.pickup||x.id}</span>
           </div>)}
           <div style={{flex:1}}/>
@@ -943,27 +943,27 @@ function AppContent(){
       </div>
       <div style={{display:"flex",alignItems:"center",gap:6,padding:"8px 0",flexWrap:"wrap"}}>
         {saveStatus&&<span style={{fontSize:11,color:saveStatus.includes("Errore")?"#e8826b":"#7fc99a",background:"#262019",border:"1px solid #2e271e",borderRadius:6,padding:"3px 10px"}}>{saveStatus}</span>}
-        <button onClick={refreshData} style={{fontSize:11,color:"#d6b46a",background:"#262019",border:"1px solid #d6b46a33",borderRadius:6,padding:"3px 10px",cursor:"pointer"}}>⟳ Aggiorna</button>
-        <button onClick={()=>setImpAperte(true)} aria-label="Impostazioni" style={{fontSize:15,lineHeight:1,color:"#d6b46a",background:"#262019",border:"1px solid #d6b46a33",borderRadius:6,padding:"3px 9px",cursor:"pointer"}}>⚙️</button>
+        <button onClick={refreshData} style={{fontSize:11,color:"#f0cc7c",background:"#262019",border:"1px solid #f0cc7c33",borderRadius:6,padding:"3px 10px",cursor:"pointer"}}>⟳ Aggiorna</button>
+        <button onClick={()=>setImpAperte(true)} aria-label="Impostazioni" style={{fontSize:15,lineHeight:1,color:"#f0cc7c",background:"#262019",border:"1px solid #f0cc7c33",borderRadius:6,padding:"3px 9px",cursor:"pointer"}}>⚙️</button>
         {alerts.length>0&&<div style={{display:"flex",alignItems:"center",gap:5,background:"#7a2e1e33",border:"1px solid #d9634b",borderRadius:6,padding:"4px 10px"}}><Ic n="wrn" z={13}/><span style={{color:"#e8826b",fontSize:11}}>{alerts.length} scadenza critica</span></div>}
-        <div style={{display:"flex",alignItems:"center",gap:5,background:"#2a231c",border:"1px solid #d6b46a33",borderRadius:6,padding:"3px 10px"}}>
+        <div style={{display:"flex",alignItems:"center",gap:5,background:"#2a231c",border:"1px solid #f0cc7c33",borderRadius:6,padding:"3px 10px"}}>
           <span style={{color:"#a39a8a",fontSize:11}}>Anno:</span>
-          <select value={anno} onChange={e=>setAnno(e.target.value)} style={{background:"transparent",border:"none",color:"#d6b46a",fontSize:13,fontWeight:700,cursor:"pointer",outline:"none",fontFamily:"Georgia,serif"}}>
+          <select value={anno} onChange={e=>setAnno(e.target.value)} style={{background:"transparent",border:"none",color:"#f0cc7c",fontSize:13,fontWeight:700,cursor:"pointer",outline:"none",fontFamily:"Georgia,serif"}}>
             <option value="tutti">Tutti</option>
             {anni.map(a=><option key={a} value={a}>{a}</option>)}
           </select>
         </div>
         <button onClick={exportBk} style={{background:"#13221a",border:"1px solid #5fae7e55",borderRadius:6,color:"#7fc99a",padding:"5px 10px",cursor:"pointer",fontSize:12}}>Backup</button>
-        <button onClick={importBk} style={{background:"#2a231c",border:"1px solid #d6b46a55",borderRadius:6,color:"#d6b46a",padding:"5px 10px",cursor:"pointer",fontSize:12}}>Ripristina</button>
+        <button onClick={importBk} style={{background:"#2a231c",border:"1px solid #f0cc7c55",borderRadius:6,color:"#f0cc7c",padding:"5px 10px",cursor:"pointer",fontSize:12}}>Ripristina</button>
       </div>
     </div>
     {anno!=="tutti"&&<div style={{background:"#1a1410",borderBottom:"1px solid #2e271e",padding:"5px 14px",display:"flex",alignItems:"center",gap:8}}>
-      <span style={{color:"#d6b46a",fontSize:12}}>Anno {anno}</span>
-      <button onClick={()=>setAnno("tutti")} style={{marginLeft:"auto",background:"none",border:"1px solid #d6b46a44",borderRadius:4,color:"#d6b46a",fontSize:11,padding:"1px 8px",cursor:"pointer"}}>Mostra tutti</button>
+      <span style={{color:"#f0cc7c",fontSize:12}}>Anno {anno}</span>
+      <button onClick={()=>setAnno("tutti")} style={{marginLeft:"auto",background:"none",border:"1px solid #f0cc7c44",borderRadius:4,color:"#f0cc7c",fontSize:11,padding:"1px 8px",cursor:"pointer"}}>Mostra tutti</button>
     </div>}
     {!isPhone&&<div style={{...S.nav,justifyContent:"space-between"}}>
       <div style={{display:"flex",overflowX:"auto"}}>
-      {NAV.map(n=><button key={n.id} onClick={()=>setPage(n.id)} style={{background:"none",border:"none",borderBottom:"2px solid "+(page===n.id?"#d6b46a":"transparent"),color:page===n.id?"#ffffff":"#b5ac9c",fontWeight:page===n.id?700:400,padding:"9px 11px",cursor:"pointer",display:"flex",alignItems:"center",gap:5,fontSize:15,whiteSpace:"nowrap"}}>
+      {NAV.map(n=><button key={n.id} onClick={()=>setPage(n.id)} style={{background:"none",border:"none",borderBottom:"2px solid "+(page===n.id?"#f0cc7c":"transparent"),color:page===n.id?"#ffffff":"#b5ac9c",fontWeight:page===n.id?700:400,padding:"9px 11px",cursor:"pointer",display:"flex",alignItems:"center",gap:5,fontSize:15,whiteSpace:"nowrap"}}>
         <Ic n={n.i} z={13}/>{n.l}
         {n.badge>0&&<span style={{background:"#d9634b",color:"white",borderRadius:10,padding:"1px 5px",fontSize:10,fontWeight:700}}>{n.badge}</span>}
       </button>)}
@@ -980,7 +980,7 @@ function AppContent(){
       const inAltro=altroAperto||ALTRO.some(n=>n.id===page);
       const vai=id=>{setAltroAperto(false);setPage(id);window.scrollTo(0,0);};
       const dots="M5 12h.01 M12 12h.01 M19 12h.01";
-      const tab=(id,l,icona,badge,attivo,onClick,dPath)=><button key={id} className="tb" onClick={onClick} aria-label={l} aria-current={attivo?"page":undefined} style={{flex:1,minWidth:0,border:"none",background:"none",cursor:"pointer",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3,padding:0,color:attivo?"#d6b46a":"#a39a8a",WebkitTapHighlightColor:"transparent"}}>
+      const tab=(id,l,icona,badge,attivo,onClick,dPath)=><button key={id} className="tb" onClick={onClick} aria-label={l} aria-current={attivo?"page":undefined} style={{flex:1,minWidth:0,border:"none",background:"none",cursor:"pointer",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3,padding:0,color:attivo?"#f0cc7c":"#a39a8a",WebkitTapHighlightColor:"transparent"}}>
         <span style={{position:"relative",display:"flex"}}>
           {dPath?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d={dPath}/></svg>:<Ic n={icona} z={24}/>}
           {badge>0&&<span style={{position:"absolute",top:-5,left:14,minWidth:16,height:16,boxSizing:"border-box",padding:"0 4px",borderRadius:8,background:"#d9634b",color:"#fff",fontSize:10,fontWeight:700,lineHeight:"16px",textAlign:"center"}}>{badge}</span>}
@@ -993,8 +993,8 @@ function AppContent(){
         <div role="dialog" aria-label="Altro" aria-hidden={!altroAperto} style={{position:"fixed",left:0,right:0,bottom:0,zIndex:890,boxSizing:"border-box",padding:"8px 14px calc(76px + env(safe-area-inset-bottom))",background:"#262019",borderTop:"1px solid #3a3020",borderRadius:"20px 20px 0 0",transform:altroAperto?"translateY(0)":"translateY(105%)",visibility:altroAperto?"visible":"hidden",transition:rm?"none":"transform 380ms cubic-bezier(0.32,0.72,0,1), visibility 0s linear "+(altroAperto?"0ms":"380ms")}}>
           <div style={{width:36,height:5,borderRadius:3,background:"rgba(255,255,255,0.25)",margin:"0 auto 10px"}}/>
           <div style={{fontSize:22,fontWeight:700,letterSpacing:-0.3,padding:"0 8px 6px",color:"#f2efe8"}}>Altro</div>
-          {ALTRO.map(n=><button key={n.id} onClick={()=>vai(n.id)} style={{width:"100%",height:50,display:"flex",alignItems:"center",gap:14,padding:"0 8px",border:"none",borderRadius:10,background:page===n.id?"rgba(214,180,106,0.14)":"none",color:page===n.id?"#d6b46a":"#f2efe8",fontSize:17,cursor:"pointer",textAlign:"left",fontFamily:"inherit"}}>
-            <span style={{color:"#d6b46a",display:"flex"}}><Ic n={n.i} z={22}/></span>
+          {ALTRO.map(n=><button key={n.id} onClick={()=>vai(n.id)} style={{width:"100%",height:50,display:"flex",alignItems:"center",gap:14,padding:"0 8px",border:"none",borderRadius:10,background:page===n.id?"rgba(214,180,106,0.14)":"none",color:page===n.id?"#f0cc7c":"#f2efe8",fontSize:17,cursor:"pointer",textAlign:"left",fontFamily:"inherit"}}>
+            <span style={{color:"#f0cc7c",display:"flex"}}><Ic n={n.i} z={22}/></span>
             <span style={{flex:1}}>{n.l}</span>
             {n.badge>0&&<span style={{minWidth:18,height:18,boxSizing:"border-box",padding:"0 5px",borderRadius:9,background:"#d9634b",color:"#fff",fontSize:11,fontWeight:700,lineHeight:"18px",textAlign:"center"}}>{n.badge}</span>}
             <span style={{color:"#a39a8a",fontSize:20}}>›</span>
@@ -1005,7 +1005,7 @@ function AppContent(){
         {!kbAperta&&<nav style={{position:"fixed",left:0,right:0,bottom:0,zIndex:900,height:"calc(64px + env(safe-area-inset-bottom))",paddingBottom:"env(safe-area-inset-bottom)",boxSizing:"border-box",display:"flex",alignItems:"center",background:"rgba(21,17,13,0.82)",WebkitBackdropFilter:"blur(24px) saturate(180%)",backdropFilter:"blur(24px) saturate(180%)",borderTop:"1px solid rgba(255,255,255,0.08)"}}>
           {tab("servizi","Servizi","list",0,!inAltro&&page==="servizi",()=>vai("servizi"))}
           {tab("calendario","Calendario","cal",0,!inAltro&&page==="calendario",()=>vai("calendario"))}
-          <div style={{flex:1,display:"flex",justifyContent:"center"}}><button className="tb" aria-label="Nuovo servizio" onClick={()=>{setAltroAperto(false);setBozzaServizio({});setPage("servizi");}} style={{width:52,height:52,marginTop:-14,borderRadius:26,border:"none",background:"#d6b46a",color:"#0e0b08",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",boxShadow:"0 6px 18px rgba(214,180,106,0.35)"}}><Ic n="pls" z={26}/></button></div>
+          <div style={{flex:1,display:"flex",justifyContent:"center"}}><button className="tb" aria-label="Nuovo servizio" onClick={()=>{setAltroAperto(false);setBozzaServizio({});setPage("servizi");}} style={{width:52,height:52,marginTop:-14,borderRadius:26,border:"none",background:"#f0cc7c",color:"#0e0b08",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",boxShadow:"0 6px 18px rgba(214,180,106,0.35)"}}><Ic n="pls" z={26}/></button></div>
           {tab("dapagare","Da Pagare","clk",daPagare,!inAltro&&page==="dapagare",()=>vai("dapagare"))}
           {tab("altro","Altro",null,alerts.length,inAltro,()=>setAltroAperto(v=>!v),dots)}
         </nav>}
