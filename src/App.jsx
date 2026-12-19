@@ -332,7 +332,7 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
   const [filtroC,setFiltroC]=useState("");
   const [pagId,setPagId]=useState(null);
   const [pagAperti,setPagAperti]=useState({});
-  const upd=(id,patch)=>{setServizi(p=>p.map(s=>s.id===id?{...s,...patch}:s));supa.from("servizi").update(Object.fromEntries(Object.entries(patch).map(([k,v])=>[{dataPagamento:"data_pagamento",metodoPagamento:"metodo_pagamento",dataFattura:"data_fattura",statoFattura:"stato_fattura",inFattura:"in_fattura",commissione:"commissione",metodoCommissione:"metodo_commissione",commissionePagataIl:"commissione_pagata_il",gruppoFattura:"gruppo_fattura",noShow:"no_show"}[k]||k,v]))).eq("id",id).then(({error})=>{if(error)console.error("Errore salvataggio servizio:",error);});};
+  const upd=(id,patch)=>{setServizi(p=>p.map(s=>s.id===id?{...s,...patch}:s));supa.from("servizi").update(Object.fromEntries(Object.entries(patch).map(([k,v])=>[{dataPagamento:"data_pagamento",metodoPagamento:"metodo_pagamento",dataFattura:"data_fattura",statoFattura:"stato_fattura",inFattura:"in_fattura",commissione:"commissione",metodoCommissione:"metodo_commissione",commissionePagataIl:"commissione_pagata_il",affido:"affido",commRic:"comm_ricevere",commRicIl:"comm_ricevuta_il",metodoCommRic:"metodo_comm_ricevuta",collabPagatoIl:"collab_pagato_il",metodoCollabPagato:"metodo_collab_pagato",gruppoFattura:"gruppo_fattura",noShow:"no_show"}[k]||k,v]))).eq("id",id).then(({error})=>{if(error)console.error("Errore salvataggio servizio:",error);});};
   const toggleFattura=async(s)=>{
     if(s.inFattura){setServizi(p=>p.map(x=>x.id===s.id?{...x,inFattura:false,gruppoFattura:null}:x));await supa.from("servizi").update({in_fattura:false,gruppo_fattura:null}).eq("id",s.id);return;}
     const aperti=servizi.filter(x=>x.inFattura&&x.committenteId===s.committenteId&&x.statoFattura!=="emessa"&&x.gruppoFattura);
@@ -759,6 +759,7 @@ function AppContent(){
 
   const srvF=useMemo(()=>anno==="tutti"?servizi:servizi.filter(s=>s.data?.startsWith(anno)),[servizi,anno]);
   const spF=useMemo(()=>anno==="tutti"?spese:spese.filter(s=>s.data?.startsWith(anno)),[spese,anno]);
+  const srvFisc=useMemo(()=>srvF.filter(s=>s.affido!=="commissione"),[srvF]);
 
   const exportBk=()=>{
     const blob=new Blob([JSON.stringify({clienti,driver,servizi,spese,at:new Date().toISOString()},null,2)],{type:"application/json"});
@@ -781,7 +782,7 @@ function AppContent(){
   };
 
   const alerts=driver.filter(d=>isExp(d.scadBollo)||isExp(d.scadPatente)||isExp(d.scadAss)||isExp(d.scadRev)||isNear(d.scadBollo)||isNear(d.scadPatente)||isNear(d.scadAss)||isNear(d.scadRev)||(d.ztl||[]).some(z=>z.scaduta||(z.scadenza&&(isExp(z.scadenza)||isNear(z.scadenza)))));
-  const daPagare=srvF.filter(s=>!s.dataPagamento).length;
+  const daPagare=srvFisc.filter(s=>!s.dataPagamento).length;
 
   const NAV=[
     {id:"servizi",l:"Servizi",i:"list"},
@@ -837,16 +838,16 @@ function AppContent(){
       <button onClick={()=>supa.auth.signOut()} style={{background:"none",border:"none",color:"#8c877c",fontSize:12,cursor:"pointer",padding:"9px 11px",whiteSpace:"nowrap",flexShrink:0}}>Esci</button>
     </div>}
     <div style={{...S.cnt,paddingBottom:isPhone?"calc(110px + env(safe-area-inset-bottom))":18}}>
-      {page==="home"&&<Home servizi={srvF} spese={spF} anno={anno} tutteSpese={spese} tracc={tracc}/>}
+      {page==="home"&&<Home servizi={srvFisc} spese={spF} anno={anno} tutteSpese={spese} tracc={tracc}/>}
       {page==="calendario"&&<Calendario servizi={servizi} setServizi={setServizi} driver={driver}/>}
       {page==="servizi"&&<Servizi servizi={srvF} setServizi={setServizi} clienti={clienti} driver={driver} anno={anno} bozza={bozzaServizio} onBozzaUsata={()=>setBozzaServizio(null)} apriId={apriServizioId} onApriUsato={()=>setApriServizioId(null)}/>}
-      {page==="dapagare"&&<DaPagare servizi={srvF} clienti={clienti} driver={driver} setServizi={setServizi} onApriServizio={id=>{setApriServizioId(id);setPage("servizi");}}/>}
+      {page==="dapagare"&&<DaPagare servizi={srvFisc} clienti={clienti} driver={driver} setServizi={setServizi} onApriServizio={id=>{setApriServizioId(id);setPage("servizi");}}/>}
       {page==="commissioni"&&<Commissioni servizi={servizi} setServizi={setServizi} clienti={clienti} driver={driver}/>}
       {page==="spese"&&<Spese spese={spF} setSpese={setSpese} driver={driver} anno={anno}/>}
       {page==="preventivi"&&<Preventivi refreshTick={refreshTick} onCreaServizio={daPreventivoAServizio} clienti={clienti}/>}
       {page==="clienti"&&<Clienti clienti={clienti} setClienti={setClienti} servizi={servizi}/>}
       {page==="driver"&&<Driver driver={driver} setDriver={setDriver}/>}
-      {page==="report"&&<Report servizi={srvF} spese={spF} clienti={clienti} driver={driver} anno={anno}/>}
+      {page==="report"&&<Report servizi={srvFisc} spese={spF} clienti={clienti} driver={driver} anno={anno}/>}
     </div>
     {impAperte&&<Impostazioni regole={regole} setRegole={setRegole} onClose={()=>setImpAperte(false)}/>}
     {isPhone&&(()=>{

@@ -127,10 +127,11 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
   const addVoce=tipo=>setForm(p=>({...p,tratte:[...(p.tratte||[]),{id:uid(),tipo,ora:"",da:"",a:"",ore:tipo==="disposizione"?2:"",durata:tipo==="attesa"?1:""}]}));
   const updVoce=(id,patch)=>setForm(p=>({...p,tratte:(p.tratte||[]).map(v=>v.id===id?{...v,...patch}:v)}));
   const delVoce=id=>setForm(p=>({...p,tratte:(p.tratte||[]).filter(v=>v.id!==id)}));
-  const upd=(id,patch)=>{setServizi(p=>p.map(s=>s.id===id?{...s,...patch}:s));supa.from("servizi").update(Object.fromEntries(Object.entries(patch).map(([k,v])=>[{dataPagamento:"data_pagamento",metodoPagamento:"metodo_pagamento",passeggeri:"passeggeri",bagagli:"bagagli",dataFattura:"data_fattura",statoFattura:"stato_fattura",inFattura:"in_fattura",commissione:"commissione",metodoCommissione:"metodo_commissione",commissionePagataIl:"commissione_pagata_il",gruppoFattura:"gruppo_fattura",noShow:"no_show"}[k]||k,v]))).eq("id",id).then(({error})=>{if(error)console.error("Errore salvataggio servizio:",error);});};
+  const upd=(id,patch)=>{setServizi(p=>p.map(s=>s.id===id?{...s,...patch}:s));supa.from("servizi").update(Object.fromEntries(Object.entries(patch).map(([k,v])=>[{dataPagamento:"data_pagamento",metodoPagamento:"metodo_pagamento",passeggeri:"passeggeri",bagagli:"bagagli",dataFattura:"data_fattura",statoFattura:"stato_fattura",inFattura:"in_fattura",commissione:"commissione",metodoCommissione:"metodo_commissione",commissionePagataIl:"commissione_pagata_il",affido:"affido",commRic:"comm_ricevere",commRicIl:"comm_ricevuta_il",metodoCommRic:"metodo_comm_ricevuta",collabPagatoIl:"collab_pagato_il",metodoCollabPagato:"metodo_collab_pagato",gruppoFattura:"gruppo_fattura",noShow:"no_show"}[k]||k,v]))).eq("id",id).then(({error})=>{if(error)console.error("Errore salvataggio servizio:",error);});};
   const submit=()=>{
     if(!form.data)return alert("Inserire la data");
-    const f=derivaDaTratte(form);
+    const drA=driver.find(d=>d.id===form.driverId);const estA=!!(drA&&drA.tipo==="esterno");
+    const f=derivaDaTratte({...form,affido:estA?(form.affido==="commissione"?"commissione":"fattura"):"mio"});
     setServizi(p=>{const ex=p.find(s=>s.id===form.id);return ex?p.map(s=>s.id===form.id?f:s):[...p,f]});
     setModal(null);
   };
@@ -192,7 +193,9 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
                 {s.numeroVolo&&<Badge color="gray">{s.numeroVolo}</Badge>}
                 {s.dataPagamento&&<Badge color="green">Pagato</Badge>}
                 {s.inFattura&&!s.dataPagamento&&<Badge color="teal">In fattura</Badge>}
-                {(s.statoFattura==="mancante"||!s.statoFattura)&&!["contanti","paypal","mypos"].includes(s.metodoPagamento)&&<Badge color="amber">Fattura mancante</Badge>}
+                {(s.statoFattura==="mancante"||!s.statoFattura)&&s.affido!=="commissione"&&!["contanti","paypal","mypos"].includes(s.metodoPagamento)&&<Badge color="amber">Fattura mancante</Badge>}
+                {s.affido==="commissione"&&<Badge color="green">Ceduto · ti deve {fmt(parseFloat(s.commRic)||0)}</Badge>}
+                {s.affido==="fattura"&&<Badge color="blue">Affidato in fattura{s.prezzoDriver?" · margine "+fmt((parseFloat(s.prezzo)||0)-(parseFloat(s.prezzoDriver)||0)):""}</Badge>}
                 {s.statoFattura==="preparata"&&<Badge color="amber">Fattura preparata</Badge>}
                 {s.statoFattura==="emessa"&&<Badge color="green">Fattura emessa</Badge>}
               </div>
@@ -411,9 +414,16 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
         <F label="Mancia (€)" w="50%"><input style={S.inp} type="number" step="0.01" min="0" value={form.mancia||""} onChange={set("mancia")}/></F>
         <F label="Metodo mancia" w="50%"><select style={S.inp} value={form.metodoMancia||"contanti"} onChange={set("metodoMancia")}>{["contanti","bonifico","carta","mypos","paypal"].map(m=><option key={m} value={m}>{m}</option>)}</select></F>
       </div>
-      <F label="Compenso driver — solo su WhatsApp">
-        <input style={{...S.inp,borderColor:"#d99a2b"}} type="number" step="0.01" value={form.prezzoDriver||""} onChange={set("prezzoDriver")} placeholder="Non visibile in anagrafica"/>
-      </F>
+      {(()=>{const dr=driver.find(d=>d.id===form.driverId);const est=!!(dr&&dr.tipo==="esterno");const af=est?(form.affido==="commissione"?"commissione":"fattura"):"mio";return <>
+        {est&&<F label="Come affidi il servizio al collaboratore"><div style={{display:"flex",gap:8}}>{[["fattura","In fattura"],["commissione","Ceduto a commissione"]].map(([v,l])=><button key={v} type="button" onClick={()=>setForm(p=>({...p,affido:v}))} style={{flex:1,padding:"9px 7px",borderRadius:8,border:"1px solid "+(af===v?"#d6b46a":"#2e271e"),background:af===v?"#d6b46a22":"#0e0b08",color:af===v?"#d6b46a":"#a39a8a",cursor:"pointer",fontSize:13,fontWeight:600}}>{l}</button>)}</div></F>}
+        {af==="commissione"?<>
+          <F label="Commissione che il collaboratore ti deve (€)"><input style={{...S.inp,borderColor:"#7fc99a88"}} type="number" step="0.01" value={form.commRic||""} onChange={e=>setForm(p=>({...p,commRic:e.target.value||null}))}/></F>
+          <div style={{fontSize:12,color:"#a39a8a",margin:"-4px 0 10px"}}>Servizio ceduto: il prezzo non entra nei tuoi incassi, nell'IVA, in Fiscalità né in Da Pagare.</div>
+        </>:<>
+          <F label={est?"Compenso al collaboratore (la fattura che ti emette)":"Compenso driver — solo su WhatsApp"}><input style={{...S.inp,borderColor:"#d99a2b"}} type="number" step="0.01" value={form.prezzoDriver||""} onChange={set("prezzoDriver")} placeholder="Non visibile in anagrafica"/></F>
+          {est&&form.prezzo&&form.prezzoDriver&&<div style={{fontSize:12,color:"#7fc99a",margin:"-4px 0 10px"}}>Margine: {fmt((parseFloat(form.prezzo)||0)-(parseFloat(form.prezzoDriver)||0))}</div>}
+        </>}
+      </>;})()}
       <div style={{display:"flex",gap:10}}>
         <F label="Data fattura" w="50%"><div style={{display:"flex",gap:6}}><input style={S.inp} type="date" value={form.dataFattura||""} onChange={set("dataFattura")}/>{form.dataFattura&&<button onClick={()=>setForm(p=>({...p,dataFattura:""}))} style={{background:"#3a1a14",border:"none",color:"#e8826b",borderRadius:4,padding:"0 10px",cursor:"pointer",fontSize:14}}>✕</button>}</div></F>
         <F label="Data pagamento" w="50%"><div style={{display:"flex",gap:6}}><input style={S.inp} type="date" value={form.dataPagamento||""} onChange={set("dataPagamento")}/>{form.dataPagamento&&<button onClick={()=>setForm(p=>({...p,dataPagamento:""}))} style={{background:"#3a1a14",border:"none",color:"#e8826b",borderRadius:4,padding:"0 10px",cursor:"pointer",fontSize:14}}>✕</button>}</div></F>
