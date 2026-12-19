@@ -881,7 +881,7 @@ function AppContent(){
           </button>
         </nav>
       </div>
-      <main style={{flex:1,minWidth:0,boxSizing:"border-box",padding:"18px 22px 0",display:"flex",flexDirection:"column",gap:12,position:"relative",zIndex:10,borderRadius:26}}>
+      <main style={{flex:1,minWidth:0,boxSizing:"border-box",padding:"18px 22px 0",display:"flex",flexDirection:"column",gap:12,position:"relative",borderRadius:26}}>
         <div aria-hidden="true" style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:0,borderRadius:26,background:"linear-gradient(180deg,#18130e,#0d0a08)",border:"1px solid rgba(255,226,170,0.10)",boxShadow:"inset 0 1px 0 rgba(255,236,200,0.14),0 34px 70px rgba(0,0,0,0.6),0 10px 22px rgba(0,0,0,0.4)"}}/>
         <div style={{position:"relative",zIndex:1,display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,flexWrap:"wrap",flex:"none"}}>
           <div style={{fontSize:13,color:"#A39A8A",textTransform:"capitalize"}}>{new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})} · Anno {anno==="tutti"?"tutti":anno}</div>
