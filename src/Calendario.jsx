@@ -1,10 +1,10 @@
-import React,{useState,useMemo} from "react";
+import React,{useState,useMemo,useRef,useEffect} from "react";
 import {S,DCOL,dcol,Modal,today} from "./shared.jsx";
 
 // ── CALENDARIO ────────────────────────────────────────────────────────────────
 function Calendario({servizi,setServizi,driver}){
   const [date,setDate]=useState(new Date());
-  const [view,setView]=useState("week");
+  const [view,setView]=useState("persone");
   const [editEv,setEditEv]=useState(null);
   const PH=60;
   const wkStart=useMemo(()=>{const d=new Date(date);const day=d.getDay();d.setDate(d.getDate()+(day===0?-6:1-day));d.setHours(0,0,0,0);return d;},[date]);
@@ -15,7 +15,7 @@ function Calendario({servizi,setServizi,driver}){
   const todayStr=today();
   const nav=dir=>{const d=new Date(date);d.setDate(d.getDate()+(view==="week"?dir*7:dir));setDate(d);};
   const navLabel=()=>{
-    if(view==="day")return date.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    if(view!=="week")return date.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
     const e=new Date(wkStart);e.setDate(e.getDate()+6);
     return wkStart.toLocaleDateString("it-IT",{day:"numeric",month:"short"})+" – "+e.toLocaleDateString("it-IT",{day:"numeric",month:"short",year:"numeric"});
   };
@@ -32,10 +32,58 @@ function Calendario({servizi,setServizi,driver}){
   const upd=(id,patch)=>setServizi(p=>p.map(s=>s.id===id?{...s,...patch}:s));
   const HOURS=Array.from({length:24},(_,i)=>i);
 
+  // ── VISTA PERSONE: una riga per autista, 24 ore da sinistra a destra ──
+  const HW=60,RH=58,NW=118;
+  const scrollRef=useRef(null);
+  useEffect(()=>{if(view==="persone"&&scrollRef.current){const h=ds(date)===todayStr?new Date().getHours():7;scrollRef.current.scrollLeft=Math.max(0,(h-1)*HW);}},[view,date]);
+  const giornoS=servizi.filter(s=>s.data===ds(date)&&s.ora).sort((a,b)=>parseT(a.ora)-parseT(b.ora));
+  const sovr=lista=>{const o=new Set();for(let i=0;i<lista.length;i++)for(let j=i+1;j<lista.length;j++){const a=lista[i],b=lista[j];const s1=parseT(a.ora),e1=s1+dur(a),s2=parseT(b.ora),e2=s2+dur(b);if(s1<e2&&s2<e1){o.add(a.id);o.add(b.id);}}return o;};
+  const ora=new Date();
+  const lineaOra=ds(date)===todayStr&&<div style={{position:"absolute",top:0,bottom:0,left:(ora.getHours()+ora.getMinutes()/60)*HW,width:2,background:"#e0604a",zIndex:3}}/>;
+  const etichetta=t=><div key={"g"+t} style={{display:"flex",height:26,borderBottom:"1px solid #2e271e",background:"#120f0b"}}><div style={{position:"sticky",left:0,zIndex:4,padding:"6px 10px",fontSize:10,letterSpacing:0.6,textTransform:"uppercase",color:"#d6b46a",background:"#120f0b",whiteSpace:"nowrap"}}>{t}</div></div>;
+  const riga=(key,nome,sotto,col,lista)=>{const ov=sovr(lista);const fine=[],corsia={};lista.forEach(sv=>{const a=parseT(sv.ora);let k=fine.findIndex(e=>e<=a);if(k<0){k=fine.length;fine.push(0);}fine[k]=a+dur(sv);corsia[sv.id]=k;});const nC=Math.max(1,fine.length),BH=nC>1?40:RH-12,altR=nC>1?nC*(BH+4)+8:RH;return <div key={key} style={{display:"flex",height:altR,borderBottom:"1px solid #1e1a15"}}>
+    <div style={{position:"sticky",left:0,zIndex:4,width:NW,flex:"none",background:"#15110d",borderRight:"1px solid #2e271e",padding:"0 10px",boxSizing:"border-box",display:"flex",alignItems:"center",gap:8}}>
+      <div style={{width:8,height:8,borderRadius:4,background:col,flex:"none"}}/>
+      <div style={{minWidth:0}}><div style={{fontSize:12,color:"#f2efe8",fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{nome}</div>{sotto&&<div style={{fontSize:10,color:"#8c877c",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{sotto}</div>}</div>
+    </div>
+    <div style={{position:"relative",width:24*HW,flex:"none",background:`repeating-linear-gradient(90deg,transparent 0 ${HW-1}px,#1e1a15 ${HW-1}px ${HW}px)`}}>
+      {lista.map(sv=>{const c=sv.driverId?dcol(sv.driverId,driver):"#8c877c";const aff=sv.affido==="fattura"||sv.affido==="commissione";const o=ov.has(sv.id);const st=parseT(sv.ora);const w=Math.max(Math.min(dur(sv),24-st)*HW-3,34);const tr=aff?"dashed ":"solid ";
+        return <div key={sv.id} onClick={()=>setEditEv({...sv})} style={{position:"absolute",top:6+corsia[sv.id]*(BH+4),height:BH,left:st*HW+1,width:w,background:aff?c+"14":c+"33",border:o?"2px solid #e8584a":"1px "+tr+c,borderLeft:o?"3px solid #e8584a":"3px "+tr+c,borderRadius:6,padding:"3px 6px",boxSizing:"border-box",cursor:"pointer",overflow:"hidden",zIndex:2}}>
+          <div style={{fontSize:10,fontWeight:700,color:c,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{sv.ora} {sv.nomeUtente||sv.id}</div>
+          <div style={{fontSize:10,color:"#a39a8a",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{[sv.pickup,sv.dropoff].filter(Boolean).join(" → ")}</div>
+        </div>;})}
+      {lineaOra}
+    </div>
+  </div>;};
+  const interni=driver.filter(d=>d.tipo!=="esterno"),esterni=driver.filter(d=>d.tipo==="esterno");
+  const senza=giornoS.filter(sv=>!sv.driverId||!driver.some(d=>d.id===sv.driverId));
+  const vistaPersone=<div style={{background:"#1a1612",border:"1px solid #2e271e",borderRadius:10,overflow:"hidden"}}>
+    <div ref={scrollRef} style={{overflow:"auto",maxHeight:"62vh",WebkitOverflowScrolling:"touch"}}>
+      <div style={{width:NW+24*HW}}>
+        <div style={{display:"flex",position:"sticky",top:0,zIndex:6,background:"#15110d",borderBottom:"1px solid #2e271e"}}>
+          <div style={{position:"sticky",left:0,zIndex:7,width:NW,flex:"none",background:"#15110d",borderRight:"1px solid #2e271e"}}/>
+          {HOURS.map(h=><div key={h} style={{width:HW,flex:"none",padding:"6px 0 6px 4px",boxSizing:"border-box",fontSize:10,color:"#8c877c"}}>{String(h).padStart(2,"0")}:00</div>)}
+        </div>
+        {interni.length>0&&etichetta("I tuoi autisti")}
+        {interni.map(d=>riga(d.id,d.nome,d.targa,dcol(d.id,driver),giornoS.filter(sv=>sv.driverId===d.id)))}
+        {esterni.length>0&&etichetta("Collaboratori esterni")}
+        {esterni.map(d=>riga(d.id,d.nome,d.azienda||d.targa,dcol(d.id,driver),giornoS.filter(sv=>sv.driverId===d.id)))}
+        {senza.length>0&&etichetta("Senza autista")}
+        {senza.length>0&&riga("senza","Da assegnare","",  "#8c877c",senza)}
+      </div>
+    </div>
+    <div style={{display:"flex",gap:14,flexWrap:"wrap",padding:"8px 12px",borderTop:"1px solid #2e271e",fontSize:10,color:"#8c877c"}}>
+      <span><span style={{display:"inline-block",width:14,height:8,border:"1px solid #d6b46a",background:"#d6b46a33",borderRadius:2,marginRight:5,verticalAlign:"middle"}}/>Tuo</span>
+      <span><span style={{display:"inline-block",width:14,height:8,border:"1px dashed #d6b46a",borderRadius:2,marginRight:5,verticalAlign:"middle"}}/>Affidato</span>
+      <span><span style={{display:"inline-block",width:14,height:8,border:"2px solid #e8584a",borderRadius:2,marginRight:5,verticalAlign:"middle"}}/>Sovrapposto</span>
+      {giornoS.length===0&&<span style={{marginLeft:"auto"}}>Nessun servizio in questo giorno</span>}
+    </div>
+  </div>;
+
   return <div>
     <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:14,flexWrap:"wrap"}}>
       <h2 style={{...S.gld,margin:0,flex:1}}>Calendario</h2>
-      <button style={S.bGr} onClick={()=>setView(v=>v==="week"?"day":"week")}>{view==="week"?"Giorno":"Settimana"}</button>
+      <div style={{display:"flex",background:"#15110d",border:"1px solid #2e271e",borderRadius:10,padding:2}}>{[["persone","Autisti"],["day","Giorno"],["week","Settimana"]].map(([k,l])=><button key={k} onClick={()=>setView(k)} style={{border:"none",borderRadius:8,padding:"6px 10px",fontSize:12,cursor:"pointer",fontFamily:"inherit",background:view===k?"#d6b46a":"transparent",color:view===k?"#0e0b08":"#a39a8a",fontWeight:view===k?700:500}}>{l}</button>)}</div>
       <button style={S.bGr} onClick={()=>setDate(new Date())}>Oggi</button>
       <button style={S.bGr} onClick={()=>nav(-1)}>◀</button>
       <span style={{color:"#e6e0d4",fontSize:12,minWidth:140,textAlign:"center"}}>{navLabel()}</span>
@@ -47,7 +95,8 @@ function Calendario({servizi,setServizi,driver}){
         <span style={{color:"#e6e0d4",fontSize:11}}>{d.nome}{d.targa&&<span style={{color:"#8c877c"}}> · {d.targa}</span>}</span>
       </div>)}
     </div>
-    <div style={{background:"#1a1612",border:"1px solid #2e271e",borderRadius:10,overflow:"hidden"}}>
+    {view==="persone"&&vistaPersone}
+    {view!=="persone"&&<div style={{background:"#1a1612",border:"1px solid #2e271e",borderRadius:10,overflow:"hidden"}}>
       <div style={{display:"grid",gridTemplateColumns:`44px repeat(${days.length},1fr)`}}>
         <div style={{background:"#15110d",borderBottom:"1px solid #2e271e"}}/>
         {days.map((d,i)=>{
@@ -80,7 +129,7 @@ function Calendario({servizi,setServizi,driver}){
           })}
         </div>
       </div>
-    </div>
+    </div>}
     {editEv&&<Modal title={"Modifica — "+editEv.id} onClose={()=>setEditEv(null)}>
       <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
         {[["Data","data","date"],["Ora","ora","time"],["Utente","nomeUtente","text"],["Pick-up","pickup","text"],["Drop-off","dropoff","text"],["Prezzo","prezzo","number"]].map(([l,f,t])=>(
