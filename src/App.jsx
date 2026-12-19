@@ -1,5 +1,5 @@
 import React,{useState,useEffect,useMemo,useRef}from"react";
-import {SUPA_URL,SUPA_KEY,supa,loadAll,saveAll,deleteRecord,uid,fmt,fmtD,today,isExp,isNear,DCOL,dcol,ALIQ_MAP,ivaS,ivaImpon,prezzoLordo,S,Ic,Badge,Modal,DelModal,SwipeToDelete,PagModal,F,mkTracc} from "./shared.jsx";
+import {SUPA_URL,SUPA_KEY,supa,loadAll,saveAll,deleteRecord,uid,fmt,fmtD,today,isExp,isNear,DCOL,dcol,ALIQ_MAP,ivaS,ivaImpon,prezzoLordo,S,Ic,Badge,Modal,DelModal,SwipeToDelete,PagModal,F,mkTracc,IMPOST} from "./shared.jsx";
 import Driver from "./Driver.jsx";
 import Clienti from "./Clienti.jsx";
 import Preventivi from "./Preventivi.jsx";
@@ -714,6 +714,8 @@ function AppContent(){
   const [impAperte,setImpAperte]=useState(false);
   useEffect(()=>{supa.from("tariffario").select("metodi_tracciati").eq("id","default").single().then(({data})=>{if(Array.isArray(data?.metodi_tracciati))setRegole(data.metodi_tracciati);});},[refreshTick]);
   const tracc=useMemo(()=>mkTracc(regole),[regole]);
+  const [sugg,setSugg]=useState(true);
+  useEffect(()=>{supa.from("tariffario").select("suggerimenti_indirizzi").eq("id","default").single().then(({data})=>{const v=data?.suggerimenti_indirizzi!==false;IMPOST.suggerimenti=v;setSugg(v);});},[refreshTick]);
   const refreshData=async()=>{
     if(saveTimer.current)return;
     setSaveStatus("Aggiornamento...");
@@ -852,7 +854,7 @@ function AppContent(){
       {page==="driver"&&<Driver driver={driver} setDriver={setDriver}/>}
       {page==="report"&&<Report servizi={srvFisc} spese={spF} clienti={clienti} driver={driver} anno={anno}/>}
     </div>
-    {impAperte&&<Impostazioni regole={regole} setRegole={setRegole} onClose={()=>setImpAperte(false)}/>}
+    {impAperte&&<Impostazioni regole={regole} setRegole={setRegole} sugg={sugg} setSugg={v=>{IMPOST.suggerimenti=v;setSugg(v);}} onClose={()=>setImpAperte(false)}/>}
     {isPhone&&(()=>{
       const rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const ALTRO=NAV.filter(n=>!["servizi","calendario","dapagare"].includes(n.id));

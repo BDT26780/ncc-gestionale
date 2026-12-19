@@ -1,5 +1,6 @@
 import React,{useState,useEffect}from"react";
 import{eur,S,Ic,Modal,DelModal,F,fmt,uid,today,supa}from"./shared.jsx";
+import Indirizzo from "./Indirizzo.jsx";
 
 // ── PREVENTIVI ────────────────────────────────────────────────────────────────
 const AZIENDA={
@@ -474,8 +475,8 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
             </div>
           </div>
           {r.tipo==="trasferimento"&&<div style={{display:"flex",gap:8,marginTop:8}}>
-            <div style={{flex:"1 1 0",minWidth:0}}><div style={S.lbl}>Da</div><input style={S.inp} value={r.da||""} onChange={e=>updRiga(r.id,{da:e.target.value})} placeholder="Es. Malpensa T1"/></div>
-            <div style={{flex:"1 1 0",minWidth:0}}><div style={S.lbl}>A</div><input style={S.inp} value={r.a||""} onChange={e=>updRiga(r.id,{a:e.target.value})} placeholder="Es. Milano Centrale"/></div>
+            <div style={{flex:"1 1 0",minWidth:0}}><div style={S.lbl}>Da</div><Indirizzo value={r.da||""} onChange={t=>updRiga(r.id,{da:t})} placeholder="Es. Malpensa T1"/></div>
+            <div style={{flex:"1 1 0",minWidth:0}}><div style={S.lbl}>A</div><Indirizzo value={r.a||""} onChange={t=>updRiga(r.id,{a:t})} placeholder="Es. Milano Centrale"/></div>
           </div>}
           {r.tipo==="trasferimento"&&<div style={{display:"flex",gap:8,marginTop:8,alignItems:"flex-end"}}>
             <div style={{flex:"1 1 0",minWidth:0}}><div style={S.lbl}>Km</div><input style={S.inp} type="number" step="0.1" min="0" value={r.km||""} onChange={e=>updRigaKm(r.id,{km:e.target.value})} placeholder="Es. 52"/></div>

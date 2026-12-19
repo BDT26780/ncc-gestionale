@@ -1,4 +1,5 @@
 import React,{useState,useEffect,useRef} from "react";
+import Indirizzo from "./Indirizzo.jsx";
 import {eur,S,Ic,Badge,Modal,DelModal,F,fmt,fmtD,dcol,ivaS,prezzoLordo,uid,today,deleteRecord,SwipeToDelete,PagModal,supa} from "./shared.jsx";
 
 // ── WHATSAPP ──────────────────────────────────────────────────────────────────
@@ -128,6 +129,7 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
   const updVoce=(id,patch)=>setForm(p=>({...p,tratte:(p.tratte||[]).map(v=>v.id===id?{...v,...patch}:v)}));
   const delVoce=id=>setForm(p=>({...p,tratte:(p.tratte||[]).filter(v=>v.id!==id)}));
   const upd=(id,patch)=>{setServizi(p=>p.map(s=>s.id===id?{...s,...patch}:s));supa.from("servizi").update(Object.fromEntries(Object.entries(patch).map(([k,v])=>[{dataPagamento:"data_pagamento",metodoPagamento:"metodo_pagamento",passeggeri:"passeggeri",bagagli:"bagagli",dataFattura:"data_fattura",statoFattura:"stato_fattura",inFattura:"in_fattura",commissione:"commissione",metodoCommissione:"metodo_commissione",commissionePagataIl:"commissione_pagata_il",affido:"affido",commRic:"comm_ricevere",commRicIl:"comm_ricevuta_il",metodoCommRic:"metodo_comm_ricevuta",collabPagatoIl:"collab_pagato_il",metodoCollabPagato:"metodo_collab_pagato",gruppoFattura:"gruppo_fattura",noShow:"no_show"}[k]||k,v]))).eq("id",id).then(({error})=>{if(error)console.error("Errore salvataggio servizio:",error);});};
+  const indirizziUsati=[...new Set(servizi.flatMap(s=>[s.pickup,s.dropoff,...((s.tratte||[]).flatMap(v=>[v.da,v.a]))]).filter(x=>x&&x.trim()))];
   const submit=()=>{
     if(!form.data)return alert("Inserire la data");
     const drA=driver.find(d=>d.id===form.driverId);const estA=!!(drA&&drA.tipo==="esterno");
@@ -365,8 +367,8 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
         <F label="N° Passeggeri" w="50%"><input style={S.inp} type="number" min="1" defaultValue={form.passeggeri||1} key={"pax-"+form.id} onBlur={e=>setForm(p=>({...p,passeggeri:parseInt(e.target.value)||1}))}/></F>
         <F label="N° Bagagli" w="50%"><input style={S.inp} type="number" min="0" value={form.bagagli===undefined||form.bagagli===null?"":form.bagagli} onChange={e=>{const v=e.target.value;setForm(p=>({...p,bagagli:v===""?"":parseInt(v)}))}}/></F>
       </div>
-      <F label="Pick-up"><input style={S.inp} value={form.pickup||""} onChange={set("pickup")}/></F>
-      <F label="Drop-off"><input style={S.inp} value={form.dropoff||""} onChange={set("dropoff")}/></F>
+      <F label="Pick-up"><Indirizzo value={form.pickup||""} onChange={t=>setForm(p=>({...p,pickup:t}))} storico={indirizziUsati}/></F>
+      <F label="Drop-off"><Indirizzo value={form.dropoff||""} onChange={t=>setForm(p=>({...p,dropoff:t}))} storico={indirizziUsati}/></F>
       <div style={{marginTop:6,marginBottom:12}}>
         <div style={S.lbl}>Voci del servizio (per più tratte nello stesso giorno)</div>
         {(form.tratte||[]).map((v,i)=><div key={v.id} style={{background:"#0e0b08",border:"1px solid #2e271e",borderRadius:6,padding:10,marginBottom:8}}>
@@ -377,8 +379,8 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
           {v.tipo==="trasferimento"&&<div>
             <div style={{display:"flex",gap:10}}><F label="Orario" w="40%"><input style={stTempo} type="time" value={v.ora||""} onChange={e=>updVoce(v.id,{ora:e.target.value})}/></F></div>
             <div style={{display:"flex",gap:10}}>
-              <F label="Da" w="50%"><input style={S.inp} value={v.da||""} onChange={e=>updVoce(v.id,{da:e.target.value})}/></F>
-              <F label="A" w="50%"><input style={S.inp} value={v.a||""} onChange={e=>updVoce(v.id,{a:e.target.value})}/></F>
+              <F label="Da" w="50%"><Indirizzo value={v.da||""} onChange={t=>updVoce(v.id,{da:t})} storico={indirizziUsati}/></F>
+              <F label="A" w="50%"><Indirizzo value={v.a||""} onChange={t=>updVoce(v.id,{a:t})} storico={indirizziUsati}/></F>
             </div>
           </div>}
           {v.tipo==="disposizione"&&<div>

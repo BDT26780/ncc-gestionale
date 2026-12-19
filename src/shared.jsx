@@ -131,6 +131,7 @@ export const isExp=d=>d&&new Date(d)<new Date();
 export const isNear=d=>{if(!d)return false;const v=(new Date(d)-new Date())/864e5;return v>=0&&v<=30};
 export const DCOL=["#3b82f6","#f59e0b","#10b981","#ec4899","#8b5cf6","#f97316","#06b6d4","#84cc16"];
 export const dcol=(id,dr)=>{if(!id)return"#8c877c";const i=dr.findIndex(x=>x.id===id);return DCOL[i%DCOL.length]||"#8c877c"};
+export const IMPOST={suggerimenti:true};
 export const METODI=[["contanti","Contanti"],["bonifico","Bonifico"],["carta","Carta"],["mypos","myPOS"],["paypal","PayPal"]];
 export const REGOLA_BASE={dal:"0000-01-01",metodi:["bonifico","carta"]};
 export const mkTracc=regole=>{const rr=[REGOLA_BASE,...(Array.isArray(regole)?regole:[])].filter(r=>r&&r.dal&&Array.isArray(r.metodi)).sort((x,y)=>x.dal.localeCompare(y.dal));return (metodo,data)=>{const d=data||"9999-12-31";let r=rr[0];for(const x of rr){if(x.dal<=d)r=x;}return r.metodi.includes(metodo);};};

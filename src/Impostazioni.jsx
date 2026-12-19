@@ -2,7 +2,7 @@ import {useState} from "react";
 import {S,supa,fmtD,today,Modal,METODI,REGOLA_BASE} from "./shared.jsx";
 
 // ── IMPOSTAZIONI (rotella) ────────────────────────────────────────────────────
-function Impostazioni({regole,setRegole,onClose}){
+function Impostazioni({regole,setRegole,sugg,setSugg,onClose}){
   const ordinate=[...(regole||[])].sort((a,b)=>a.dal.localeCompare(b.dal));
   const attuale=[REGOLA_BASE,...ordinate].filter(r=>r.dal<=today()).pop();
   const [nuova,setNuova]=useState(false);
@@ -47,6 +47,11 @@ function Impostazioni({regole,setRegole,onClose}){
         <button onClick={aggiungi} disabled={!dal||!metodi.length} style={{...S.bG,opacity:!dal||!metodi.length?0.5:1}}>Salva regola</button>
       </div>
     </div>}
+    <div style={{height:1,background:"#2e271e",margin:"18px 0 14px"}}/>
+    <button onClick={()=>{const v=!sugg;setSugg(v);supa.from("tariffario").update({suggerimenti_indirizzi:v}).eq("id","default").then(({error})=>{if(error){console.error("Errore impostazioni:",error);setMsg("Errore nel salvataggio, riprova.");}});}} style={{width:"100%",display:"flex",alignItems:"center",gap:12,padding:"12px 14px",borderRadius:12,border:"1px solid #2e271e",background:"#15110d",color:"#f2efe8",cursor:"pointer",textAlign:"left",fontFamily:"inherit"}}>
+      <span style={{flex:1}}><span style={{display:"block",fontSize:15,fontWeight:600}}>Suggerimenti indirizzi da Google</span><span style={{display:"block",fontSize:12,color:"#a39a8a"}}>Aeroporti e indirizzi già usati compaiono sempre</span></span>
+      <span style={{width:46,height:28,borderRadius:14,background:sugg?"#d6b46a":"#3a3226",position:"relative",flex:"none",transition:"background 200ms ease"}}><span style={{position:"absolute",top:3,left:sugg?21:3,width:22,height:22,borderRadius:11,background:"#f2efe8",transition:"left 200ms ease"}}/></span>
+    </button>
     {msg&&<div style={{marginTop:10,fontSize:13,color:msg.startsWith("Errore")?"#e8826b":"#7fc99a"}}>{msg}</div>}
   </Modal>;
 }
