@@ -144,7 +144,7 @@ export const prezzoLordo=s=>{const p=parseFloat(s.prezzo)||0;return s.ivaSeparat
 // ── STILI ─────────────────────────────────────────────────────────────────────
 export const S={
   pg:{background:"radial-gradient(130% 75% at 0% 0%,#2b2318 0%,#17130f 45%,#0b0a0c 100%) top left/100% 100vh no-repeat,#0b0a0c",minHeight:"100vh",fontFamily:"'Segoe UI',system-ui,sans-serif",color:"#f2efe8"},
-  hdr:{background:"rgba(21,17,13,0.45)",WebkitBackdropFilter:"blur(20px)",backdropFilter:"blur(20px)",borderBottom:"1px solid #2e271e",padding:"0 14px",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:8},
+  hdr:{background:"rgba(21,17,13,0.45)",WebkitBackdropFilter:"blur(20px)",backdropFilter:"blur(20px)",borderBottom:"1px solid #2e271e",padding:"0 14px",paddingTop:"env(safe-area-inset-top)",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:8},
   nav:{background:"rgba(21,17,13,0.45)",WebkitBackdropFilter:"blur(20px)",backdropFilter:"blur(20px)",borderBottom:"1px solid #2e271e",display:"flex",overflowX:"auto",padding:"0 14px"},
   cnt:{padding:"18px 14px",maxWidth:1200,margin:"0 auto"},
   card:{background:"rgba(26,22,18,0.78)",border:"1px solid #3a3020",borderRadius:14,padding:"11px 13px",marginBottom:8},

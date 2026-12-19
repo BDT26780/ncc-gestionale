@@ -4,8 +4,8 @@
   "description": "Gestionale NCC per Black Diamond Transfert",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f1320",
-  "theme_color": "#e8d5a3",
+  "background_color": "#0e0b08",
+  "theme_color": "#0e0b08",
   "orientation": "portrait-primary",
   "icons": [
     {
