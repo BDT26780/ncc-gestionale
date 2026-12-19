@@ -668,6 +668,18 @@ function AppContent(){
   const [page,setPage]=useState("servizi");
   const [bozzaServizio,setBozzaServizio]=useState(null);
   const [apriServizioId,setApriServizioId]=useState(null);
+  const [isPhone,setIsPhone]=useState(()=>window.innerWidth<768);
+  const [kbAperta,setKbAperta]=useState(false);
+  const [altroAperto,setAltroAperto]=useState(false);
+  useEffect(()=>{
+    const campo=t=>t&&(t.tagName==="TEXTAREA"||t.tagName==="SELECT"||(t.tagName==="INPUT"&&!["checkbox","radio","button","submit"].includes(t.type)));
+    const r=()=>setIsPhone(window.innerWidth<768);
+    const fi=e=>{if(campo(e.target))setKbAperta(true);};
+    const fo=()=>setTimeout(()=>{if(!campo(document.activeElement))setKbAperta(false);},120);
+    window.addEventListener("resize",r);document.addEventListener("focusin",fi);document.addEventListener("focusout",fo);
+    return()=>{window.removeEventListener("resize",r);document.removeEventListener("focusin",fi);document.removeEventListener("focusout",fo);};
+  },[]);
+  useEffect(()=>{document.documentElement.style.setProperty("--tabbar-h",isPhone?"64px":"0px");},[isPhone]);
   const daPreventivoAServizio=b=>{
     const nome=(b.clienteNome||"").trim().toLowerCase();
     const cli=clienti.find(c=>c.id===b.committenteId)||(nome?clienti.find(c=>(c.nome||"").trim().toLowerCase()===nome):null);
@@ -772,7 +784,7 @@ function AppContent(){
     {id:"dapagare",l:"Da Pagare",i:"clk",badge:daPagare},
     {id:"commissioni",l:"Commissioni",i:"eur"},
     {id:"spese",l:"Spese",i:"eur"},
-    {id:"home",l:"Home",i:"home"},
+    {id:"home",l:"Fiscalità",i:"home"},
     {id:"preventivi",l:"Preventivi",i:"fatt"},
     {id:"clienti",l:"Committenti",i:"users"},
     {id:"driver",l:"Driver",i:"car",badge:alerts.length},
@@ -809,7 +821,7 @@ function AppContent(){
       <span style={{color:"#d6b46a",fontSize:12}}>Anno {anno}</span>
       <button onClick={()=>setAnno("tutti")} style={{marginLeft:"auto",background:"none",border:"1px solid #d6b46a44",borderRadius:4,color:"#d6b46a",fontSize:11,padding:"1px 8px",cursor:"pointer"}}>Mostra tutti</button>
     </div>}
-    <div style={{...S.nav,justifyContent:"space-between"}}>
+    {!isPhone&&<div style={{...S.nav,justifyContent:"space-between"}}>
       <div style={{display:"flex",overflowX:"auto"}}>
       {NAV.map(n=><button key={n.id} onClick={()=>setPage(n.id)} style={{background:"none",border:"none",borderBottom:"2px solid "+(page===n.id?"#d6b46a":"transparent"),color:page===n.id?"#ffffff":"#b5ac9c",fontWeight:page===n.id?700:400,padding:"9px 11px",cursor:"pointer",display:"flex",alignItems:"center",gap:5,fontSize:15,whiteSpace:"nowrap"}}>
         <Ic n={n.i} z={13}/>{n.l}
@@ -817,8 +829,8 @@ function AppContent(){
       </button>)}
       </div>
       <button onClick={()=>supa.auth.signOut()} style={{background:"none",border:"none",color:"#8c877c",fontSize:12,cursor:"pointer",padding:"9px 11px",whiteSpace:"nowrap",flexShrink:0}}>Esci</button>
-    </div>
-    <div style={S.cnt}>
+    </div>}
+    <div style={{...S.cnt,paddingBottom:isPhone?"calc(110px + env(safe-area-inset-bottom))":18}}>
       {page==="home"&&<Home servizi={srvF} spese={spF} anno={anno} tutteSpese={spese}/>}
       {page==="calendario"&&<Calendario servizi={servizi} setServizi={setServizi} driver={driver}/>}
       {page==="servizi"&&<Servizi servizi={srvF} setServizi={setServizi} clienti={clienti} driver={driver} anno={anno} bozza={bozzaServizio} onBozzaUsata={()=>setBozzaServizio(null)} apriId={apriServizioId} onApriUsato={()=>setApriServizioId(null)}/>}
@@ -830,5 +842,42 @@ function AppContent(){
       {page==="driver"&&<Driver driver={driver} setDriver={setDriver}/>}
       {page==="report"&&<Report servizi={srvF} spese={spF} clienti={clienti} driver={driver} anno={anno}/>}
     </div>
+    {isPhone&&(()=>{
+      const rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const ALTRO=NAV.filter(n=>!["servizi","calendario","dapagare"].includes(n.id));
+      const inAltro=altroAperto||ALTRO.some(n=>n.id===page);
+      const vai=id=>{setAltroAperto(false);setPage(id);window.scrollTo(0,0);};
+      const dots="M5 12h.01 M12 12h.01 M19 12h.01";
+      const tab=(id,l,icona,badge,attivo,onClick,dPath)=><button key={id} className="tb" onClick={onClick} aria-label={l} aria-current={attivo?"page":undefined} style={{flex:1,minWidth:0,border:"none",background:"none",cursor:"pointer",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:3,padding:0,color:attivo?"#d6b46a":"#a39a8a",WebkitTapHighlightColor:"transparent"}}>
+        <span style={{position:"relative",display:"flex"}}>
+          {dPath?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d={dPath}/></svg>:<Ic n={icona} z={24}/>}
+          {badge>0&&<span style={{position:"absolute",top:-5,left:14,minWidth:16,height:16,boxSizing:"border-box",padding:"0 4px",borderRadius:8,background:"#d9634b",color:"#fff",fontSize:10,fontWeight:700,lineHeight:"16px",textAlign:"center"}}>{badge}</span>}
+        </span>
+        <span style={{fontSize:11,fontWeight:attivo?700:500}}>{l}</span>
+      </button>;
+      return <>
+        <style>{".tb{transition:transform 100ms ease-out}.tb:active{transform:scale(0.94)}@media (prefers-reduced-motion: reduce){.tb{transition:none}.tb:active{transform:none}}"}</style>
+        <div onClick={()=>setAltroAperto(false)} style={{position:"fixed",inset:0,zIndex:880,background:"rgba(0,0,0,0.55)",opacity:altroAperto?1:0,pointerEvents:altroAperto?"auto":"none",transition:rm?"none":"opacity 300ms ease"}}/>
+        <div role="dialog" aria-label="Altro" aria-hidden={!altroAperto} style={{position:"fixed",left:0,right:0,bottom:0,zIndex:890,boxSizing:"border-box",padding:"8px 14px calc(76px + env(safe-area-inset-bottom))",background:"#1a1612",borderTop:"1px solid #3a3020",borderRadius:"20px 20px 0 0",transform:altroAperto?"translateY(0)":"translateY(105%)",visibility:altroAperto?"visible":"hidden",transition:rm?"none":"transform 380ms cubic-bezier(0.32,0.72,0,1), visibility 0s linear "+(altroAperto?"0ms":"380ms")}}>
+          <div style={{width:36,height:5,borderRadius:3,background:"rgba(255,255,255,0.25)",margin:"0 auto 10px"}}/>
+          <div style={{fontSize:22,fontWeight:700,letterSpacing:-0.3,padding:"0 8px 6px",color:"#f2efe8"}}>Altro</div>
+          {ALTRO.map(n=><button key={n.id} onClick={()=>vai(n.id)} style={{width:"100%",height:50,display:"flex",alignItems:"center",gap:14,padding:"0 8px",border:"none",borderRadius:10,background:page===n.id?"rgba(214,180,106,0.14)":"none",color:page===n.id?"#d6b46a":"#f2efe8",fontSize:17,cursor:"pointer",textAlign:"left",fontFamily:"inherit"}}>
+            <span style={{color:"#d6b46a",display:"flex"}}><Ic n={n.i} z={22}/></span>
+            <span style={{flex:1}}>{n.l}</span>
+            {n.badge>0&&<span style={{minWidth:18,height:18,boxSizing:"border-box",padding:"0 5px",borderRadius:9,background:"#d9634b",color:"#fff",fontSize:11,fontWeight:700,lineHeight:"18px",textAlign:"center"}}>{n.badge}</span>}
+            <span style={{color:"#a39a8a",fontSize:20}}>›</span>
+          </button>)}
+          <div style={{height:1,background:"#2e271e",margin:"6px 8px"}}/>
+          <button onClick={()=>supa.auth.signOut()} style={{width:"100%",height:50,display:"flex",alignItems:"center",gap:14,padding:"0 8px",border:"none",background:"none",color:"#e8826b",fontSize:17,cursor:"pointer",textAlign:"left",fontFamily:"inherit"}}>Esci</button>
+        </div>
+        {!kbAperta&&<nav style={{position:"fixed",left:0,right:0,bottom:0,zIndex:900,height:"calc(64px + env(safe-area-inset-bottom))",paddingBottom:"env(safe-area-inset-bottom)",boxSizing:"border-box",display:"flex",alignItems:"center",background:"rgba(21,17,13,0.82)",WebkitBackdropFilter:"blur(24px) saturate(180%)",backdropFilter:"blur(24px) saturate(180%)",borderTop:"1px solid rgba(255,255,255,0.08)"}}>
+          {tab("servizi","Servizi","list",0,!inAltro&&page==="servizi",()=>vai("servizi"))}
+          {tab("calendario","Calendario","cal",0,!inAltro&&page==="calendario",()=>vai("calendario"))}
+          <div style={{flex:1,display:"flex",justifyContent:"center"}}><button className="tb" aria-label="Nuovo servizio" onClick={()=>{setAltroAperto(false);setBozzaServizio({});setPage("servizi");}} style={{width:52,height:52,marginTop:-14,borderRadius:26,border:"none",background:"#d6b46a",color:"#0e0b08",display:"flex",alignItems:"center",justifyContent:"center",cursor:"pointer",boxShadow:"0 6px 18px rgba(214,180,106,0.35)"}}><Ic n="pls" z={26}/></button></div>
+          {tab("dapagare","Da Pagare","clk",daPagare,!inAltro&&page==="dapagare",()=>vai("dapagare"))}
+          {tab("altro","Altro",null,alerts.length,inAltro,()=>setAltroAperto(v=>!v),dots)}
+        </nav>}
+      </>;
+    })()}
   </div>;
 }
