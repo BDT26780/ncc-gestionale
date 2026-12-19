@@ -76,12 +76,12 @@ function StatoVolo({numero}){
   const cod=numero.replace(/\s/g,"").toUpperCase();
   const isTreno=/^(FR|IC|REG|RV|FA|EC|EN|ES|\d)/i.test(cod);
   if(isTreno)return <div style={{display:"flex",gap:6,marginTop:5,flexWrap:"wrap"}}>
-    <a href="https://www.viaggiatreno.it/infomobilita/index.jsp" target="_blank" rel="noreferrer" style={{display:"inline-flex",alignItems:"center",gap:4,background:"#1a2a1a",border:"1px solid #16a34a",borderRadius:5,padding:"4px 10px",color:"#4ade80",fontSize:11,fontWeight:700,textDecoration:"none"}}>Trenitalia</a>
-    <a href="https://www.trenord.it/viaggia-con-noi/in-viaggio/" target="_blank" rel="noreferrer" style={{display:"inline-flex",alignItems:"center",gap:4,background:"#1a2a1a",border:"1px solid #16a34a44",borderRadius:5,padding:"4px 10px",color:"#86efac",fontSize:11,fontWeight:700,textDecoration:"none"}}>Trenord</a>
+    <a href="https://www.viaggiatreno.it/infomobilita/index.jsp" target="_blank" rel="noreferrer" style={{display:"inline-flex",alignItems:"center",gap:4,background:"#1a2a1e",border:"1px solid #5fae7e",borderRadius:5,padding:"4px 10px",color:"#7fc99a",fontSize:11,fontWeight:700,textDecoration:"none"}}>Trenitalia</a>
+    <a href="https://www.trenord.it/viaggia-con-noi/in-viaggio/" target="_blank" rel="noreferrer" style={{display:"inline-flex",alignItems:"center",gap:4,background:"#1a2a1e",border:"1px solid #5fae7e44",borderRadius:5,padding:"4px 10px",color:"#a8ddb8",fontSize:11,fontWeight:700,textDecoration:"none"}}>Trenord</a>
   </div>;
   return <div style={{display:"flex",gap:6,marginTop:5,flexWrap:"wrap"}}>
-    <a href="https://it.flightaware.com" target="_blank" rel="noreferrer" style={{display:"inline-flex",alignItems:"center",gap:4,background:"#1a1a3a",border:"1px solid #4285f4",borderRadius:5,padding:"4px 10px",color:"#60a5fa",fontSize:11,fontWeight:700,textDecoration:"none"}}>FlightAware</a>
-    <a href="https://www.flightradar24.com" target="_blank" rel="noreferrer" style={{display:"inline-flex",alignItems:"center",gap:4,background:"#1a1a3a",border:"1px solid #4285f488",borderRadius:5,padding:"4px 10px",color:"#93c5fd",fontSize:11,fontWeight:700,textDecoration:"none"}}>Flightradar24</a>
+    <a href="https://it.flightaware.com" target="_blank" rel="noreferrer" style={{display:"inline-flex",alignItems:"center",gap:4,background:"#1e1a15",border:"1px solid #d6b46a",borderRadius:5,padding:"4px 10px",color:"#d6b46a",fontSize:11,fontWeight:700,textDecoration:"none"}}>FlightAware</a>
+    <a href="https://www.flightradar24.com" target="_blank" rel="noreferrer" style={{display:"inline-flex",alignItems:"center",gap:4,background:"#1e1a15",border:"1px solid #d6b46a88",borderRadius:5,padding:"4px 10px",color:"#e7c98a",fontSize:11,fontWeight:700,textDecoration:"none"}}>Flightradar24</a>
   </div>;
 }
 
@@ -159,34 +159,34 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
 
   return <div>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}}>
-      <h2 style={{...S.gld,margin:0}}>Servizi {anno!=="tutti"&&<span style={{fontSize:14,color:"#60a5fa"}}>— {anno}</span>}</h2>
+      <h2 style={{...S.gld,margin:0}}>Servizi {anno!=="tutti"&&<span style={{fontSize:14,color:"#d6b46a"}}>— {anno}</span>}</h2>
       <button style={S.bG} onClick={()=>{setForm({id:uid(),data:dataFiltro||today(),tipo:"trasferimento",oreDisp:2,aliqIva:"10",ivaSeparata:false,passeggeri:1});setModal("edit")}}><Ic n="pls" z={14}/>Nuovo</button>
     </div>
-    <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:16,marginBottom:14,background:"#1a1f2e",position:"relative",borderRadius:8,padding:"10px"}}>
-      <button onClick={()=>{const d=new Date(dataFiltro+"T12:00:00");d.setDate(d.getDate()-1);setDataFiltro(d.toISOString().slice(0,10));}} style={{background:"none",border:"none",color:"#e8d5a3",fontSize:22,cursor:"pointer",padding:"0 8px"}}>‹</button>
-      <input type="date" id="dateFiltroInput" value={dataFiltro} onChange={e=>setDataFiltro(e.target.value)} style={{background:"none",border:"none",color:"#e8d5a3",fontSize:16,fontFamily:"Georgia,serif",fontWeight:700,cursor:"pointer",textAlign:"center"}}/>
-      <button onClick={()=>{const d=new Date(dataFiltro+"T12:00:00");d.setDate(d.getDate()+1);setDataFiltro(d.toISOString().slice(0,10));}} style={{background:"none",border:"none",color:"#e8d5a3",fontSize:22,cursor:"pointer",padding:"0 8px"}}>›</button>
-      <button onClick={()=>setDataFiltro(today())} style={{position:"absolute",right:12,background:"#2d3550",border:"1px solid #3d4a60",borderRadius:6,color:"#e8d5a3",fontSize:11,cursor:"pointer",padding:"3px 8px",fontWeight:600}}>Oggi</button>
+    <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:16,marginBottom:14,background:"#1a1612",position:"relative",borderRadius:8,padding:"10px"}}>
+      <button onClick={()=>{const d=new Date(dataFiltro+"T12:00:00");d.setDate(d.getDate()-1);setDataFiltro(d.toISOString().slice(0,10));}} style={{background:"none",border:"none",color:"#d6b46a",fontSize:22,cursor:"pointer",padding:"0 8px"}}>‹</button>
+      <input type="date" id="dateFiltroInput" value={dataFiltro} onChange={e=>setDataFiltro(e.target.value)} style={{background:"none",border:"none",color:"#d6b46a",fontSize:16,fontFamily:"Georgia,serif",fontWeight:700,cursor:"pointer",textAlign:"center"}}/>
+      <button onClick={()=>{const d=new Date(dataFiltro+"T12:00:00");d.setDate(d.getDate()+1);setDataFiltro(d.toISOString().slice(0,10));}} style={{background:"none",border:"none",color:"#d6b46a",fontSize:22,cursor:"pointer",padding:"0 8px"}}>›</button>
+      <button onClick={()=>setDataFiltro(today())} style={{position:"absolute",right:12,background:"#2e271e",border:"1px solid #3a3226",borderRadius:6,color:"#d6b46a",fontSize:11,cursor:"pointer",padding:"3px 8px",fontWeight:600}}>Oggi</button>
     </div>
     <div style={{position:"relative",marginBottom:12}}>
       <input style={{...S.inp,paddingLeft:32}} placeholder="Cerca ID, utente, committente, volo..." value={filter} onChange={e=>setFilter(e.target.value)}/>
-      <span style={{position:"absolute",left:10,top:"50%",transform:"translateY(-50%)",color:"#8892a4",pointerEvents:"none"}}><Ic n="src" z={14}/></span>
+      <span style={{position:"absolute",left:10,top:"50%",transform:"translateY(-50%)",color:"#a39a8a",pointerEvents:"none"}}><Ic n="src" z={14}/></span>
     </div>
-    <div style={{display:"flex",justifyContent:"flex-end",marginBottom:10,padding:"6px 10px",background:"#1a1f2e",borderRadius:6,border:"1px solid #2d3550"}}>
-      <span style={{color:"#4ade80",fontFamily:"Georgia,serif",fontWeight:700,fontSize:16}}>Totale: {fmt(filtered.reduce((a,s)=>a+prezzoLordo(s),0))}</span>
-      {filtered.reduce((a,s)=>a+(parseFloat(s.mancia)||0),0)>0&&<span style={{color:"#e8d5a3",fontFamily:"Georgia,serif",fontWeight:700,fontSize:16,marginLeft:10}}>+ mance {fmt(filtered.reduce((a,s)=>a+(parseFloat(s.mancia)||0),0))}</span>}
+    <div style={{display:"flex",justifyContent:"flex-end",marginBottom:10,padding:"6px 10px",background:"#1a1612",borderRadius:6,border:"1px solid #2e271e"}}>
+      <span style={{color:"#7fc99a",fontFamily:"Georgia,serif",fontWeight:700,fontSize:16}}>Totale: {fmt(filtered.reduce((a,s)=>a+prezzoLordo(s),0))}</span>
+      {filtered.reduce((a,s)=>a+(parseFloat(s.mancia)||0),0)>0&&<span style={{color:"#d6b46a",fontFamily:"Georgia,serif",fontWeight:700,fontSize:16,marginLeft:10}}>+ mance {fmt(filtered.reduce((a,s)=>a+(parseFloat(s.mancia)||0),0))}</span>}
     </div>
 
     {filtered.map(s=>{
       const drv=driver.find(d=>d.id===s.driverId);
       const cli=clienti.find(c=>c.id===s.committenteId);
       const col=dcol(s.driverId,driver);
-      return <SwipeToDelete key={s.id} onDelete={()=>setDelId(s.id)}><div style={{...S.card,marginBottom:0,border:s.noShow?"2px solid #00d4ff":s.dataPagamento?"2px solid #4ade80":s.statoFattura==="emessa"?"2px solid #4ade80":s.statoFattura==="preparata"?"2px solid #fbbf24":`1px solid #2d3550`,boxShadow:s.noShow?"0 0 8px #00d4ff66":s.dataPagamento?"0 0 8px #4ade8066":s.statoFattura==="emessa"?"0 0 8px #4ade8066":s.statoFattura==="preparata"?"0 0 8px #fbbf2466":undefined,background:s.dataPagamento?"#0d2a1a":s.noShow?"#00d4ff1a":"#1a1f2e",opacity:s.dataPagamento?0.75:1,...(evid===s.id?{outline:"3px solid #e8d5a3",outlineOffset:2}:{})}} id={"srv-"+s.id}>
+      return <SwipeToDelete key={s.id} onDelete={()=>setDelId(s.id)}><div style={{...S.card,marginBottom:0,border:s.noShow?"2px solid #00d4ff":s.dataPagamento?"2px solid #7fc99a":s.statoFattura==="emessa"?"2px solid #7fc99a":s.statoFattura==="preparata"?"2px solid #e9b949":`1px solid #2e271e`,boxShadow:s.noShow?"0 0 8px #00d4ff66":s.dataPagamento?"0 0 8px #7fc99a66":s.statoFattura==="emessa"?"0 0 8px #7fc99a66":s.statoFattura==="preparata"?"0 0 8px #e9b94966":undefined,background:s.dataPagamento?"#13221a":s.noShow?"#00d4ff1a":"#1a1612",opacity:s.dataPagamento?0.75:1,...(evid===s.id?{outline:"3px solid #d6b46a",outlineOffset:2}:{})}} id={"srv-"+s.id}>
         {inline!==s.id?<div>
           <div style={{display:"flex",flexDirection:"column",gap:8}}>
             <div style={{flex:1,minWidth:170}}>
               <div style={{display:"flex",gap:5,flexWrap:"wrap",marginBottom:4}}>
-                <span style={{color:"#e8d5a3",fontFamily:"monospace",fontSize:11}}>{s.id}</span>
+                <span style={{color:"#d6b46a",fontFamily:"monospace",fontSize:11}}>{s.id}</span>
                 <Badge color={s.tipo==="trasferimento"?"blue":s.tipo==="ar"?"teal":s.tipo==="combinato"?"green":"amber"}>{s.tipo==="trasferimento"?"Trasf.":s.tipo==="ar"?"A/R":s.tipo==="combinato"?"Comb. "+(s.oreDisp||"?")+"h":"Disp. "+(s.oreDisp||"?")+"h"}</Badge>
                 {s.ivaSeparata&&<Badge color="teal">+IVA</Badge>}
                 {s.numeroVolo&&<Badge color="gray">{s.numeroVolo}</Badge>}
@@ -196,39 +196,39 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
                 {s.statoFattura==="preparata"&&<Badge color="amber">Fattura preparata</Badge>}
                 {s.statoFattura==="emessa"&&<Badge color="green">Fattura emessa</Badge>}
               </div>
-              {s.numeroVolo&&<div style={{color:"#e8d5a3",fontSize:13,fontWeight:700,marginTop:4}}>Volo/Treno: {s.numeroVolo}</div>}
+              {s.numeroVolo&&<div style={{color:"#d6b46a",fontSize:13,fontWeight:700,marginTop:4}}>Volo/Treno: {s.numeroVolo}</div>}
               {s.numeroVolo&&<StatoVolo numero={s.numeroVolo}/>}
-              <div style={{color:"#c8d3e0",fontSize:15,fontWeight:600,marginTop:3}}>{fmtD(s.data)} {s.ora} — {s.nomeUtente||"—"}</div>
-              <div style={{color:"#8892a4",fontSize:13}}><span style={{fontWeight:700,color:"#e8d5a3",fontSize:15}}>{cli?.nome||"—"}</span> · <span style={{color:col}}>{drv?.nome||"—"} {drv?.targa&&"("+drv.targa+")"}</span></div>
-              <div style={{color:"#8892a4",fontSize:13}}>{s.tratte&&s.tratte.length?s.tratte.map((t,i)=><div key={t.id||i}>{descrVoce(t)}</div>):[s.pickup,s.dropoff].filter(Boolean).join(" → ")}</div>
-              {(s.passeggeri>1||s.bagagli)&&<div style={{color:"#8892a4",fontSize:11}}>👥 {s.passeggeri||1} pax {s.bagagli?"· 🧳 "+s.bagagli+" bag":""}</div>}
-              {telefoniDi(s).length>0&&<div style={{color:"#8892a4",fontSize:11}}>Pass. WA: {telefoniDi(s).join(" · ")}</div>}
-              {s.dataPagamento&&<div style={{color:"#4b5563",fontSize:11}}>Pagato {fmtD(s.dataPagamento)} · {s.metodoPagamento}</div>}
+              <div style={{color:"#e6e0d4",fontSize:15,fontWeight:600,marginTop:3}}>{fmtD(s.data)} {s.ora} — {s.nomeUtente||"—"}</div>
+              <div style={{color:"#a39a8a",fontSize:13}}><span style={{fontWeight:700,color:"#d6b46a",fontSize:15}}>{cli?.nome||"—"}</span> · <span style={{color:col}}>{drv?.nome||"—"} {drv?.targa&&"("+drv.targa+")"}</span></div>
+              <div style={{color:"#a39a8a",fontSize:13}}>{s.tratte&&s.tratte.length?s.tratte.map((t,i)=><div key={t.id||i}>{descrVoce(t)}</div>):[s.pickup,s.dropoff].filter(Boolean).join(" → ")}</div>
+              {(s.passeggeri>1||s.bagagli)&&<div style={{color:"#a39a8a",fontSize:11}}>👥 {s.passeggeri||1} pax {s.bagagli?"· 🧳 "+s.bagagli+" bag":""}</div>}
+              {telefoniDi(s).length>0&&<div style={{color:"#a39a8a",fontSize:11}}>Pass. WA: {telefoniDi(s).join(" · ")}</div>}
+              {s.dataPagamento&&<div style={{color:"#5a564e",fontSize:11}}>Pagato {fmtD(s.dataPagamento)} · {s.metodoPagamento}</div>}
             </div>
             <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:5}}>
               <div style={{textAlign:"right"}}>
-                <span style={{color:"#4ade80",fontWeight:700,fontSize:16,fontFamily:"Georgia,serif"}}>{fmt(prezzoLordo(s))}</span>
-                <div style={{fontSize:10,color:"#8892a4"}}>imp. {fmt(s.ivaSeparata?parseFloat(s.prezzo)||0:(parseFloat(s.prezzo)||0)/1.1)} + IVA {fmt(ivaS(s))}</div>
+                <span style={{color:"#7fc99a",fontWeight:700,fontSize:16,fontFamily:"Georgia,serif"}}>{fmt(prezzoLordo(s))}</span>
+                <div style={{fontSize:10,color:"#a39a8a"}}>imp. {fmt(s.ivaSeparata?parseFloat(s.prezzo)||0:(parseFloat(s.prezzo)||0)/1.1)} + IVA {fmt(ivaS(s))}</div>
               </div>
               <div style={{display:"flex",gap:4,flexWrap:"wrap",justifyContent:"flex-end"}}>
-                <button onClick={()=>{const sf=s.statoFattura||"mancante";if(sf==="mancante"){upd(s.id,{statoFattura:"preparata"});}else if(sf==="preparata"){setFattServId(s.id);}else{setConfMancanteId(s.id);}}} style={{background:s.statoFattura==="emessa"?"#16a34a22":s.statoFattura==="preparata"?"#d9770622":"#2d3550",border:"1px solid "+(s.statoFattura==="emessa"?"#16a34a":s.statoFattura==="preparata"?"#d97706":"#3d4a60"),borderRadius:4,padding:"6px 12px",color:s.statoFattura==="emessa"?"#4ade80":s.statoFattura==="preparata"?"#fbbf24":"#8892a4",cursor:"pointer",fontSize:13}}>
+                <button onClick={()=>{const sf=s.statoFattura||"mancante";if(sf==="mancante"){upd(s.id,{statoFattura:"preparata"});}else if(sf==="preparata"){setFattServId(s.id);}else{setConfMancanteId(s.id);}}} style={{background:s.statoFattura==="emessa"?"#5fae7e22":s.statoFattura==="preparata"?"#d99a2b22":"#2e271e",border:"1px solid "+(s.statoFattura==="emessa"?"#5fae7e":s.statoFattura==="preparata"?"#d99a2b":"#3a3226"),borderRadius:4,padding:"6px 12px",color:s.statoFattura==="emessa"?"#7fc99a":s.statoFattura==="preparata"?"#e9b949":"#a39a8a",cursor:"pointer",fontSize:13}}>
                   {s.statoFattura==="emessa"?"✅ "+fmtD(s.dataFattura):s.statoFattura==="preparata"?"🟡 Preparata":"🔴 Fattura"}
                 </button>
                 {!s.dataPagamento
-                  ?<button onClick={()=>setPagId(s.id)} style={{background:"#2d3550",border:"1px solid #3d4a60",borderRadius:4,padding:"6px 12px",color:"#8892a4",cursor:"pointer",fontSize:13}}>💳 Paga</button>
-                  :<button onClick={()=>upd(s.id,{dataPagamento:null,metodoPagamento:null})} style={{background:"#16a34a22",border:"1px solid #16a34a",borderRadius:4,padding:"6px 12px",color:"#4ade80",cursor:"pointer",fontSize:13}}>✓ {s.metodoPagamento} ✕</button>
+                  ?<button onClick={()=>setPagId(s.id)} style={{background:"#2e271e",border:"1px solid #3a3226",borderRadius:4,padding:"6px 12px",color:"#a39a8a",cursor:"pointer",fontSize:13}}>💳 Paga</button>
+                  :<button onClick={()=>upd(s.id,{dataPagamento:null,metodoPagamento:null})} style={{background:"#5fae7e22",border:"1px solid #5fae7e",borderRadius:4,padding:"6px 12px",color:"#7fc99a",cursor:"pointer",fontSize:13}}>✓ {s.metodoPagamento} ✕</button>
                 }
                 {!s.noShow?<button onClick={()=>setNoShowId(s.id)} style={{background:"#0e3a4a",border:"1px solid #00d4ff88",borderRadius:4,padding:"6px 12px",color:"#00d4ff",cursor:"pointer",fontSize:13,fontWeight:700}}>🔵 NO SHOW</button>:<button onClick={()=>upd(s.id,{noShow:false})} style={{background:"#00d4ff22",border:"1px solid #00d4ff",borderRadius:4,padding:"6px 12px",color:"#00d4ff",cursor:"pointer",fontSize:13,fontWeight:700}}>🔵 NO SHOW ✕</button>}
                 <button onClick={()=>{setForm({...s});setModal("edit");}} style={{...S.bGr,padding:"10px 18px"}}><Ic n="edt" z={20}/></button>
-                <button onClick={()=>drv?.telefono?apriWA(drv.telefono,msgDriver(s,drv)):alert("Aggiungi WhatsApp al driver")} style={{background:"#1a3d20",border:"1px solid #25d36688",borderRadius:4,padding:"6px 12px",color:"#25d366",cursor:"pointer",fontSize:13,fontWeight:700,opacity:drv?.telefono?1:0.4}}>WA Driver</button>
-                {telefoniDi(s).length>0&&<button onClick={()=>{const msg=msgUtente(s,drv);const tt=telefoniDi(s);if(tt.length>1){setScegliTel({tt,msg});}else setWaPreview({tel:tt[0],msg});}} style={{background:"#1a3520",border:"1px solid #25d36644",borderRadius:4,padding:"6px 12px",color:"#86efac",cursor:"pointer",fontSize:13,fontWeight:700}}>WA Pass.</button>}
-                <button onClick={()=>apriGCal(s,drv,cli)} style={{background:"#1a1a3a",border:"1px solid #4285f4",borderRadius:4,padding:"6px 12px",color:"#4285f4",cursor:"pointer",fontSize:13,fontWeight:700}}>GCal</button>
-                {s.nomeUtente&&<button onClick={()=>setCartelloPass(s.nomeUtente)} style={{background:"#1a1a2a",border:"1px solid #a78bfa",borderRadius:4,padding:"6px 12px",color:"#a78bfa",cursor:"pointer",fontSize:13,fontWeight:700}}>🪧 Cartello</button>}
+                <button onClick={()=>drv?.telefono?apriWA(drv.telefono,msgDriver(s,drv)):alert("Aggiungi WhatsApp al driver")} style={{background:"#1a2a1e",border:"1px solid #25d36688",borderRadius:4,padding:"6px 12px",color:"#25d366",cursor:"pointer",fontSize:13,fontWeight:700,opacity:drv?.telefono?1:0.4}}>WA Driver</button>
+                {telefoniDi(s).length>0&&<button onClick={()=>{const msg=msgUtente(s,drv);const tt=telefoniDi(s);if(tt.length>1){setScegliTel({tt,msg});}else setWaPreview({tel:tt[0],msg});}} style={{background:"#1a2a1e",border:"1px solid #25d36644",borderRadius:4,padding:"6px 12px",color:"#a8ddb8",cursor:"pointer",fontSize:13,fontWeight:700}}>WA Pass.</button>}
+                <button onClick={()=>apriGCal(s,drv,cli)} style={{background:"#1e1a15",border:"1px solid #d6b46a",borderRadius:4,padding:"6px 12px",color:"#d6b46a",cursor:"pointer",fontSize:13,fontWeight:700}}>GCal</button>
+                {s.nomeUtente&&<button onClick={()=>setCartelloPass(s.nomeUtente)} style={{background:"#1a1612",border:"1px solid #b08a45",borderRadius:4,padding:"6px 12px",color:"#b08a45",cursor:"pointer",fontSize:13,fontWeight:700}}>🪧 Cartello</button>}
               </div>
             </div>
           </div>
         </div>:<div>
-          <div style={{color:"#e8d5a3",fontSize:11,marginBottom:8,fontFamily:"monospace"}}>Modifica rapida — {s.id}</div>
+          <div style={{color:"#d6b46a",fontSize:11,marginBottom:8,fontFamily:"monospace"}}>Modifica rapida — {s.id}</div>
           <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
             {[["Utente","nomeUtente","text"],["Pick-up","pickup","text"],["Drop-off","dropoff","text"],["Volo/Treno","numeroVolo","text"],["Tel. Passeggero","telefonoUtente","text"],["Prezzo","prezzo","number"],["Compenso driver","prezzoDriver","number"]].map(([l,f,t])=>(
               <div key={f} style={{flex:"1 1 130px"}}>
@@ -268,13 +268,13 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
         </div>}
       </div></SwipeToDelete>;
     })}
-    {filtered.length===0&&<div style={{color:"#4b5563",textAlign:"center",padding:40}}>Nessun servizio</div>}
+    {filtered.length===0&&<div style={{color:"#5a564e",textAlign:"center",padding:40}}>Nessun servizio</div>}
 
     {delId&&<DelModal title="Eliminare questo servizio?" onClose={()=>setDelId(null)} onConfirm={()=>{deleteRecord("servizi",delId);setServizi(p=>p.filter(x=>x.id!==delId));setDelId(null);}}/>}
     {pagId&&<PagModal onClose={()=>setPagId(null)} onConfirm={(m,d)=>{upd(pagId,{dataPagamento:d||today(),metodoPagamento:m});setPagId(null);}}/>}
     {fattServId&&<Modal title="Data fattura" onClose={()=>setFattServId(null)}>
       <div style={{marginBottom:14}}>
-        <div style={{color:"#8892a4",fontSize:12,marginBottom:6}}>Data emissione fattura</div>
+        <div style={{color:"#a39a8a",fontSize:12,marginBottom:6}}>Data emissione fattura</div>
         <input type="date" id="fattServDate" defaultValue={today()} style={{...S.inp,fontSize:16}}/>
       </div>
       <div style={{display:"flex",justifyContent:"flex-end",gap:8}}>
@@ -285,7 +285,7 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
     {confMancanteId&&<DelModal title="Vuoi tornare a Mancante?" onClose={()=>setConfMancanteId(null)} onConfirm={()=>{upd(confMancanteId,{statoFattura:"mancante",dataFattura:null});setConfMancanteId(null);}}/>}
     {noShowId&&<Modal title="Segna NO SHOW" onClose={()=>setNoShowId(null)}>
       <div style={{marginBottom:14}}>
-        <div style={{color:"#8892a4",fontSize:12,marginBottom:6}}>Nuovo importo (es. penale di cancellazione)</div>
+        <div style={{color:"#a39a8a",fontSize:12,marginBottom:6}}>Nuovo importo (es. penale di cancellazione)</div>
         <input type="number" step="0.01" id="noShowPrice" defaultValue={servizi.find(s=>s.id===noShowId)?.prezzo||""} style={{...S.inp,fontSize:16}}/>
       </div>
       <div style={{display:"flex",justifyContent:"flex-end",gap:8}}>
@@ -299,10 +299,10 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
       onTouchEnd={e=>{const now=Date.now();if(now-lastTap.current<350){setCartelloPass(null);setIntestazioneVisible(true);}lastTap.current=now;}}
     >
       <div onClick={()=>setIntestazioneVisible(p=>!p)} style={{display:intestazioneVisible?"flex":"none",flexDirection:"column",alignItems:"center",gap:16,cursor:"pointer",marginTop:"3vw"}}>
-        <div style={{color:"#c8a96e",fontFamily:"Georgia,serif",fontSize:"4.5vw",letterSpacing:3,textTransform:"uppercase",textAlign:"center",whiteSpace:"nowrap"}}>Black Diamond Transfert</div>
-        <div style={{color:"#c8a96e",fontSize:"5vw",marginTop:"4.5vw",marginBottom:"3vw"}}>◆</div>
+        <div style={{color:"#b8955a",fontFamily:"Georgia,serif",fontSize:"4.5vw",letterSpacing:3,textTransform:"uppercase",textAlign:"center",whiteSpace:"nowrap"}}>Black Diamond Transfert</div>
+        <div style={{color:"#b8955a",fontSize:"5vw",marginTop:"4.5vw",marginBottom:"3vw"}}>◆</div>
       </div>
-      <div style={{width:80,height:1,background:"#c8a96e",opacity:0.6}}></div>
+      <div style={{width:80,height:1,background:"#b8955a",opacity:0.6}}></div>
       <div style={{color:"#fff",fontFamily:"Georgia,serif",fontWeight:700,textAlign:"center",lineHeight:1.4,letterSpacing:3,textShadow:"3px 3px 0px #444,6px 6px 0px #222,8px 8px 12px rgba(0,0,0,0.8)",maxWidth:"90vw",padding:"0 30px",width:"100%"}}>
         {(()=>{
           const words=cartelloPass.toUpperCase().split(" ");
@@ -318,13 +318,13 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
           </div>;
         })()}
       </div>
-      <div style={{width:80,height:1,background:"#c8a96e",opacity:0.6}}></div>
+      <div style={{width:80,height:1,background:"#b8955a",opacity:0.6}}></div>
     </div>}
     {scegliTel&&<Modal title="A quale numero?" onClose={()=>setScegliTel(null)}>
       {scegliTel.tt.map((t,i)=><button key={i} type="button" onClick={()=>{setWaPreview({tel:t,msg:scegliTel.msg});setScegliTel(null);}} style={{...S.bGr,display:"block",width:"100%",textAlign:"left",padding:"12px 14px",fontSize:15,marginBottom:8}}>{t}</button>)}
     </Modal>}
     {waPreview&&<Modal title="Messaggio WhatsApp" onClose={()=>setWaPreview(null)}>
-      <div style={{background:"#0f1320",border:"1px solid #2d3550",borderRadius:8,padding:14,whiteSpace:"pre-wrap",fontSize:14,color:"#c8d3e0",marginBottom:14}}>{waPreview.msg}</div>
+      <div style={{background:"#0e0b08",border:"1px solid #2e271e",borderRadius:8,padding:14,whiteSpace:"pre-wrap",fontSize:14,color:"#e6e0d4",marginBottom:14}}>{waPreview.msg}</div>
       <div style={{display:"flex",justifyContent:"flex-end",gap:8}}>
         <button style={S.bGr} onClick={()=>setWaPreview(null)}>Chiudi</button>
         <button style={S.bG} onClick={()=>{apriWA(waPreview.tel,waPreview.msg);setWaPreview(null);}}>Apri WhatsApp</button>
@@ -356,7 +356,7 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
       </div>)}
       <div style={{display:"flex",gap:10,alignItems:"center",flexWrap:"wrap",marginBottom:11}}>
         <button type="button" onClick={()=>setForm(p=>({...p,telefoniExtra:[...(p.telefoniExtra||[]),{id:uid(),num:""}]}))} style={{...S.bGr,padding:"6px 12px",fontSize:12}}>+ Aggiungi numero</button>
-        <label style={{color:"#8892a4",fontSize:12,display:"flex",gap:6,alignItems:"center"}}><input type="checkbox" checked={!!form.telAdriver} onChange={e=>setForm(p=>({...p,telAdriver:e.target.checked}))}/>Includi i telefoni nel messaggio al driver</label>
+        <label style={{color:"#a39a8a",fontSize:12,display:"flex",gap:6,alignItems:"center"}}><input type="checkbox" checked={!!form.telAdriver} onChange={e=>setForm(p=>({...p,telAdriver:e.target.checked}))}/>Includi i telefoni nel messaggio al driver</label>
       </div>
       <div style={{display:"flex",gap:10}}>
         <F label="N° Passeggeri" w="50%"><input style={S.inp} type="number" min="1" defaultValue={form.passeggeri||1} key={"pax-"+form.id} onBlur={e=>setForm(p=>({...p,passeggeri:parseInt(e.target.value)||1}))}/></F>
@@ -366,9 +366,9 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
       <F label="Drop-off"><input style={S.inp} value={form.dropoff||""} onChange={set("dropoff")}/></F>
       <div style={{marginTop:6,marginBottom:12}}>
         <div style={S.lbl}>Voci del servizio (per più tratte nello stesso giorno)</div>
-        {(form.tratte||[]).map((v,i)=><div key={v.id} style={{background:"#0f1320",border:"1px solid #2d3550",borderRadius:6,padding:10,marginBottom:8}}>
+        {(form.tratte||[]).map((v,i)=><div key={v.id} style={{background:"#0e0b08",border:"1px solid #2e271e",borderRadius:6,padding:10,marginBottom:8}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:6}}>
-            <span style={{color:"#e8d5a3",fontSize:12,fontWeight:700}}>{i+1}. {v.tipo==="trasferimento"?"Trasferimento":v.tipo==="disposizione"?"Disposizione":"Attesa"}</span>
+            <span style={{color:"#d6b46a",fontSize:12,fontWeight:700}}>{i+1}. {v.tipo==="trasferimento"?"Trasferimento":v.tipo==="disposizione"?"Disposizione":"Attesa"}</span>
             <button type="button" onClick={()=>delVoce(v.id)} style={{...S.bR,padding:"3px 8px"}}>🗑</button>
           </div>
           {v.tipo==="trasferimento"&&<div>
@@ -387,21 +387,21 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
           </div>}
         </div>)}
         <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
-          <button type="button" onClick={()=>addVoce("trasferimento")} style={{background:"#1e2a3a",border:"1px solid #3b82f644",borderRadius:5,color:"#60a5fa",padding:"6px 12px",cursor:"pointer",fontSize:12}}>+ Trasferimento</button>
-          <button type="button" onClick={()=>addVoce("disposizione")} style={{background:"#1e2a3a",border:"1px solid #3b82f644",borderRadius:5,color:"#60a5fa",padding:"6px 12px",cursor:"pointer",fontSize:12}}>+ Disposizione</button>
-          <button type="button" onClick={()=>addVoce("attesa")} style={{background:"#1e2a3a",border:"1px solid #3b82f644",borderRadius:5,color:"#60a5fa",padding:"6px 12px",cursor:"pointer",fontSize:12}}>+ Attesa</button>
+          <button type="button" onClick={()=>addVoce("trasferimento")} style={{background:"#1e1a15",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"6px 12px",cursor:"pointer",fontSize:12}}>+ Trasferimento</button>
+          <button type="button" onClick={()=>addVoce("disposizione")} style={{background:"#1e1a15",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"6px 12px",cursor:"pointer",fontSize:12}}>+ Disposizione</button>
+          <button type="button" onClick={()=>addVoce("attesa")} style={{background:"#1e1a15",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"6px 12px",cursor:"pointer",fontSize:12}}>+ Attesa</button>
         </div>
-        {(form.tratte||[]).length>0&&<div style={{color:"#8892a4",fontSize:11,marginTop:6}}>Al salvataggio, orario, presa, destinazione, tipo e durata del servizio vengono calcolati da queste voci (1,5 h per ogni trasferimento, più disposizione e attese). Il campo Durata sopra viene ignorato.</div>}
+        {(form.tratte||[]).length>0&&<div style={{color:"#a39a8a",fontSize:11,marginTop:6}}>Al salvataggio, orario, presa, destinazione, tipo e durata del servizio vengono calcolati da queste voci (1,5 h per ogni trasferimento, più disposizione e attese). Il campo Durata sopra viene ignorato.</div>}
       </div>
       <div style={{display:"flex",gap:10,alignItems:"flex-end"}}>
         <F label="Prezzo EUR" w="35%"><input style={S.inp} type="number" step="0.01" value={form.prezzo||""} onChange={set("prezzo")}/></F>
         <div style={{marginBottom:11}}>
           <label style={S.lbl}>Tipo prezzo</label>
-          <div style={{display:"flex",borderRadius:6,overflow:"hidden",border:"1px solid #2d3550"}}>
-            <button type="button" onClick={()=>setForm(p=>({...p,ivaSeparata:false}))} style={{flex:1,padding:"7px 8px",fontSize:12,cursor:"pointer",fontWeight:600,background:!form.ivaSeparata?"#e8d5a3":"#0f1320",color:!form.ivaSeparata?"#0f1320":"#8892a4",border:"none"}}>IVA inclusa</button>
-            <button type="button" onClick={()=>setForm(p=>({...p,ivaSeparata:true}))} style={{flex:1,padding:"7px 8px",fontSize:12,cursor:"pointer",fontWeight:600,background:form.ivaSeparata?"#e8d5a3":"#0f1320",color:form.ivaSeparata?"#0f1320":"#8892a4",border:"none"}}>+ IVA</button>
+          <div style={{display:"flex",borderRadius:6,overflow:"hidden",border:"1px solid #2e271e"}}>
+            <button type="button" onClick={()=>setForm(p=>({...p,ivaSeparata:false}))} style={{flex:1,padding:"7px 8px",fontSize:12,cursor:"pointer",fontWeight:600,background:!form.ivaSeparata?"#d6b46a":"#0e0b08",color:!form.ivaSeparata?"#0e0b08":"#a39a8a",border:"none"}}>IVA inclusa</button>
+            <button type="button" onClick={()=>setForm(p=>({...p,ivaSeparata:true}))} style={{flex:1,padding:"7px 8px",fontSize:12,cursor:"pointer",fontWeight:600,background:form.ivaSeparata?"#d6b46a":"#0e0b08",color:form.ivaSeparata?"#0e0b08":"#a39a8a",border:"none"}}>+ IVA</button>
           </div>
-          {form.prezzo&&<div style={{fontSize:10,color:"#60a5fa",marginTop:3}}>
+          {form.prezzo&&<div style={{fontSize:10,color:"#d6b46a",marginTop:3}}>
             {form.ivaSeparata?"Tot: "+fmt((parseFloat(form.prezzo)||0)*1.1)+" (IVA: "+fmt((parseFloat(form.prezzo)||0)*0.1)+")":"Imp: "+fmt((parseFloat(form.prezzo)||0)/1.1)+" (IVA: "+fmt((parseFloat(form.prezzo)||0)-(parseFloat(form.prezzo)||0)/1.1)+")"}
           </div>}
         </div>
@@ -412,11 +412,11 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
         <F label="Metodo mancia" w="50%"><select style={S.inp} value={form.metodoMancia||"contanti"} onChange={set("metodoMancia")}>{["contanti","bonifico","carta","mypos","paypal"].map(m=><option key={m} value={m}>{m}</option>)}</select></F>
       </div>
       <F label="Compenso driver — solo su WhatsApp">
-        <input style={{...S.inp,borderColor:"#d97706"}} type="number" step="0.01" value={form.prezzoDriver||""} onChange={set("prezzoDriver")} placeholder="Non visibile in anagrafica"/>
+        <input style={{...S.inp,borderColor:"#d99a2b"}} type="number" step="0.01" value={form.prezzoDriver||""} onChange={set("prezzoDriver")} placeholder="Non visibile in anagrafica"/>
       </F>
       <div style={{display:"flex",gap:10}}>
-        <F label="Data fattura" w="50%"><div style={{display:"flex",gap:6}}><input style={S.inp} type="date" value={form.dataFattura||""} onChange={set("dataFattura")}/>{form.dataFattura&&<button onClick={()=>setForm(p=>({...p,dataFattura:""}))} style={{background:"#3d1515",border:"none",color:"#f87171",borderRadius:4,padding:"0 10px",cursor:"pointer",fontSize:14}}>✕</button>}</div></F>
-        <F label="Data pagamento" w="50%"><div style={{display:"flex",gap:6}}><input style={S.inp} type="date" value={form.dataPagamento||""} onChange={set("dataPagamento")}/>{form.dataPagamento&&<button onClick={()=>setForm(p=>({...p,dataPagamento:""}))} style={{background:"#3d1515",border:"none",color:"#f87171",borderRadius:4,padding:"0 10px",cursor:"pointer",fontSize:14}}>✕</button>}</div></F>
+        <F label="Data fattura" w="50%"><div style={{display:"flex",gap:6}}><input style={S.inp} type="date" value={form.dataFattura||""} onChange={set("dataFattura")}/>{form.dataFattura&&<button onClick={()=>setForm(p=>({...p,dataFattura:""}))} style={{background:"#3a1a14",border:"none",color:"#e8826b",borderRadius:4,padding:"0 10px",cursor:"pointer",fontSize:14}}>✕</button>}</div></F>
+        <F label="Data pagamento" w="50%"><div style={{display:"flex",gap:6}}><input style={S.inp} type="date" value={form.dataPagamento||""} onChange={set("dataPagamento")}/>{form.dataPagamento&&<button onClick={()=>setForm(p=>({...p,dataPagamento:""}))} style={{background:"#3a1a14",border:"none",color:"#e8826b",borderRadius:4,padding:"0 10px",cursor:"pointer",fontSize:14}}>✕</button>}</div></F>
       </div>
       <div style={{display:"flex",gap:10}}>
         <F label="Commissione (€)" w="50%"><input style={S.inp} type="number" step="0.01" value={form.commissione||""} onChange={e=>setForm(p=>({...p,commissione:e.target.value||null}))}/></F>

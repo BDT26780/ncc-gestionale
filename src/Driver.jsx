@@ -25,9 +25,9 @@ function Driver({driver,setDriver}){
     {driver.map((d,i)=><div key={d.id} style={{...S.card,borderLeft:`4px solid ${DCOL[i%DCOL.length]}`}}>
       <div style={{display:"flex",justifyContent:"space-between"}}>
         <div>
-          <div style={{color:"#e2e8f0",fontWeight:600}}>{d.nome}</div>
-          <div style={{color:"#8892a4",fontSize:12}}>{[d.modello,d.targa].filter(Boolean).join(" · ")}</div>
-          {d.telefono&&<div style={{color:"#8892a4",fontSize:12}}>WA: {d.telefono}</div>}
+          <div style={{color:"#f2efe8",fontWeight:600}}>{d.nome}</div>
+          <div style={{color:"#a39a8a",fontSize:12}}>{[d.modello,d.targa].filter(Boolean).join(" · ")}</div>
+          {d.telefono&&<div style={{color:"#a39a8a",fontSize:12}}>WA: {d.telefono}</div>}
         </div>
         <div style={{display:"flex",gap:6}}>
           <button style={S.bGr} onClick={()=>{setForm({...d});setModal(1)}}><Ic n="edt" z={13}/></button>
@@ -43,14 +43,14 @@ function Driver({driver,setDriver}){
         {(d.ztl||[]).filter(z=>z.comune).map((z,idx)=><ScT key={idx} label={"ZTL "+z.comune} data={z.scadenza||null}/>)}
       </div>
     </div>)}
-    {driver.length===0&&<div style={{color:"#4b5563",textAlign:"center",padding:40}}>Nessun driver</div>}
+    {driver.length===0&&<div style={{color:"#5a564e",textAlign:"center",padding:40}}>Nessun driver</div>}
     {delId&&<DelModal title="Eliminare questo driver?" onClose={()=>setDelId(null)} onConfirm={()=>{deleteRecord("driver",delId);setDriver(p=>p.filter(x=>x.id!==delId));setDelId(null);}}/>}
     {modal&&<Modal title={form.nome?"Modifica driver":"Nuovo driver"} onClose={()=>setModal(null)}>
       <F label="Nome e Cognome"><input style={S.inp} value={form.nome||""} onChange={set("nome")}/></F>
       <F label="Genere (per messaggio WhatsApp)">
         <div style={{display:"flex",gap:8}}>
           {[["F","Femminile"],["M","Maschile"]].map(([v,l])=>(
-            <button key={v} type="button" onClick={()=>setForm(p=>({...p,genere:v}))} style={{flex:1,padding:"7px",borderRadius:6,border:`1px solid ${form.genere===v?"#e8d5a3":"#2d3550"}`,background:form.genere===v?"#e8d5a322":"#0f1320",color:form.genere===v?"#e8d5a3":"#8892a4",cursor:"pointer",fontWeight:600,fontSize:13}}>{l}</button>
+            <button key={v} type="button" onClick={()=>setForm(p=>({...p,genere:v}))} style={{flex:1,padding:"7px",borderRadius:6,border:`1px solid ${form.genere===v?"#d6b46a":"#2e271e"}`,background:form.genere===v?"#d6b46a22":"#0e0b08",color:form.genere===v?"#d6b46a":"#a39a8a",cursor:"pointer",fontWeight:600,fontSize:13}}>{l}</button>
           ))}
         </div>
       </F>
@@ -62,7 +62,7 @@ function Driver({driver,setDriver}){
         <F label="WhatsApp (+39...)" w="50%"><input style={S.inp} value={form.telefono||""} onChange={set("telefono")} placeholder="+393331234567"/></F>
         <F label="Email" w="50%"><input style={S.inp} value={form.email||""} onChange={set("email")}/></F>
       </div>
-      <div style={{fontSize:11,color:"#6b7280",marginBottom:10}}>Formato internazionale per invio WA</div>
+      <div style={{fontSize:11,color:"#8c877c",marginBottom:10}}>Formato internazionale per invio WA</div>
       <div style={{display:"flex",gap:10}}>
         <F label="Scad. Bollo" w="50%"><input style={S.inp} type="date" value={form.scadBollo||""} onChange={set("scadBollo")}/></F>
         <F label="Scad. Patente" w="50%"><input style={S.inp} type="date" value={form.scadPatente||""} onChange={set("scadPatente")}/></F>
@@ -73,14 +73,14 @@ function Driver({driver,setDriver}){
       </div>
       <div style={{marginBottom:10}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:6}}>
-          <div style={{fontSize:11,color:"#e8d5a3",textTransform:"uppercase",letterSpacing:1}}>ZTL Autorizzazioni</div>
+          <div style={{fontSize:11,color:"#d6b46a",textTransform:"uppercase",letterSpacing:1}}>ZTL Autorizzazioni</div>
           <button onClick={()=>setForm(p=>({...p,ztl:[...(p.ztl||[]),{comune:"",scadenza:""}]}))} style={{...S.bG,padding:"3px 10px",fontSize:11}}>+ Aggiungi</button>
         </div>
         {(form.ztl||[]).map((z,idx)=>(
           <div key={idx} style={{display:"flex",gap:8,marginBottom:6,alignItems:"center"}}>
             <input style={{...S.inp,flex:2}} placeholder="Comune / ZTL" value={z.comune||""} onChange={e=>setForm(p=>({...p,ztl:p.ztl.map((x,j)=>j===idx?{...x,comune:e.target.value}:x)}))}/>
             <input style={{...S.inp,flex:1}} type="date" value={z.scadenza||""} onChange={e=>setForm(p=>({...p,ztl:p.ztl.map((x,j)=>j===idx?{...x,scadenza:e.target.value}:x)}))} title="Lascia vuoto se permanente"/>
-            <label style={{display:"flex",alignItems:"center",gap:4,fontSize:11,color:"#8892a4",whiteSpace:"nowrap",cursor:"pointer"}}><input type="checkbox" checked={z.permanente||false} onChange={e=>setForm(p=>({...p,ztl:p.ztl.map((x,j)=>j===idx?{...x,permanente:e.target.checked,scadenza:e.target.checked?"":x.scadenza}:x)}))}/> Perm.</label>
+            <label style={{display:"flex",alignItems:"center",gap:4,fontSize:11,color:"#a39a8a",whiteSpace:"nowrap",cursor:"pointer"}}><input type="checkbox" checked={z.permanente||false} onChange={e=>setForm(p=>({...p,ztl:p.ztl.map((x,j)=>j===idx?{...x,permanente:e.target.checked,scadenza:e.target.checked?"":x.scadenza}:x)}))}/> Perm.</label>
             <button onClick={()=>setForm(p=>({...p,ztl:p.ztl.filter((_,j)=>j!==idx)}))} style={{...S.bR,padding:"3px 8px",fontSize:12}}>✕</button>
           </div>
         ))}

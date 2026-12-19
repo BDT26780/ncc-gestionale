@@ -229,7 +229,7 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
 
   const calc=form.righe?calcolaPrev(form,tariff):{sub:0,sgAbs:0,dopoSc:0,iva:0,tot:0};
 
-  if(!loaded)return <div style={{color:"#8892a4",textAlign:"center",padding:40}}>Caricamento preventivi...</div>;
+  if(!loaded)return <div style={{color:"#a39a8a",textAlign:"center",padding:40}}>Caricamento preventivi...</div>;
 
   if(anteprimaPrev){
     const prev=anteprimaPrev;
@@ -365,14 +365,14 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16,flexWrap:"wrap",gap:8}}>
       <h2 style={{...S.gld,margin:0}}>Preventivi</h2>
       <div style={{display:"flex",gap:8}}>
-        <button style={{...S.bGr,fontSize:12,borderColor:showTariff?"#d97706":"#2d3550",color:showTariff?"#d97706":"#8892a4"}} onClick={()=>setShowTariff(t=>!t)}>Tariffario</button>
+        <button style={{...S.bGr,fontSize:12,borderColor:showTariff?"#d99a2b":"#2e271e",color:showTariff?"#d99a2b":"#a39a8a"}} onClick={()=>setShowTariff(t=>!t)}>Tariffario</button>
         <button style={S.bG} onClick={nuovoPreventivo}><Ic n="pls" z={14}/>Nuovo preventivo</button>
       </div>
     </div>
-    {msg&&<div style={{background:"#3d1515",color:"#f87171",borderRadius:6,padding:"8px 12px",marginBottom:12,fontSize:12}}>{msg}</div>}
+    {msg&&<div style={{background:"#3a1a14",color:"#e8826b",borderRadius:6,padding:"8px 12px",marginBottom:12,fontSize:12}}>{msg}</div>}
 
-    {showTariff&&<div style={{background:"#1a1f2e",border:"1px solid #d97706",borderRadius:8,padding:14,marginBottom:14}}>
-      <div style={{color:"#d97706",fontWeight:700,fontSize:12,marginBottom:10,textTransform:"uppercase"}}>Tariffario base — non visibile al cliente</div>
+    {showTariff&&<div style={{background:"#1a1612",border:"1px solid #d99a2b",borderRadius:8,padding:14,marginBottom:14}}>
+      <div style={{color:"#d99a2b",fontWeight:700,fontSize:12,marginBottom:10,textTransform:"uppercase"}}>Tariffario base — non visibile al cliente</div>
       <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
         {[["Trasferimento (€)","prezzoTrasf"],["Ora disposizione (€)","prezzoOra"],["Pedaggio std (€)","pedaggioStd"],["IVA default (%)","iva"]].map(([l,k])=>(
           <div key={k} style={{flex:"1 1 150px"}}>
@@ -384,25 +384,25 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
       <button style={{...S.bG,marginTop:10}} onClick={async()=>{await saveTariffario(tariff);setMsg("Tariffario salvato!");setTimeout(()=>setMsg(""),2000);}}>Salva tariffario</button>
     </div>}
 
-    {preventivi.length===0&&<div style={{...S.card,textAlign:"center",color:"#4b5563",padding:40}}>Nessun preventivo. Creane uno!</div>}
+    {preventivi.length===0&&<div style={{...S.card,textAlign:"center",color:"#5a564e",padding:40}}>Nessun preventivo. Creane uno!</div>}
     {[...preventivi].reverse().map(p=>{
       const c=calcolaPrev(p,tariff);
-      return <div key={p.id} style={{...S.card,borderLeft:"4px solid #e8d5a3"}}>
+      return <div key={p.id} style={{...S.card,borderLeft:"4px solid #d6b46a"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:8}}>
           <div>
-            <div style={{color:"#e8d5a3",fontWeight:700,fontSize:13}}>{p.id}</div>
-            <div style={{color:"#c8d3e0",fontWeight:600,fontSize:14}}>{p.clienteNome||"—"}</div>
-            <div style={{color:"#8892a4",fontSize:12}}>{p.data} · {p.veicolo||"—"}</div>
-            {p.giornoServizio&&<div style={{color:"#8892a4",fontSize:12}}>Giorno servizio: {p.giornoServizio}</div>}
-            <div style={{color:"#8892a4",fontSize:12}}>{p.righe?.filter(r=>!r.nascosta).length||0} voci</div>
+            <div style={{color:"#d6b46a",fontWeight:700,fontSize:13}}>{p.id}</div>
+            <div style={{color:"#e6e0d4",fontWeight:600,fontSize:14}}>{p.clienteNome||"—"}</div>
+            <div style={{color:"#a39a8a",fontSize:12}}>{p.data} · {p.veicolo||"—"}</div>
+            {p.giornoServizio&&<div style={{color:"#a39a8a",fontSize:12}}>Giorno servizio: {p.giornoServizio}</div>}
+            <div style={{color:"#a39a8a",fontSize:12}}>{p.righe?.filter(r=>!r.nascosta).length||0} voci</div>
           </div>
           <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:6}}>
-            <div style={{color:"#4ade80",fontFamily:"Georgia,serif",fontSize:20,fontWeight:700}}>{fmt(c.tot)}</div>
+            <div style={{color:"#7fc99a",fontFamily:"Georgia,serif",fontSize:20,fontWeight:700}}>{fmt(c.tot)}</div>
             <div style={{display:"flex",gap:6,flexWrap:"wrap",justifyContent:"flex-end"}}>
               <button onClick={()=>{setForm({...p});setUsaAnag(!!p.committenteId);setModal("edit");}} style={{...S.bGr,padding:"5px 12px",fontSize:12}}>Modifica</button>
-              <button onClick={()=>creaServizioDaPrev(p,c,tariff,onCreaServizio)} style={{background:"#1a3520",border:"1px solid #4ade8088",borderRadius:6,color:"#4ade80",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>→ Servizio</button>
-              <button onClick={()=>stampaPDF(p)} style={{background:"#1a2a3a",border:"1px solid #3b82f6",borderRadius:6,color:"#60a5fa",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:600}}>PDF / Stampa</button>
-              <button onClick={()=>inviaWA(p)} style={{background:"#1a3d20",border:"1px solid #25d36688",borderRadius:6,color:"#25d366",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>WhatsApp</button>
+              <button onClick={()=>creaServizioDaPrev(p,c,tariff,onCreaServizio)} style={{background:"#1a2a1e",border:"1px solid #7fc99a88",borderRadius:6,color:"#7fc99a",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>→ Servizio</button>
+              <button onClick={()=>stampaPDF(p)} style={{background:"#1e1a15",border:"1px solid #d6b46a",borderRadius:6,color:"#d6b46a",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:600}}>PDF / Stampa</button>
+              <button onClick={()=>inviaWA(p)} style={{background:"#1a2a1e",border:"1px solid #25d36688",borderRadius:6,color:"#25d366",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>WhatsApp</button>
               <button onClick={()=>setDelId(p.id)} style={{...S.bR,padding:"5px 8px"}}>🗑</button>
             </div>
           </div>
@@ -417,7 +417,7 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
         <F label="Data preventivo" w="50%"><input style={stData} type="date" value={form.data||""} onChange={set("data")}/></F>
         <F label="Validità (giorni)" w="50%"><input style={S.inp} type="number" value={form.validita||30} onChange={set("validita")}/></F>
       </div>
-      <label style={{display:"flex",alignItems:"center",gap:8,color:"#c8d3e0",fontSize:13,margin:"4px 0 10px",cursor:"pointer"}}><input type="checkbox" checked={usaAnag} onChange={e=>{setUsaAnag(e.target.checked);if(!e.target.checked)setForm(p=>({...p,committenteId:""}));}}/> Cliente gia' in anagrafica (prendi i dati da li)</label>
+      <label style={{display:"flex",alignItems:"center",gap:8,color:"#e6e0d4",fontSize:13,margin:"4px 0 10px",cursor:"pointer"}}><input type="checkbox" checked={usaAnag} onChange={e=>{setUsaAnag(e.target.checked);if(!e.target.checked)setForm(p=>({...p,committenteId:""}));}}/> Cliente gia' in anagrafica (prendi i dati da li)</label>
       {usaAnag&&<F label="Cliente in anagrafica"><select style={S.inp} value={form.committenteId||""} onChange={e=>scegliCliente(e.target.value)}><option value="">— scegli il cliente —</option>{[...clienti].sort((a,b)=>(a.nome||"").localeCompare(b.nome||"")).map(c=><option key={c.id} value={c.id}>{c.nome}{c.ragioneSociale&&c.ragioneSociale!==c.nome?" ("+c.ragioneSociale+")":""}</option>)}</select></F>}
       <F label="Nome Cliente / Spett.le"><input style={S.inp} value={form.clienteNome||""} onChange={set("clienteNome")} placeholder="Es. Rossi Mario o Azienda Srl"/></F>
       <div style={{display:"flex",gap:10}}>
@@ -439,9 +439,9 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
         <div style={{flex:1,position:"relative"}}>
         </div>
       </div>
-      <div style={{fontSize:11,color:"#e8d5a3",textTransform:"uppercase",letterSpacing:1,margin:"12px 0 8px",borderTop:"1px solid #2d3550",paddingTop:12}}>Voci del preventivo</div>
+      <div style={{fontSize:11,color:"#d6b46a",textTransform:"uppercase",letterSpacing:1,margin:"12px 0 8px",borderTop:"1px solid #2e271e",paddingTop:12}}>Voci del preventivo</div>
       {(form.righe||[]).map((r)=>(
-        <div key={r.id} style={{background:"#0f1320",border:"1px solid #2d3550",borderRadius:6,padding:10,marginBottom:8}}>
+        <div key={r.id} style={{background:"#0e0b08",border:"1px solid #2e271e",borderRadius:6,padding:10,marginBottom:8}}>
           <div style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"flex-end"}}>
             <div style={{flex:"2 1 180px"}}>
               <div style={S.lbl}>Descrizione</div>
@@ -461,12 +461,12 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
             </div>
             <div style={{flex:"1 1 70px",textAlign:"right"}}>
               <div style={S.lbl}>Importo</div>
-              <div style={{color:"#4ade80",fontFamily:"Georgia,serif",fontWeight:700,padding:"7px 0",fontSize:14}}>
+              <div style={{color:"#7fc99a",fontFamily:"Georgia,serif",fontWeight:700,padding:"7px 0",fontSize:14}}>
                 {fmt((parseFloat(r.prezzoUnit)||0)*(parseFloat(r.qta)||1)*(1-(parseFloat(r.sconto)||0)/100))}
               </div>
             </div>
             <div style={{display:"flex",gap:6,alignItems:"center",paddingBottom:2}}>
-              <label style={{display:"flex",alignItems:"center",gap:4,color:"#8892a4",fontSize:11,cursor:"pointer",whiteSpace:"nowrap"}}>
+              <label style={{display:"flex",alignItems:"center",gap:4,color:"#a39a8a",fontSize:11,cursor:"pointer",whiteSpace:"nowrap"}}>
                 <input type="checkbox" checked={!!r.nascosta} onChange={e=>updRiga(r.id,{nascosta:e.target.checked})}/>
                 nascosta
               </label>
@@ -480,18 +480,18 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
           {r.tipo==="trasferimento"&&<div style={{display:"flex",gap:8,marginTop:8,alignItems:"flex-end"}}>
             <div style={{flex:"1 1 0",minWidth:0}}><div style={S.lbl}>Km</div><input style={S.inp} type="number" step="0.1" min="0" value={r.km||""} onChange={e=>updRigaKm(r.id,{km:e.target.value})} placeholder="Es. 52"/></div>
             <div style={{flex:"1 1 0",minWidth:0}}><div style={S.lbl}>€/km</div><input style={S.inp} type="number" step="0.01" min="0" value={r.prezzoKm||""} onChange={e=>updRigaKm(r.id,{prezzoKm:e.target.value})} placeholder="Es. 2.20"/></div>
-            <button type="button" onClick={()=>apriPercorso(r)} style={{background:"#1e2a3a",border:"1px solid #3b82f644",borderRadius:5,color:"#60a5fa",padding:"0 12px",height:34,cursor:"pointer",fontSize:12,whiteSpace:"nowrap"}}>📍 Percorso</button>
+            <button type="button" onClick={()=>apriPercorso(r)} style={{background:"#1e1a15",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"0 12px",height:34,cursor:"pointer",fontSize:12,whiteSpace:"nowrap"}}>📍 Percorso</button>
           </div>}
         </div>
       ))}
 
       <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:14}}>
         {[["trasferimento","+ Trasferimento"],["disposizione","+ Disposizione"],["pedaggio","+ Pedaggio"],["custom","+ Personalizzata"]].map(([tipo,label])=>(
-          <button key={tipo} onClick={()=>addRiga(tipo)} style={{background:"#1e2a3a",border:"1px solid #3b82f644",borderRadius:5,color:"#60a5fa",padding:"6px 12px",cursor:"pointer",fontSize:12}}>{label}</button>
+          <button key={tipo} onClick={()=>addRiga(tipo)} style={{background:"#1e1a15",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"6px 12px",cursor:"pointer",fontSize:12}}>{label}</button>
         ))}
       </div>
 
-      <div style={{background:"#0f1320",border:"1px solid #2d3550",borderRadius:8,padding:12,marginBottom:12}}>
+      <div style={{background:"#0e0b08",border:"1px solid #2e271e",borderRadius:8,padding:12,marginBottom:12}}>
         <div style={{display:"flex",gap:10,marginBottom:10,flexWrap:"wrap"}}>
           <div style={{flex:"1 1 120px"}}>
             <div style={S.lbl}>Sconto globale %</div>
@@ -502,17 +502,17 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
             <input style={S.inp} type="number" value={form.aliqIva||String(tariff.iva)} onChange={set("aliqIva")}/>
           </div>
         </div>
-        <div style={{borderTop:"1px solid #2d3550",paddingTop:8}}>
-          <div style={{display:"flex",justifyContent:"space-between",color:"#8892a4",fontSize:12,marginBottom:3}}><span>Subtotale</span><span>{fmt(calc.sub)}</span></div>
-          {(parseFloat(form.scontoGlobale)||0)>0&&<div style={{display:"flex",justifyContent:"space-between",color:"#f87171",fontSize:12,marginBottom:3}}><span>Sconto {form.scontoGlobale}%</span><span>- {fmt(calc.sgAbs)}</span></div>}
-          <div style={{display:"flex",justifyContent:"space-between",color:"#8892a4",fontSize:12,marginBottom:3}}><span>IVA {form.aliqIva||tariff.iva}%</span><span>{fmt(calc.iva)}</span></div>
-          <div style={{display:"flex",justifyContent:"space-between",color:"#4ade80",fontSize:16,fontWeight:700,fontFamily:"Georgia,serif",borderTop:"1px solid #2d3550",paddingTop:6,marginTop:4}}><span>TOTALE</span><span>{fmt(calc.tot)}</span></div>
+        <div style={{borderTop:"1px solid #2e271e",paddingTop:8}}>
+          <div style={{display:"flex",justifyContent:"space-between",color:"#a39a8a",fontSize:12,marginBottom:3}}><span>Subtotale</span><span>{fmt(calc.sub)}</span></div>
+          {(parseFloat(form.scontoGlobale)||0)>0&&<div style={{display:"flex",justifyContent:"space-between",color:"#e8826b",fontSize:12,marginBottom:3}}><span>Sconto {form.scontoGlobale}%</span><span>- {fmt(calc.sgAbs)}</span></div>}
+          <div style={{display:"flex",justifyContent:"space-between",color:"#a39a8a",fontSize:12,marginBottom:3}}><span>IVA {form.aliqIva||tariff.iva}%</span><span>{fmt(calc.iva)}</span></div>
+          <div style={{display:"flex",justifyContent:"space-between",color:"#7fc99a",fontSize:16,fontWeight:700,fontFamily:"Georgia,serif",borderTop:"1px solid #2e271e",paddingTop:6,marginTop:4}}><span>TOTALE</span><span>{fmt(calc.tot)}</span></div>
         </div>
       </div>
 
       <F label="Modalità di pagamento"><textarea style={{...S.inp,minHeight:55,resize:"vertical"}} value={form.metodiPagamento||""} onChange={set("metodiPagamento")}/></F>
       <div style={S.lbl}>Messaggi sul preventivo (visibili al cliente)</div>
-      {[["vitto","Spese di vitto e alloggio a carico del cliente"],["conferma","Richiesta di conferma del preventivo"],["saluti","Cordiali saluti"]].map(([k,l])=>(<label key={k} style={{display:"flex",alignItems:"center",gap:8,color:"#c8d3e0",fontSize:13,margin:"4px 0",cursor:"pointer"}}><input type="checkbox" checked={!!(form.msgStd||{})[k]} onChange={e=>setForm(p=>({...p,msgStd:{...(p.msgStd||{}),[k]:e.target.checked}}))}/>{l}</label>))}
+      {[["vitto","Spese di vitto e alloggio a carico del cliente"],["conferma","Richiesta di conferma del preventivo"],["saluti","Cordiali saluti"]].map(([k,l])=>(<label key={k} style={{display:"flex",alignItems:"center",gap:8,color:"#e6e0d4",fontSize:13,margin:"4px 0",cursor:"pointer"}}><input type="checkbox" checked={!!(form.msgStd||{})[k]} onChange={e=>setForm(p=>({...p,msgStd:{...(p.msgStd||{}),[k]:e.target.checked}}))}/>{l}</label>))}
       <F label="Messaggio personalizzato (scrivilo tu)"><textarea style={{...S.inp,minHeight:65,resize:"vertical"}} value={form.note||""} onChange={set("note")} placeholder="Testo solo per questo preventivo"/></F>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:10,gap:8,flexWrap:"wrap"}}>
         <button style={{...S.bGr,fontSize:12}} onClick={()=>stampaPDF(form)}>Anteprima PDF</button>

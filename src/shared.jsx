@@ -130,7 +130,7 @@ export const today=()=>new Date().toISOString().slice(0,10);
 export const isExp=d=>d&&new Date(d)<new Date();
 export const isNear=d=>{if(!d)return false;const v=(new Date(d)-new Date())/864e5;return v>=0&&v<=30};
 export const DCOL=["#3b82f6","#f59e0b","#10b981","#ec4899","#8b5cf6","#f97316","#06b6d4","#84cc16"];
-export const dcol=(id,dr)=>{if(!id)return"#6b7280";const i=dr.findIndex(x=>x.id===id);return DCOL[i%DCOL.length]||"#6b7280"};
+export const dcol=(id,dr)=>{if(!id)return"#8c877c";const i=dr.findIndex(x=>x.id===id);return DCOL[i%DCOL.length]||"#8c877c"};
 export const ALIQ_MAP={"4":0.04,"5":0.05,"10":0.10,"22":0.22};
 export const ivaS=s=>{const p=parseFloat(s.prezzo)||0;return s.ivaSeparata?p*0.1:p-p/1.1};
 export const ivaImpon=s=>{const p=parseFloat(s.prezzo)||0;return s.ivaSeparata?p/1.1*1.1:p}; // lordo
@@ -138,17 +138,17 @@ export const prezzoLordo=s=>{const p=parseFloat(s.prezzo)||0;return s.ivaSeparat
 
 // ── STILI ─────────────────────────────────────────────────────────────────────
 export const S={
-  pg:{background:"#0f1320",minHeight:"100vh",fontFamily:"'Segoe UI',system-ui,sans-serif",color:"#e2e8f0"},
-  hdr:{background:"#121827",borderBottom:"1px solid #1e2d45",padding:"0 14px",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:8},
-  nav:{background:"#121827",borderBottom:"1px solid #1e2d45",display:"flex",overflowX:"auto",padding:"0 14px"},
+  pg:{background:"radial-gradient(130% 75% at 0% 0%,#2b2318 0%,#17130f 45%,#0b0a0c 100%) top left/100% 100vh no-repeat,#0b0a0c",minHeight:"100vh",fontFamily:"'Segoe UI',system-ui,sans-serif",color:"#f2efe8"},
+  hdr:{background:"rgba(21,17,13,0.45)",WebkitBackdropFilter:"blur(20px)",backdropFilter:"blur(20px)",borderBottom:"1px solid #2e271e",padding:"0 14px",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:8},
+  nav:{background:"rgba(21,17,13,0.45)",WebkitBackdropFilter:"blur(20px)",backdropFilter:"blur(20px)",borderBottom:"1px solid #2e271e",display:"flex",overflowX:"auto",padding:"0 14px"},
   cnt:{padding:"18px 14px",maxWidth:1200,margin:"0 auto"},
-  card:{background:"#1a1f2e",border:"1px solid #2d3550",borderRadius:8,padding:"11px 13px",marginBottom:8},
-  inp:{width:"100%",minWidth:0,maxWidth:"100%",background:"#0f1320",border:"1px solid #2d3550",borderRadius:6,color:"#e2e8f0",padding:"0 10px",height:34,lineHeight:"34px",fontSize:13,fontFamily:"inherit",boxSizing:"border-box"},
-  bG:{background:"#e8d5a3",color:"#0f1320",border:"none",borderRadius:6,padding:"7px 14px",cursor:"pointer",fontWeight:700,display:"flex",alignItems:"center",gap:5},
-  bGr:{background:"#2d3550",border:"none",color:"#8892a4",borderRadius:6,padding:"7px 14px",cursor:"pointer"},
-  bR:{background:"#3d1515",border:"none",color:"#f87171",borderRadius:4,padding:"4px 7px",cursor:"pointer"},
-  lbl:{display:"block",fontSize:11,color:"#8892a4",textTransform:"uppercase",letterSpacing:1,marginBottom:4},
-  gld:{color:"#e8d5a3",fontFamily:"Georgia,serif"},
+  card:{background:"rgba(26,22,18,0.78)",border:"1px solid #3a3020",borderRadius:14,padding:"11px 13px",marginBottom:8},
+  inp:{width:"100%",minWidth:0,maxWidth:"100%",background:"#0e0b08",border:"1px solid #2e271e",borderRadius:6,color:"#f2efe8",padding:"0 10px",height:34,lineHeight:"34px",fontSize:13,fontFamily:"inherit",boxSizing:"border-box"},
+  bG:{background:"#d6b46a",color:"#0e0b08",border:"none",borderRadius:6,padding:"7px 14px",cursor:"pointer",fontWeight:700,display:"flex",alignItems:"center",gap:5},
+  bGr:{background:"#2e271e",border:"none",color:"#a39a8a",borderRadius:6,padding:"7px 14px",cursor:"pointer"},
+  bR:{background:"#3a1a14",border:"none",color:"#e8826b",borderRadius:4,padding:"4px 7px",cursor:"pointer"},
+  lbl:{display:"block",fontSize:11,color:"#a39a8a",textTransform:"uppercase",letterSpacing:1,marginBottom:4},
+  gld:{color:"#d6b46a",fontFamily:"Georgia,serif"},
 };
 
 // ── COMPONENTI BASE ───────────────────────────────────────────────────────────
@@ -175,7 +175,7 @@ export const Ic=({n,z=16})=>{
 };
 
 export const Badge=({color,children})=>{
-  const C={green:"#16a34a",red:"#dc2626",amber:"#d97706",blue:"#2563eb",gray:"#4b5563",teal:"#0d9488"};
+  const C={green:"#5fae7e",red:"#d9634b",amber:"#d99a2b",blue:"#c9a55c",gray:"#5a564e",teal:"#0d9488"};
   const col=C[color]||C.gray;
   return <span style={{background:col+"33",color:col,border:`1px solid ${col}55`,borderRadius:20,padding:"2px 8px",fontSize:11,fontWeight:600}}>{children}</span>;
 };
@@ -188,10 +188,10 @@ export const Modal=({title,onClose,children})=>{
   },[]);
   const chiudi=()=>{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();onClose();};
   return <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,.65)",zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center",padding:12}}>
-    <div style={{background:"#1a1f2e",border:"1px solid #2d3550",borderRadius:12,width:"100%",maxWidth:600,maxHeight:"92vh",overflow:"auto"}}>
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"14px 18px",borderBottom:"1px solid #2d3550"}}>
+    <div style={{background:"#1a1612",border:"1px solid #2e271e",borderRadius:12,width:"100%",maxWidth:600,maxHeight:"92vh",overflow:"auto"}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"14px 18px",borderBottom:"1px solid #2e271e"}}>
         <h3 style={{margin:0,...S.gld,fontSize:16}}>{title}</h3>
-        <button onClick={chiudi} style={{background:"none",border:"none",color:"#8892a4",cursor:"pointer",padding:8}}><Ic n="x"/></button>
+        <button onClick={chiudi} style={{background:"none",border:"none",color:"#a39a8a",cursor:"pointer",padding:8}}><Ic n="x"/></button>
       </div>
       <div style={{padding:18}}>{children}</div>
     </div>
@@ -200,7 +200,7 @@ export const Modal=({title,onClose,children})=>{
 
 export const DelModal=({title,onClose,onConfirm})=>(
   <Modal title={title} onClose={onClose}>
-    <p style={{color:"#c8d3e0",marginTop:0}}>Operazione non reversibile.</p>
+    <p style={{color:"#e6e0d4",marginTop:0}}>Operazione non reversibile.</p>
     <div style={{display:"flex",gap:10,justifyContent:"flex-end"}}>
       <button style={S.bGr} onClick={onClose}>Annulla</button>
       <button style={{...S.bR,padding:"8px 18px",borderRadius:6}} onClick={onConfirm}>Elimina</button>
@@ -240,7 +240,7 @@ export const SwipeToDelete=({onDelete,children})=>{
   };
   return <div style={{position:"relative",overflow:"hidden",borderRadius:8,marginBottom:8}}>
     <div style={{position:"absolute",top:0,right:0,bottom:0,width:REVEAL,display:"flex",opacity:dx<0?1:0,pointerEvents:dx<0?"auto":"none",transition:"opacity 0.15s ease"}}>
-      <button onClick={()=>{onDelete();setDx(0);setRevealed(false);}} style={{flex:1,background:"#dc2626",border:"none",color:"#fff",fontSize:12,fontWeight:700,cursor:"pointer"}}>Elimina</button>
+      <button onClick={()=>{onDelete();setDx(0);setRevealed(false);}} style={{flex:1,background:"#d9634b",border:"none",color:"#fff",fontSize:12,fontWeight:700,cursor:"pointer"}}>Elimina</button>
     </div>
     <div
       onPointerDown={onDown}
@@ -261,10 +261,10 @@ export const PagModal=({onClose,onConfirm})=>{
   const EMO={contanti:"💵",bonifico:"🏦",carta:"💳",mypos:"📱",paypal:"🅿️"};
   return <Modal title="Metodo di pagamento" onClose={onClose}>
     <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:14}}>
-      {MT.map(x=><button key={x} onClick={()=>setM(x)} style={{background:m===x?"#3b82f633":"#2d3550",border:`1px solid ${m===x?"#3b82f6":"#3d4a60"}`,borderRadius:8,padding:14,color:m===x?"#60a5fa":"#e2e8f0",fontSize:13,cursor:"pointer",fontWeight:600}}>{EMO[x]} {x}</button>)}
+      {MT.map(x=><button key={x} onClick={()=>setM(x)} style={{background:m===x?"#d6b46a33":"#2e271e",border:`1px solid ${m===x?"#d6b46a":"#3a3226"}`,borderRadius:8,padding:14,color:m===x?"#d6b46a":"#f2efe8",fontSize:13,cursor:"pointer",fontWeight:600}}>{EMO[x]} {x}</button>)}
     </div>
     <div style={{marginBottom:14}}>
-      <div style={{color:"#8892a4",fontSize:12,marginBottom:6}}>Data pagamento</div>
+      <div style={{color:"#a39a8a",fontSize:12,marginBottom:6}}>Data pagamento</div>
       <input type="date" style={{...S.inp,fontSize:16}} value={dataPag} onChange={e=>setDataPag(e.target.value)}/>
     </div>
     <div style={{display:"flex",justifyContent:"flex-end",gap:8}}>
