@@ -9,6 +9,7 @@ import Calendario from "./Calendario.jsx";
 import Banca from "./Banca.jsx";
 import Commissioni from "./Commissioni.jsx";
 import Impostazioni from "./Impostazioni.jsx";
+import Collaboratori from "./Collaboratori.jsx";
 import logoBDT from "./bdt-logo.png";
 // ── IVA TRIMESTRALE ───────────────────────────────────────────────────────────
 const TRIM=[
@@ -789,6 +790,7 @@ function AppContent(){
     {id:"calendario",l:"Calendario",i:"cal"},
     {id:"dapagare",l:"Da Pagare",i:"clk",badge:daPagare},
     {id:"commissioni",l:"Commissioni",i:"eur"},
+    {id:"collaboratori",l:"Collaboratori",i:"users"},
     {id:"spese",l:"Spese",i:"eur"},
     {id:"home",l:"Fiscalità",i:"home"},
     {id:"preventivi",l:"Preventivi",i:"fatt"},
@@ -843,6 +845,7 @@ function AppContent(){
       {page==="servizi"&&<Servizi servizi={srvF} setServizi={setServizi} clienti={clienti} driver={driver} anno={anno} bozza={bozzaServizio} onBozzaUsata={()=>setBozzaServizio(null)} apriId={apriServizioId} onApriUsato={()=>setApriServizioId(null)}/>}
       {page==="dapagare"&&<DaPagare servizi={srvFisc} clienti={clienti} driver={driver} setServizi={setServizi} onApriServizio={id=>{setApriServizioId(id);setPage("servizi");}}/>}
       {page==="commissioni"&&<Commissioni servizi={servizi} setServizi={setServizi} clienti={clienti} driver={driver}/>}
+      {page==="collaboratori"&&<Collaboratori servizi={servizi} setServizi={setServizi} driver={driver} clienti={clienti} setSpese={setSpese} onVai={id=>{setPage(id);window.scrollTo(0,0);}}/>}
       {page==="spese"&&<Spese spese={spF} setSpese={setSpese} driver={driver} anno={anno}/>}
       {page==="preventivi"&&<Preventivi refreshTick={refreshTick} onCreaServizio={daPreventivoAServizio} clienti={clienti}/>}
       {page==="clienti"&&<Clienti clienti={clienti} setClienti={setClienti} servizi={servizi}/>}
