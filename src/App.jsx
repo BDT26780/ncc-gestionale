@@ -7,6 +7,7 @@ import Spese from "./Spese.jsx";
 import Servizi from "./Servizi.jsx";
 import Calendario from "./Calendario.jsx";
 import Banca from "./Banca.jsx";
+import Commissioni from "./Commissioni.jsx";
 import logoBDT from "./bdt-logo.png";
 // ── IVA TRIMESTRALE ───────────────────────────────────────────────────────────
 const TRIM=[
@@ -330,7 +331,7 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
   const [filtroC,setFiltroC]=useState("");
   const [pagId,setPagId]=useState(null);
   const [pagAperti,setPagAperti]=useState({});
-  const upd=(id,patch)=>{setServizi(p=>p.map(s=>s.id===id?{...s,...patch}:s));supa.from("servizi").update(Object.fromEntries(Object.entries(patch).map(([k,v])=>[{dataPagamento:"data_pagamento",metodoPagamento:"metodo_pagamento",dataFattura:"data_fattura",statoFattura:"stato_fattura",inFattura:"in_fattura",commissione:"commissione",metodoCommissione:"metodo_commissione",gruppoFattura:"gruppo_fattura",noShow:"no_show"}[k]||k,v]))).eq("id",id).then(({error})=>{if(error)console.error("Errore salvataggio servizio:",error);});};
+  const upd=(id,patch)=>{setServizi(p=>p.map(s=>s.id===id?{...s,...patch}:s));supa.from("servizi").update(Object.fromEntries(Object.entries(patch).map(([k,v])=>[{dataPagamento:"data_pagamento",metodoPagamento:"metodo_pagamento",dataFattura:"data_fattura",statoFattura:"stato_fattura",inFattura:"in_fattura",commissione:"commissione",metodoCommissione:"metodo_commissione",commissionePagataIl:"commissione_pagata_il",gruppoFattura:"gruppo_fattura",noShow:"no_show"}[k]||k,v]))).eq("id",id).then(({error})=>{if(error)console.error("Errore salvataggio servizio:",error);});};
   const toggleFattura=async(s)=>{
     if(s.inFattura){setServizi(p=>p.map(x=>x.id===s.id?{...x,inFattura:false,gruppoFattura:null}:x));await supa.from("servizi").update({in_fattura:false,gruppo_fattura:null}).eq("id",s.id);return;}
     const aperti=servizi.filter(x=>x.inFattura&&x.committenteId===s.committenteId&&x.statoFattura!=="emessa"&&x.gruppoFattura);
@@ -769,6 +770,7 @@ function AppContent(){
     {id:"servizi",l:"Servizi",i:"list"},
     {id:"calendario",l:"Calendario",i:"cal"},
     {id:"dapagare",l:"Da Pagare",i:"clk",badge:daPagare},
+    {id:"commissioni",l:"Commissioni",i:"eur"},
     {id:"spese",l:"Spese",i:"eur"},
     {id:"home",l:"Home",i:"home"},
     {id:"preventivi",l:"Preventivi",i:"fatt"},
@@ -821,6 +823,7 @@ function AppContent(){
       {page==="calendario"&&<Calendario servizi={servizi} setServizi={setServizi} driver={driver}/>}
       {page==="servizi"&&<Servizi servizi={srvF} setServizi={setServizi} clienti={clienti} driver={driver} anno={anno} bozza={bozzaServizio} onBozzaUsata={()=>setBozzaServizio(null)} apriId={apriServizioId} onApriUsato={()=>setApriServizioId(null)}/>}
       {page==="dapagare"&&<DaPagare servizi={srvF} clienti={clienti} driver={driver} setServizi={setServizi} onApriServizio={id=>{setApriServizioId(id);setPage("servizi");}}/>}
+      {page==="commissioni"&&<Commissioni servizi={servizi} setServizi={setServizi} clienti={clienti} driver={driver}/>}
       {page==="spese"&&<Spese spese={spF} setSpese={setSpese} driver={driver} anno={anno}/>}
       {page==="preventivi"&&<Preventivi refreshTick={refreshTick} onCreaServizio={daPreventivoAServizio} clienti={clienti}/>}
       {page==="clienti"&&<Clienti clienti={clienti} setClienti={setClienti} servizi={servizi}/>}

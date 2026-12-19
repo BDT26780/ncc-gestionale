@@ -26,3 +26,4 @@ src/App.jsx.backup*
 
 # file di backup locali
 *.backup*
+src/*.backup*
