@@ -121,3 +121,8 @@ code {
     max-width: none !important;
   }
 }
+
+/* campi più visibili */
+input:focus,select:focus,textarea:focus{outline:none;border-color:#d6b46a!important;box-shadow:0 0 0 3px rgba(214,180,106,0.28)}
+input::placeholder,textarea::placeholder{color:#9a8f7e;opacity:1}
+input,select,textarea{color-scheme:dark}
