@@ -123,6 +123,12 @@ code {
 }
 
 /* campi più visibili */
-input:focus,select:focus,textarea:focus{outline:none;border-color:#d6b46a!important;box-shadow:0 0 0 3px rgba(214,180,106,0.28)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lf0cc7c,#f0cc7c)!important;box-shadow:0 0 0 3px rgba(214,180,106,0.28)}
 input::placeholder,textarea::placeholder{color:#9a8f7e;opacity:1}
 input,select,textarea{color-scheme:dark}
+
+/* colori dei grafici, seguono il tema */
+.g-ax{stroke:var(--l2e271e,#2e271e)}.g-ax2{stroke:var(--l3a3020,#3a3020)}.g-st3{stroke:var(--l8c877c,#8c877c)}.g-sep{stroke:var(--b231d17,#231d17)}
+.g-oro{stroke:var(--lf0cc7c,#f0cc7c)}.g-orof{fill:var(--lf0cc7c,#f0cc7c)}
+.g-tx1{fill:var(--tf2efe8,#f2efe8)}.g-tx2{fill:var(--ta39a8a,#a39a8a)}.g-tx3{fill:var(--t8c877c,#8c877c)}
+.g-s1{stop-color:var(--bf7dc9e,#f7dc9e)}.g-s2{stop-color:var(--bb08a45,#b08a45)}

@@ -141,42 +141,42 @@ export default function Banca({servizi,clienti,setServizi}){
   const chiudi=()=>{setOpen(false);setErr("");setEsito("");};
 
   return <div style={{marginBottom:10}}>
-    <button onClick={()=>{setOpen(true);setErr("");setEsito("");carica();}} style={{background:"#2a2218",border:"1px solid #f0cc7c",color:"#f0cc7c",borderRadius:6,padding:"6px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>🏦 Movimenti banca{visibili.length>0?" ("+visibili.length+")":""}</button>
+    <button onClick={()=>{setOpen(true);setErr("");setEsito("");carica();}} style={{background:"var(--b2a2218,#2a2218)",border:"1px solid var(--lf0cc7c,#f0cc7c)",color:"var(--tf0cc7c,#f0cc7c)",borderRadius:6,padding:"6px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>🏦 Movimenti banca{visibili.length>0?" ("+visibili.length+")":""}</button>
     {open&&<Modal title="Movimenti banca" onClose={chiudi}>
-      <div style={{color:"#a39a8a",fontSize:13,marginBottom:8}}>Carica il CSV di Hype Business: i bonifici restano salvati e vengono confrontati con i servizi. Nulla viene segnato come pagato finche' non confermi.</div>
-      <label style={{display:"flex",alignItems:"center",gap:8,color:"#e6e0d4",fontSize:13,marginBottom:8}}><input type="checkbox" checked={giaCtrl} onChange={e=>setGiaCtrl(e.target.checked)}/> Gia' controllati a mano (salvali come gia' gestiti)</label>
+      <div style={{color:"var(--ta39a8a,#a39a8a)",fontSize:13,marginBottom:8}}>Carica il CSV di Hype Business: i bonifici restano salvati e vengono confrontati con i servizi. Nulla viene segnato come pagato finche' non confermi.</div>
+      <label style={{display:"flex",alignItems:"center",gap:8,color:"var(--te6e0d4,#e6e0d4)",fontSize:13,marginBottom:8}}><input type="checkbox" checked={giaCtrl} onChange={e=>setGiaCtrl(e.target.checked)}/> Gia' controllati a mano (salvali come gia' gestiti)</label>
       <input type="file" accept=".csv,text/csv" disabled={busy} onChange={leggi}/>
-      {err&&<div style={{color:"#e8826b",fontSize:13,marginTop:10}}>{err}</div>}
-      {esito&&<div style={{color:"#7fc99a",fontSize:13,marginTop:10}}>{esito}</div>}
-      <div style={{color:"#f0cc7c",fontSize:13,fontWeight:700,margin:"14px 0 8px"}}>Da abbinare: {visibili.length} · abbinamenti sicuri: {nSicure}</div>
+      {err&&<div style={{color:"var(--te8826b,#e8826b)",fontSize:13,marginTop:10}}>{err}</div>}
+      {esito&&<div style={{color:"var(--t7fc99a,#7fc99a)",fontSize:13,marginTop:10}}>{esito}</div>}
+      <div style={{color:"var(--tf0cc7c,#f0cc7c)",fontSize:13,fontWeight:700,margin:"14px 0 8px"}}>Da abbinare: {visibili.length} · abbinamenti sicuri: {nSicure}</div>
       {registrati.length>0&&<div style={{marginBottom:10}}>
-        <button onClick={()=>setShowReg(v=>!v)} style={{background:"none",border:"1px solid #2e271e",color:"#a39a8a",borderRadius:4,padding:"3px 10px",cursor:"pointer",fontSize:12}}>{showReg?"Nascondi":"Mostra"} gia' registrati ({registrati.length})</button>
-        {showReg&&registrati.map(r=><div key={r.id} style={{fontSize:12,color:"#a39a8a",padding:"5px 0",borderBottom:"1px solid #2e271e"}}>{fmtD(r.data)} — {r.nome} · {fmt(r.importo)} → {r.reg.ids.length} {r.reg.ids.length===1?"servizio":"servizi"} gia' pagati ({r.reg.cli}, pagati il {fmtD(r.reg.dp)})</div>)}
+        <button onClick={()=>setShowReg(v=>!v)} style={{background:"none",border:"1px solid var(--l2e271e,#2e271e)",color:"var(--ta39a8a,#a39a8a)",borderRadius:4,padding:"3px 10px",cursor:"pointer",fontSize:12}}>{showReg?"Nascondi":"Mostra"} gia' registrati ({registrati.length})</button>
+        {showReg&&registrati.map(r=><div key={r.id} style={{fontSize:12,color:"var(--ta39a8a,#a39a8a)",padding:"5px 0",borderBottom:"1px solid var(--l2e271e,#2e271e)"}}>{fmtD(r.data)} — {r.nome} · {fmt(r.importo)} → {r.reg.ids.length} {r.reg.ids.length===1?"servizio":"servizi"} gia' pagati ({r.reg.cli}, pagati il {fmtD(r.reg.dp)})</div>)}
       </div>}
-      {visibili.length===0&&<div style={{color:"#a39a8a",fontSize:12}}>Nessun bonifico da abbinare.</div>}
-      {visibili.length>0&&<div style={{color:"#a39a8a",fontSize:12,marginBottom:8}}>✓ = nome simile al committente, = fattura con lo stesso totale, ? = solo importo uguale. Le righe verdi sono gia' abbinate: controllale prima di confermare.</div>}
+      {visibili.length===0&&<div style={{color:"var(--ta39a8a,#a39a8a)",fontSize:12}}>Nessun bonifico da abbinare.</div>}
+      {visibili.length>0&&<div style={{color:"var(--ta39a8a,#a39a8a)",fontSize:12,marginBottom:8}}>✓ = nome simile al committente, = fattura con lo stesso totale, ? = solo importo uguale. Le righe verdi sono gia' abbinate: controllale prima di confermare.</div>}
       {visibili.map(r=>{
         const s=sc(r);const sel=s!==null;
-        return <div key={r.id} style={{border:"1px solid "+(sel?"#7fc99a66":"#2e271e"),background:sel?"#13221a":"#0e0b08",borderRadius:8,padding:"8px 10px",marginBottom:8}}>
+        return <div key={r.id} style={{border:"1px solid "+(sel?"color-mix(in srgb,var(--l7fc99a,#7fc99a) 40%,transparent)":"var(--l2e271e,#2e271e)"),background:sel?"var(--b13221a,#13221a)":"var(--b0e0b08,#0e0b08)",borderRadius:8,padding:"8px 10px",marginBottom:8}}>
           <div style={{display:"flex",justifyContent:"space-between",gap:8}}>
             <div style={{minWidth:0}}>
-              <div style={{color:"#e6e0d4",fontSize:13}}>{fmtD(r.data)} — {r.nome}</div>
-              <div style={{color:"#a39a8a",fontSize:11}}>{r.descrizione}</div>
+              <div style={{color:"var(--te6e0d4,#e6e0d4)",fontSize:13}}>{fmtD(r.data)} — {r.nome}</div>
+              <div style={{color:"var(--ta39a8a,#a39a8a)",fontSize:11}}>{r.descrizione}</div>
             </div>
             <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:4}}>
-              <div style={{color:"#7fc99a",fontWeight:700,whiteSpace:"nowrap"}}>{fmt(r.importo)}</div>
-              <button disabled={busy} onClick={()=>ignora(r.id)} style={{background:"none",border:"1px solid #2e271e",color:"#a39a8a",borderRadius:4,padding:"2px 8px",cursor:"pointer",fontSize:11}}>Ignora</button>
+              <div style={{color:"var(--t7fc99a,#7fc99a)",fontWeight:700,whiteSpace:"nowrap"}}>{fmt(r.importo)}</div>
+              <button disabled={busy} onClick={()=>ignora(r.id)} style={{background:"none",border:"1px solid var(--l2e271e,#2e271e)",color:"var(--ta39a8a,#a39a8a)",borderRadius:4,padding:"2px 8px",cursor:"pointer",fontSize:11}}>Ignora</button>
             </div>
           </div>
           {r.opts.length===0
-            ?<div style={{color:"#ffcf4d",fontSize:12,marginTop:6}}>Nessun servizio non pagato con questo importo, e non risulta gia' registrato: da controllare.</div>
+            ?<div style={{color:"var(--tffcf4d,#ffcf4d)",fontSize:12,marginTop:6}}>Nessun servizio non pagato con questo importo, e non risulta gia' registrato: da controllare.</div>
             :<select style={{...S.inp,marginTop:6}} value={s===null?"":String(s)} onChange={e=>setScelta(r.id,e.target.value)}>
               <option value="">— non abbinare —</option>
               {r.opts.map((o,k)=><option key={k} value={String(k)}>{(o.sim?"✓ ":o.multi?"= ":"? ")+o.cli+" · "+o.label}</option>)}
             </select>}
         </div>;
       })}
-      {visibili.length>0&&<button disabled={nSel===0||busy} onClick={applica} style={{background:nSel===0||busy?"#2e271e":"#5fae7e",border:"none",color:"white",borderRadius:6,padding:"8px 14px",cursor:nSel===0||busy?"default":"pointer",fontSize:13,fontWeight:700,marginTop:4}}>{busy?"Salvataggio...":"Segna come pagati ("+nSel+")"}</button>}
+      {visibili.length>0&&<button disabled={nSel===0||busy} onClick={applica} style={{background:nSel===0||busy?"var(--b2e271e,#2e271e)":"var(--b5fae7e,#5fae7e)",border:"none",color:"white",borderRadius:6,padding:"8px 14px",cursor:nSel===0||busy?"default":"pointer",fontSize:13,fontWeight:700,marginTop:4}}>{busy?"Salvataggio...":"Segna come pagati ("+nSel+")"}</button>}
     </Modal>}
   </div>;
 }

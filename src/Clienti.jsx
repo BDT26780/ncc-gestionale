@@ -25,15 +25,15 @@ function Clienti({clienti,setClienti,servizi}){
       <h2 style={{...S.gld,margin:0}}>Committenti</h2>
       <button style={S.bG} onClick={()=>{setForm({id:uid()});setModal(1)}}><Ic n="pls" z={14}/>Nuovo</button>
     </div>
-    {clienti.map(c=><div key={c.id} style={{...S.card,...(c.ragioneSociale?{}:{borderLeft:"3px solid #f59e0b"})}}>
+    {clienti.map(c=><div key={c.id} style={{...S.card,...(c.ragioneSociale?{}:{borderLeft:"3px solid var(--lf59e0b,#f59e0b)"})}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start"}}>
         <div>
-          <div style={{color:"#f2efe8",fontWeight:600,fontSize:16}}>{c.nome}</div>
-          {c.ragioneSociale&&c.ragioneSociale!==c.nome&&<div style={{color:"#a39a8a",fontSize:12}}>{c.ragioneSociale}</div>}
-          {!c.ragioneSociale&&<div style={{color:"#f59e0b",fontSize:12}}>Non in anagrafica fatturazione</div>}
-          <div style={{color:"#a39a8a",fontSize:13}}>{[c.piva&&"P.IVA "+c.piva,c.cf&&"CF "+c.cf,c.email,c.pec&&"PEC "+c.pec,c.codiceDestinatario&&"SDI "+c.codiceDestinatario].filter(Boolean).join(" · ")}</div>
-          <div style={{color:"#a39a8a",fontSize:13}}>{c.telefono}{c.referente&&" · "+c.referente}</div>
-          {mediaGiorni(c.id)!==null&&(()=>{const m=mediaGiorni(c.id);return<div style={{color:"#f0cc7c",fontSize:13,fontWeight:600,marginTop:3}}>⏱ Media pagamento: {m.valore} giorni{m.n<3&&<span style={{color:"#a39a8a",fontWeight:400}}> (dato provvisorio, {m.n} servizi)</span>}</div>;})()}
+          <div style={{color:"var(--tf2efe8,#f2efe8)",fontWeight:600,fontSize:16}}>{c.nome}</div>
+          {c.ragioneSociale&&c.ragioneSociale!==c.nome&&<div style={{color:"var(--ta39a8a,#a39a8a)",fontSize:12}}>{c.ragioneSociale}</div>}
+          {!c.ragioneSociale&&<div style={{color:"var(--tf59e0b,#f59e0b)",fontSize:12}}>Non in anagrafica fatturazione</div>}
+          <div style={{color:"var(--ta39a8a,#a39a8a)",fontSize:13}}>{[c.piva&&"P.IVA "+c.piva,c.cf&&"CF "+c.cf,c.email,c.pec&&"PEC "+c.pec,c.codiceDestinatario&&"SDI "+c.codiceDestinatario].filter(Boolean).join(" · ")}</div>
+          <div style={{color:"var(--ta39a8a,#a39a8a)",fontSize:13}}>{c.telefono}{c.referente&&" · "+c.referente}</div>
+          {mediaGiorni(c.id)!==null&&(()=>{const m=mediaGiorni(c.id);return<div style={{color:"var(--tf0cc7c,#f0cc7c)",fontSize:13,fontWeight:600,marginTop:3}}>⏱ Media pagamento: {m.valore} giorni{m.n<3&&<span style={{color:"var(--ta39a8a,#a39a8a)",fontWeight:400}}> (dato provvisorio, {m.n} servizi)</span>}</div>;})()}
         </div>
         <div style={{display:"flex",gap:6}}>
           <button style={S.bGr} onClick={()=>{setForm({...c});setModal(1)}}><Ic n="edt" z={13}/></button>
@@ -41,7 +41,7 @@ function Clienti({clienti,setClienti,servizi}){
         </div>
       </div>
     </div>)}
-    {clienti.length===0&&<div style={{color:"#5a564e",textAlign:"center",padding:40}}>Nessun committente</div>}
+    {clienti.length===0&&<div style={{color:"var(--t5a564e,#5a564e)",textAlign:"center",padding:40}}>Nessun committente</div>}
     {delId&&<DelModal title="Eliminare questo committente?" onClose={()=>setDelId(null)} onConfirm={()=>{deleteRecord("committenti",delId);setClienti(p=>p.filter(x=>x.id!==delId));setDelId(null);}}/>}
     {modal&&<Modal title={form.nome?"Modifica":"Nuovo committente"} onClose={()=>setModal(null)}>
       <F label="Nome (come lo usi nel gestionale)"><input style={S.inp} value={form.nome||""} onChange={set("nome")}/></F>

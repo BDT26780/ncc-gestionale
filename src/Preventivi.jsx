@@ -230,16 +230,16 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
 
   const calc=form.righe?calcolaPrev(form,tariff):{sub:0,sgAbs:0,dopoSc:0,iva:0,tot:0};
 
-  if(!loaded)return <div style={{color:"#a39a8a",textAlign:"center",padding:40}}>Caricamento preventivi...</div>;
+  if(!loaded)return <div style={{color:"var(--ta39a8a,#a39a8a)",textAlign:"center",padding:40}}>Caricamento preventivi...</div>;
 
   if(anteprimaPrev){
     const prev=anteprimaPrev;
     const cc=calcolaPrev(prev,tariff);
     const righeVis=(prev.righe||[]).filter(r=>!r.nascosta);
     const dataBella=prev.data?(s=>s.charAt(0).toUpperCase()+s.slice(1))(new Date(prev.data).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long",year:"numeric"})):"";
-    return <div data-preventivo="true" style={{background:"#fff",minHeight:"100vh",fontFamily:"Arial,sans-serif",fontSize:13,color:"#111",padding:28,margin:"-18px"}}>
-      <div style={{display:"flex",gap:10,justifyContent:"flex-end",marginBottom:20,borderBottom:"1px solid #ddd",paddingBottom:12}} className="no-print">
-        <button onClick={()=>setAnteprimaPrev(null)} style={{background:"#f0f0f0",border:"1px solid #ccc",borderRadius:6,padding:"7px 16px",cursor:"pointer",fontSize:13}}>← Torna</button>
+    return <div data-preventivo="true" style={{background:"var(--bffffff,#ffffff)",minHeight:"100vh",fontFamily:"Arial,sans-serif",fontSize:13,color:"var(--t111111,#111111)",padding:28,margin:"-18px"}}>
+      <div style={{display:"flex",gap:10,justifyContent:"flex-end",marginBottom:20,borderBottom:"1px solid var(--ldddddd,#dddddd)",paddingBottom:12}} className="no-print">
+        <button onClick={()=>setAnteprimaPrev(null)} style={{background:"var(--bf0f0f0,#f0f0f0)",border:"1px solid var(--lcccccc,#cccccc)",borderRadius:6,padding:"7px 16px",cursor:"pointer",fontSize:13}}>← Torna</button>
         <button onClick={async(e)=>{
           const btn=e.currentTarget;const lab=btn.textContent;btn.textContent="Creo il PDF...";btn.disabled=true;
           let box=null,wrap=null;
@@ -265,7 +265,7 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
           }catch(err){alert("Errore nella creazione del PDF: "+(err&&err.message?err.message:err));}
           finally{if(wrap)wrap.remove();btn.textContent=lab;btn.disabled=false;}
         }} style={{background:"#111",color:"#fff",border:"none",borderRadius:6,padding:"7px 20px",cursor:"pointer",fontSize:13,fontWeight:700}}>⬇ Scarica PDF</button>
-        {prev.telefonoCli&&<button onClick={()=>{const tel=(prev.telefonoCli||"").replace(/[^0-9]/g,"").replace(/^00/,"");const msg="Gentile "+prev.clienteNome+",\ncome concordato Le invio in allegato il preventivo n. "+prev.id+" di Black Diamond Transfert.\nResto a disposizione per qualsiasi informazione.\nCordiali saluti,\nBlack Diamond Transfert";window.open("https://wa.me/"+tel+"?text="+encodeURIComponent(msg),"_blank");}} style={{background:"#25d366",color:"#fff",border:"none",borderRadius:6,padding:"7px 20px",cursor:"pointer",fontSize:13,fontWeight:700}}>📤 Invia via WhatsApp</button>}
+        {prev.telefonoCli&&<button onClick={()=>{const tel=(prev.telefonoCli||"").replace(/[^0-9]/g,"").replace(/^00/,"");const msg="Gentile "+prev.clienteNome+",\ncome concordato Le invio in allegato il preventivo n. "+prev.id+" di Black Diamond Transfert.\nResto a disposizione per qualsiasi informazione.\nCordiali saluti,\nBlack Diamond Transfert";window.open("https://wa.me/"+tel+"?text="+encodeURIComponent(msg),"_blank");}} style={{background:"var(--b25d366,#25d366)",color:"var(--tffffff,#ffffff)",border:"none",borderRadius:6,padding:"7px 20px",cursor:"pointer",fontSize:13,fontWeight:700}}>📤 Invia via WhatsApp</button>}
       </div>
       <style>{`
         @media print {
@@ -276,7 +276,7 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
           td, th { border: 1px solid #999 !important; padding: 4px 8px !important; }
         }
       `}</style>
-      <div style={{textAlign:"center",borderBottom:"2px solid #111",paddingBottom:14,marginBottom:18}}>
+      <div style={{textAlign:"center",borderBottom:"2px solid var(--l111111,#111111)",paddingBottom:14,marginBottom:18}}>
         <div style={{fontSize:15,fontWeight:"bold",letterSpacing:.5,marginBottom:6}}>{AZIENDA.nome}</div>
         <div style={{fontSize:12,lineHeight:1.7}}>
           <div>{AZIENDA.indirizzo} - {AZIENDA.citta}</div>
@@ -299,11 +299,11 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
       </div>}
       <table style={{width:"100%",borderCollapse:"collapse",marginBottom:14}}>
         <thead>
-          <tr style={{background:"#eee"}}>
-            <th style={{padding:"6px 8px",border:"1px solid #bbb",fontSize:12,textAlign:"left"}}>Servizio</th>
-            <th style={{padding:"6px 8px",border:"1px solid #bbb",fontSize:12,textAlign:"left"}}>Descrizione</th>
-            <th style={{padding:"6px 8px",border:"1px solid #bbb",fontSize:12,textAlign:"right"}}>Q.tà</th>
-            <th style={{padding:"6px 8px",border:"1px solid #bbb",fontSize:12,textAlign:"right"}}>Importo (€)</th>
+          <tr style={{background:"var(--beeeeee,#eeeeee)"}}>
+            <th style={{padding:"6px 8px",border:"1px solid var(--lbbbbbb,#bbbbbb)",fontSize:12,textAlign:"left"}}>Servizio</th>
+            <th style={{padding:"6px 8px",border:"1px solid var(--lbbbbbb,#bbbbbb)",fontSize:12,textAlign:"left"}}>Descrizione</th>
+            <th style={{padding:"6px 8px",border:"1px solid var(--lbbbbbb,#bbbbbb)",fontSize:12,textAlign:"right"}}>Q.tà</th>
+            <th style={{padding:"6px 8px",border:"1px solid var(--lbbbbbb,#bbbbbb)",fontSize:12,textAlign:"right"}}>Importo (€)</th>
           </tr>
         </thead>
         <tbody>
@@ -313,14 +313,14 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
             const netto=imp*(1-sc/100);
             return <React.Fragment key={r.id}>
               <tr>
-                <td style={{padding:"6px 8px",border:"1px solid #ccc",fontSize:12,verticalAlign:"top"}}>{r.tipo==="trasferimento"?"Trasferimento":r.tipo==="disposizione"?"Disposizione oraria":r.tipo==="pedaggio"?"Pedaggio":""}</td>
-                <td style={{padding:"6px 8px",border:"1px solid #ccc",fontSize:12,verticalAlign:"top"}}>{descRiga(r)}</td>
-                <td style={{padding:"6px 8px",border:"1px solid #ccc",fontSize:12,textAlign:"right"}}>{r.qta}</td>
-                <td style={{padding:"6px 8px",border:"1px solid #ccc",fontSize:12,textAlign:"right"}}>{fmt(netto)}</td>
+                <td style={{padding:"6px 8px",border:"1px solid var(--lcccccc,#cccccc)",fontSize:12,verticalAlign:"top"}}>{r.tipo==="trasferimento"?"Trasferimento":r.tipo==="disposizione"?"Disposizione oraria":r.tipo==="pedaggio"?"Pedaggio":""}</td>
+                <td style={{padding:"6px 8px",border:"1px solid var(--lcccccc,#cccccc)",fontSize:12,verticalAlign:"top"}}>{descRiga(r)}</td>
+                <td style={{padding:"6px 8px",border:"1px solid var(--lcccccc,#cccccc)",fontSize:12,textAlign:"right"}}>{r.qta}</td>
+                <td style={{padding:"6px 8px",border:"1px solid var(--lcccccc,#cccccc)",fontSize:12,textAlign:"right"}}>{fmt(netto)}</td>
               </tr>
               {sc>0&&<tr>
-                <td colSpan="3" style={{padding:"4px 8px",border:"1px solid #ccc",fontSize:11,color:"#666"}}>Sconto {sc}%</td>
-                <td style={{padding:"4px 8px",border:"1px solid #ccc",fontSize:11,textAlign:"right",color:"#c00"}}>- {fmt(imp*sc/100)}</td>
+                <td colSpan="3" style={{padding:"4px 8px",border:"1px solid var(--lcccccc,#cccccc)",fontSize:11,color:"var(--t666666,#666666)"}}>Sconto {sc}%</td>
+                <td style={{padding:"4px 8px",border:"1px solid var(--lcccccc,#cccccc)",fontSize:11,textAlign:"right",color:"var(--tcc0000,#cc0000)"}}>- {fmt(imp*sc/100)}</td>
               </tr>}
             </React.Fragment>;
           })}
@@ -328,27 +328,27 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
       </table>
       <table style={{width:"100%",borderCollapse:"collapse",marginBottom:14}}>
         <tbody>
-          <tr style={{fontWeight:"bold",background:"#f5f5f5"}}>
-            <td style={{padding:"6px 8px",border:"1px solid #bbb"}}>Totale servizi</td><td style={{padding:"6px 8px",border:"1px solid #bbb"}}/><td style={{padding:"6px 8px",border:"1px solid #bbb",textAlign:"right"}}>{fmt(cc.sub)}</td>
+          <tr style={{fontWeight:"bold",background:"var(--bf5f5f5,#f5f5f5)"}}>
+            <td style={{padding:"6px 8px",border:"1px solid var(--lbbbbbb,#bbbbbb)"}}>Totale servizi</td><td style={{padding:"6px 8px",border:"1px solid var(--lbbbbbb,#bbbbbb)"}}/><td style={{padding:"6px 8px",border:"1px solid var(--lbbbbbb,#bbbbbb)",textAlign:"right"}}>{fmt(cc.sub)}</td>
           </tr>
-          {(parseFloat(prev.scontoGlobale)||0)>0&&<tr style={{fontWeight:"bold",background:"#f5f5f5"}}>
-            <td style={{padding:"6px 8px",border:"1px solid #bbb"}}>Sconto {prev.scontoGlobale}%</td><td style={{padding:"6px 8px",border:"1px solid #bbb"}}/><td style={{padding:"6px 8px",border:"1px solid #bbb",textAlign:"right",color:"#c00"}}>- {fmt(cc.sgAbs)}</td>
+          {(parseFloat(prev.scontoGlobale)||0)>0&&<tr style={{fontWeight:"bold",background:"var(--bf5f5f5,#f5f5f5)"}}>
+            <td style={{padding:"6px 8px",border:"1px solid var(--lbbbbbb,#bbbbbb)"}}>Sconto {prev.scontoGlobale}%</td><td style={{padding:"6px 8px",border:"1px solid var(--lbbbbbb,#bbbbbb)"}}/><td style={{padding:"6px 8px",border:"1px solid var(--lbbbbbb,#bbbbbb)",textAlign:"right",color:"var(--tcc0000,#cc0000)"}}>- {fmt(cc.sgAbs)}</td>
           </tr>}
-          <tr style={{fontWeight:"bold",background:"#f5f5f5"}}>
-            <td style={{padding:"6px 8px",border:"1px solid #bbb"}}>Subtotale</td><td style={{padding:"6px 8px",border:"1px solid #bbb"}}/><td style={{padding:"6px 8px",border:"1px solid #bbb",textAlign:"right"}}>{fmt(cc.dopoSc)}</td>
+          <tr style={{fontWeight:"bold",background:"var(--bf5f5f5,#f5f5f5)"}}>
+            <td style={{padding:"6px 8px",border:"1px solid var(--lbbbbbb,#bbbbbb)"}}>Subtotale</td><td style={{padding:"6px 8px",border:"1px solid var(--lbbbbbb,#bbbbbb)"}}/><td style={{padding:"6px 8px",border:"1px solid var(--lbbbbbb,#bbbbbb)",textAlign:"right"}}>{fmt(cc.dopoSc)}</td>
           </tr>
-          <tr style={{fontWeight:"bold",background:"#f5f5f5"}}>
-            <td style={{padding:"6px 8px",border:"1px solid #bbb"}}>IVA</td>
-            <td style={{padding:"6px 8px",border:"1px solid #bbb",fontSize:11}}>{prev.aliqIva||tariff.iva}% Aliquota servizio NCC</td>
-            <td style={{padding:"6px 8px",border:"1px solid #bbb",textAlign:"right"}}>{fmt(cc.iva)}</td>
+          <tr style={{fontWeight:"bold",background:"var(--bf5f5f5,#f5f5f5)"}}>
+            <td style={{padding:"6px 8px",border:"1px solid var(--lbbbbbb,#bbbbbb)"}}>IVA</td>
+            <td style={{padding:"6px 8px",border:"1px solid var(--lbbbbbb,#bbbbbb)",fontSize:11}}>{prev.aliqIva||tariff.iva}% Aliquota servizio NCC</td>
+            <td style={{padding:"6px 8px",border:"1px solid var(--lbbbbbb,#bbbbbb)",textAlign:"right"}}>{fmt(cc.iva)}</td>
           </tr>
-          <tr style={{fontWeight:"bold",fontSize:14,background:"#111",color:"#fff"}}>
-            <td colSpan="2" style={{padding:"8px",border:"1px solid #333"}}>TOTALE</td>
-            <td style={{padding:"8px",border:"1px solid #333",textAlign:"right"}}>{fmt(cc.tot)}</td>
+          <tr style={{fontWeight:"bold",fontSize:14,background:"var(--b111111,#111111)",color:"var(--tffffff,#ffffff)"}}>
+            <td colSpan="2" style={{padding:"8px",border:"1px solid var(--l333333,#333333)"}}>TOTALE</td>
+            <td style={{padding:"8px",border:"1px solid var(--l333333,#333333)",textAlign:"right"}}>{fmt(cc.tot)}</td>
           </tr>
         </tbody>
       </table>
-      <div style={{marginTop:18,fontSize:12,borderTop:"1px solid #bbb",paddingTop:10,lineHeight:1.7}}>
+      <div style={{marginTop:18,fontSize:12,borderTop:"1px solid var(--lbbbbbb,#bbbbbb)",paddingTop:10,lineHeight:1.7}}>
         <div><strong>MODALITÀ DI PAGAMENTO ACCETTATE:</strong></div>
         <div style={{marginTop:6,whiteSpace:"pre-line"}}>{prev.metodiPagamento||""}</div>
         {noteFinali(prev)&&<div style={{marginTop:12,fontStyle:"italic",whiteSpace:"pre-line"}}>{noteFinali(prev)}</div>}
@@ -357,7 +357,7 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
         <div>{AZIENDA.nome}</div>
         <div>{AZIENDA.firmatario}</div>
         {tariff.firma&&<img src={tariff.firma} alt="" style={{display:"block",height:60,marginLeft:"auto",marginTop:8,marginBottom:0}}/>}
-        <div style={{marginTop:tariff.firma?0:20,height:tariff.firma?0:50,borderBottom:tariff.firma?"none":"1px solid #111",width:200,marginLeft:"auto"}}/>
+        <div style={{marginTop:tariff.firma?0:20,height:tariff.firma?0:50,borderBottom:tariff.firma?"none":"1px solid var(--l111111,#111111)",width:200,marginLeft:"auto"}}/>
       </div>
     </div>;
   }
@@ -366,14 +366,14 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:16,flexWrap:"wrap",gap:8}}>
       <h2 style={{...S.gld,margin:0}}>Preventivi</h2>
       <div style={{display:"flex",gap:8}}>
-        <button style={{...S.bGr,fontSize:12,borderColor:showTariff?"#d99a2b":"#2e271e",color:showTariff?"#d99a2b":"#a39a8a"}} onClick={()=>setShowTariff(t=>!t)}>Tariffario</button>
+        <button style={{...S.bGr,fontSize:12,borderColor:showTariff?"var(--ld99a2b,#d99a2b)":"var(--l2e271e,#2e271e)",color:showTariff?"var(--td99a2b,#d99a2b)":"var(--ta39a8a,#a39a8a)"}} onClick={()=>setShowTariff(t=>!t)}>Tariffario</button>
         <button style={S.bG} onClick={nuovoPreventivo}><Ic n="pls" z={14}/>Nuovo preventivo</button>
       </div>
     </div>
-    {msg&&<div style={{background:"#3a1a14",color:"#e8826b",borderRadius:6,padding:"8px 12px",marginBottom:12,fontSize:12}}>{msg}</div>}
+    {msg&&<div style={{background:"var(--b3a1a14,#3a1a14)",color:"var(--te8826b,#e8826b)",borderRadius:6,padding:"8px 12px",marginBottom:12,fontSize:12}}>{msg}</div>}
 
-    {showTariff&&<div style={{background:"#262019",border:"1px solid #d99a2b",borderRadius:8,padding:14,marginBottom:14}}>
-      <div style={{color:"#d99a2b",fontWeight:700,fontSize:12,marginBottom:10,textTransform:"uppercase"}}>Tariffario base — non visibile al cliente</div>
+    {showTariff&&<div style={{background:"var(--b262019,#262019)",border:"1px solid var(--ld99a2b,#d99a2b)",borderRadius:8,padding:14,marginBottom:14}}>
+      <div style={{color:"var(--td99a2b,#d99a2b)",fontWeight:700,fontSize:12,marginBottom:10,textTransform:"uppercase"}}>Tariffario base — non visibile al cliente</div>
       <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
         {[["Trasferimento (€)","prezzoTrasf"],["Ora disposizione (€)","prezzoOra"],["Pedaggio std (€)","pedaggioStd"],["IVA default (%)","iva"]].map(([l,k])=>(
           <div key={k} style={{flex:"1 1 150px"}}>
@@ -385,25 +385,25 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
       <button style={{...S.bG,marginTop:10}} onClick={async()=>{await saveTariffario(tariff);setMsg("Tariffario salvato!");setTimeout(()=>setMsg(""),2000);}}>Salva tariffario</button>
     </div>}
 
-    {preventivi.length===0&&<div style={{...S.card,textAlign:"center",color:"#5a564e",padding:40}}>Nessun preventivo. Creane uno!</div>}
+    {preventivi.length===0&&<div style={{...S.card,textAlign:"center",color:"var(--t5a564e,#5a564e)",padding:40}}>Nessun preventivo. Creane uno!</div>}
     {[...preventivi].reverse().map(p=>{
       const c=calcolaPrev(p,tariff);
-      return <div key={p.id} style={{...S.card,borderLeft:"4px solid #f0cc7c"}}>
+      return <div key={p.id} style={{...S.card,borderLeft:"4px solid var(--lf0cc7c,#f0cc7c)"}}>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",flexWrap:"wrap",gap:8}}>
           <div>
-            <div style={{color:"#f0cc7c",fontWeight:700,fontSize:13}}>{p.id}</div>
-            <div style={{color:"#e6e0d4",fontWeight:600,fontSize:14}}>{p.clienteNome||"—"}</div>
-            <div style={{color:"#a39a8a",fontSize:12}}>{p.data} · {p.veicolo||"—"}</div>
-            {p.giornoServizio&&<div style={{color:"#a39a8a",fontSize:12}}>Giorno servizio: {p.giornoServizio}</div>}
-            <div style={{color:"#a39a8a",fontSize:12}}>{p.righe?.filter(r=>!r.nascosta).length||0} voci</div>
+            <div style={{color:"var(--tf0cc7c,#f0cc7c)",fontWeight:700,fontSize:13}}>{p.id}</div>
+            <div style={{color:"var(--te6e0d4,#e6e0d4)",fontWeight:600,fontSize:14}}>{p.clienteNome||"—"}</div>
+            <div style={{color:"var(--ta39a8a,#a39a8a)",fontSize:12}}>{p.data} · {p.veicolo||"—"}</div>
+            {p.giornoServizio&&<div style={{color:"var(--ta39a8a,#a39a8a)",fontSize:12}}>Giorno servizio: {p.giornoServizio}</div>}
+            <div style={{color:"var(--ta39a8a,#a39a8a)",fontSize:12}}>{p.righe?.filter(r=>!r.nascosta).length||0} voci</div>
           </div>
           <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:6}}>
-            <div style={{color:"#7fc99a",fontFamily:"Georgia,serif",fontSize:20,fontWeight:700}}>{fmt(c.tot)}</div>
+            <div style={{color:"var(--t7fc99a,#7fc99a)",fontFamily:"Georgia,serif",fontSize:20,fontWeight:700}}>{fmt(c.tot)}</div>
             <div style={{display:"flex",gap:6,flexWrap:"wrap",justifyContent:"flex-end"}}>
               <button onClick={()=>{setForm({...p});setUsaAnag(!!p.committenteId);setModal("edit");}} style={{...S.bGr,padding:"5px 12px",fontSize:12}}>Modifica</button>
-              <button onClick={()=>creaServizioDaPrev(p,c,tariff,onCreaServizio)} style={{background:"#1a2a1e",border:"1px solid #7fc99a88",borderRadius:6,color:"#7fc99a",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>→ Servizio</button>
-              <button onClick={()=>stampaPDF(p)} style={{background:"#2a231c",border:"1px solid #f0cc7c",borderRadius:6,color:"#f0cc7c",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:600}}>PDF / Stampa</button>
-              <button onClick={()=>inviaWA(p)} style={{background:"#1a2a1e",border:"1px solid #25d36688",borderRadius:6,color:"#25d366",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>WhatsApp</button>
+              <button onClick={()=>creaServizioDaPrev(p,c,tariff,onCreaServizio)} style={{background:"var(--b1a2a1e,#1a2a1e)",border:"1px solid color-mix(in srgb,var(--l7fc99a,#7fc99a) 53%,transparent)",borderRadius:6,color:"var(--t7fc99a,#7fc99a)",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>→ Servizio</button>
+              <button onClick={()=>stampaPDF(p)} style={{background:"var(--b2a231c,#2a231c)",border:"1px solid var(--lf0cc7c,#f0cc7c)",borderRadius:6,color:"var(--tf0cc7c,#f0cc7c)",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:600}}>PDF / Stampa</button>
+              <button onClick={()=>inviaWA(p)} style={{background:"var(--b1a2a1e,#1a2a1e)",border:"1px solid color-mix(in srgb,var(--l25d366,#25d366) 53%,transparent)",borderRadius:6,color:"var(--t25d366,#25d366)",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>WhatsApp</button>
               <button onClick={()=>setDelId(p.id)} style={{...S.bR,padding:"5px 8px"}}>🗑</button>
             </div>
           </div>
@@ -418,7 +418,7 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
         <F label="Data preventivo" w="50%"><input style={stData} type="date" value={form.data||""} onChange={set("data")}/></F>
         <F label="Validità (giorni)" w="50%"><input style={S.inp} type="number" value={form.validita||30} onChange={set("validita")}/></F>
       </div>
-      <label style={{display:"flex",alignItems:"center",gap:8,color:"#e6e0d4",fontSize:13,margin:"4px 0 10px",cursor:"pointer"}}><input type="checkbox" checked={usaAnag} onChange={e=>{setUsaAnag(e.target.checked);if(!e.target.checked)setForm(p=>({...p,committenteId:""}));}}/> Cliente gia' in anagrafica (prendi i dati da li)</label>
+      <label style={{display:"flex",alignItems:"center",gap:8,color:"var(--te6e0d4,#e6e0d4)",fontSize:13,margin:"4px 0 10px",cursor:"pointer"}}><input type="checkbox" checked={usaAnag} onChange={e=>{setUsaAnag(e.target.checked);if(!e.target.checked)setForm(p=>({...p,committenteId:""}));}}/> Cliente gia' in anagrafica (prendi i dati da li)</label>
       {usaAnag&&<F label="Cliente in anagrafica"><select style={S.inp} value={form.committenteId||""} onChange={e=>scegliCliente(e.target.value)}><option value="">— scegli il cliente —</option>{[...clienti].sort((a,b)=>(a.nome||"").localeCompare(b.nome||"")).map(c=><option key={c.id} value={c.id}>{c.nome}{c.ragioneSociale&&c.ragioneSociale!==c.nome?" ("+c.ragioneSociale+")":""}</option>)}</select></F>}
       <F label="Nome Cliente / Spett.le"><input style={S.inp} value={form.clienteNome||""} onChange={set("clienteNome")} placeholder="Es. Rossi Mario o Azienda Srl"/></F>
       <div style={{display:"flex",gap:10}}>
@@ -440,9 +440,9 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
         <div style={{flex:1,position:"relative"}}>
         </div>
       </div>
-      <div style={{fontSize:11,color:"#f0cc7c",textTransform:"uppercase",letterSpacing:1,margin:"12px 0 8px",borderTop:"1px solid #2e271e",paddingTop:12}}>Voci del preventivo</div>
+      <div style={{fontSize:11,color:"var(--tf0cc7c,#f0cc7c)",textTransform:"uppercase",letterSpacing:1,margin:"12px 0 8px",borderTop:"1px solid var(--l2e271e,#2e271e)",paddingTop:12}}>Voci del preventivo</div>
       {(form.righe||[]).map((r)=>(
-        <div key={r.id} style={{background:"#0e0b08",border:"1px solid #2e271e",borderRadius:6,padding:10,marginBottom:8}}>
+        <div key={r.id} style={{background:"var(--b0e0b08,#0e0b08)",border:"1px solid var(--l2e271e,#2e271e)",borderRadius:6,padding:10,marginBottom:8}}>
           <div style={{display:"flex",gap:8,flexWrap:"wrap",alignItems:"flex-end"}}>
             <div style={{flex:"2 1 180px"}}>
               <div style={S.lbl}>Descrizione</div>
@@ -462,12 +462,12 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
             </div>
             <div style={{flex:"1 1 70px",textAlign:"right"}}>
               <div style={S.lbl}>Importo</div>
-              <div style={{color:"#7fc99a",fontFamily:"Georgia,serif",fontWeight:700,padding:"7px 0",fontSize:14}}>
+              <div style={{color:"var(--t7fc99a,#7fc99a)",fontFamily:"Georgia,serif",fontWeight:700,padding:"7px 0",fontSize:14}}>
                 {fmt((parseFloat(r.prezzoUnit)||0)*(parseFloat(r.qta)||1)*(1-(parseFloat(r.sconto)||0)/100))}
               </div>
             </div>
             <div style={{display:"flex",gap:6,alignItems:"center",paddingBottom:2}}>
-              <label style={{display:"flex",alignItems:"center",gap:4,color:"#a39a8a",fontSize:11,cursor:"pointer",whiteSpace:"nowrap"}}>
+              <label style={{display:"flex",alignItems:"center",gap:4,color:"var(--ta39a8a,#a39a8a)",fontSize:11,cursor:"pointer",whiteSpace:"nowrap"}}>
                 <input type="checkbox" checked={!!r.nascosta} onChange={e=>updRiga(r.id,{nascosta:e.target.checked})}/>
                 nascosta
               </label>
@@ -481,18 +481,18 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
           {r.tipo==="trasferimento"&&<div style={{display:"flex",gap:8,marginTop:8,alignItems:"flex-end"}}>
             <div style={{flex:"1 1 0",minWidth:0}}><div style={S.lbl}>Km</div><input style={S.inp} type="number" step="0.1" min="0" value={r.km||""} onChange={e=>updRigaKm(r.id,{km:e.target.value})} placeholder="Es. 52"/></div>
             <div style={{flex:"1 1 0",minWidth:0}}><div style={S.lbl}>€/km</div><input style={S.inp} type="number" step="0.01" min="0" value={r.prezzoKm||""} onChange={e=>updRigaKm(r.id,{prezzoKm:e.target.value})} placeholder="Es. 2.20"/></div>
-            <button type="button" onClick={()=>apriPercorso(r)} style={{background:"#2a231c",border:"1px solid #f0cc7c44",borderRadius:5,color:"#f0cc7c",padding:"0 12px",height:34,cursor:"pointer",fontSize:12,whiteSpace:"nowrap"}}>📍 Percorso</button>
+            <button type="button" onClick={()=>apriPercorso(r)} style={{background:"var(--b2a231c,#2a231c)",border:"1px solid color-mix(in srgb,var(--lf0cc7c,#f0cc7c) 27%,transparent)",borderRadius:5,color:"var(--tf0cc7c,#f0cc7c)",padding:"0 12px",height:34,cursor:"pointer",fontSize:12,whiteSpace:"nowrap"}}>📍 Percorso</button>
           </div>}
         </div>
       ))}
 
       <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:14}}>
         {[["trasferimento","+ Trasferimento"],["disposizione","+ Disposizione"],["pedaggio","+ Pedaggio"],["custom","+ Personalizzata"]].map(([tipo,label])=>(
-          <button key={tipo} onClick={()=>addRiga(tipo)} style={{background:"#2a231c",border:"1px solid #f0cc7c44",borderRadius:5,color:"#f0cc7c",padding:"6px 12px",cursor:"pointer",fontSize:12}}>{label}</button>
+          <button key={tipo} onClick={()=>addRiga(tipo)} style={{background:"var(--b2a231c,#2a231c)",border:"1px solid color-mix(in srgb,var(--lf0cc7c,#f0cc7c) 27%,transparent)",borderRadius:5,color:"var(--tf0cc7c,#f0cc7c)",padding:"6px 12px",cursor:"pointer",fontSize:12}}>{label}</button>
         ))}
       </div>
 
-      <div style={{background:"#0e0b08",border:"1px solid #2e271e",borderRadius:8,padding:12,marginBottom:12}}>
+      <div style={{background:"var(--b0e0b08,#0e0b08)",border:"1px solid var(--l2e271e,#2e271e)",borderRadius:8,padding:12,marginBottom:12}}>
         <div style={{display:"flex",gap:10,marginBottom:10,flexWrap:"wrap"}}>
           <div style={{flex:"1 1 120px"}}>
             <div style={S.lbl}>Sconto globale %</div>
@@ -503,17 +503,17 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
             <input style={S.inp} type="number" value={form.aliqIva||String(tariff.iva)} onChange={set("aliqIva")}/>
           </div>
         </div>
-        <div style={{borderTop:"1px solid #2e271e",paddingTop:8}}>
-          <div style={{display:"flex",justifyContent:"space-between",color:"#a39a8a",fontSize:12,marginBottom:3}}><span>Subtotale</span><span>{fmt(calc.sub)}</span></div>
-          {(parseFloat(form.scontoGlobale)||0)>0&&<div style={{display:"flex",justifyContent:"space-between",color:"#e8826b",fontSize:12,marginBottom:3}}><span>Sconto {form.scontoGlobale}%</span><span>- {fmt(calc.sgAbs)}</span></div>}
-          <div style={{display:"flex",justifyContent:"space-between",color:"#a39a8a",fontSize:12,marginBottom:3}}><span>IVA {form.aliqIva||tariff.iva}%</span><span>{fmt(calc.iva)}</span></div>
-          <div style={{display:"flex",justifyContent:"space-between",color:"#7fc99a",fontSize:16,fontWeight:700,fontFamily:"Georgia,serif",borderTop:"1px solid #2e271e",paddingTop:6,marginTop:4}}><span>TOTALE</span><span>{fmt(calc.tot)}</span></div>
+        <div style={{borderTop:"1px solid var(--l2e271e,#2e271e)",paddingTop:8}}>
+          <div style={{display:"flex",justifyContent:"space-between",color:"var(--ta39a8a,#a39a8a)",fontSize:12,marginBottom:3}}><span>Subtotale</span><span>{fmt(calc.sub)}</span></div>
+          {(parseFloat(form.scontoGlobale)||0)>0&&<div style={{display:"flex",justifyContent:"space-between",color:"var(--te8826b,#e8826b)",fontSize:12,marginBottom:3}}><span>Sconto {form.scontoGlobale}%</span><span>- {fmt(calc.sgAbs)}</span></div>}
+          <div style={{display:"flex",justifyContent:"space-between",color:"var(--ta39a8a,#a39a8a)",fontSize:12,marginBottom:3}}><span>IVA {form.aliqIva||tariff.iva}%</span><span>{fmt(calc.iva)}</span></div>
+          <div style={{display:"flex",justifyContent:"space-between",color:"var(--t7fc99a,#7fc99a)",fontSize:16,fontWeight:700,fontFamily:"Georgia,serif",borderTop:"1px solid var(--l2e271e,#2e271e)",paddingTop:6,marginTop:4}}><span>TOTALE</span><span>{fmt(calc.tot)}</span></div>
         </div>
       </div>
 
       <F label="Modalità di pagamento"><textarea style={{...S.inp,minHeight:55,resize:"vertical"}} value={form.metodiPagamento||""} onChange={set("metodiPagamento")}/></F>
       <div style={S.lbl}>Messaggi sul preventivo (visibili al cliente)</div>
-      {[["vitto","Spese di vitto e alloggio a carico del cliente"],["conferma","Richiesta di conferma del preventivo"],["saluti","Cordiali saluti"]].map(([k,l])=>(<label key={k} style={{display:"flex",alignItems:"center",gap:8,color:"#e6e0d4",fontSize:13,margin:"4px 0",cursor:"pointer"}}><input type="checkbox" checked={!!(form.msgStd||{})[k]} onChange={e=>setForm(p=>({...p,msgStd:{...(p.msgStd||{}),[k]:e.target.checked}}))}/>{l}</label>))}
+      {[["vitto","Spese di vitto e alloggio a carico del cliente"],["conferma","Richiesta di conferma del preventivo"],["saluti","Cordiali saluti"]].map(([k,l])=>(<label key={k} style={{display:"flex",alignItems:"center",gap:8,color:"var(--te6e0d4,#e6e0d4)",fontSize:13,margin:"4px 0",cursor:"pointer"}}><input type="checkbox" checked={!!(form.msgStd||{})[k]} onChange={e=>setForm(p=>({...p,msgStd:{...(p.msgStd||{}),[k]:e.target.checked}}))}/>{l}</label>))}
       <F label="Messaggio personalizzato (scrivilo tu)"><textarea style={{...S.inp,minHeight:65,resize:"vertical"}} value={form.note||""} onChange={set("note")} placeholder="Testo solo per questo preventivo"/></F>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:10,gap:8,flexWrap:"wrap"}}>
         <button style={{...S.bGr,fontSize:12}} onClick={()=>stampaPDF(form)}>Anteprima PDF</button>

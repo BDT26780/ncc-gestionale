@@ -8,7 +8,7 @@ const ordina=a=>[...a].sort((x,y)=>((x.data||"")+(x.ora||"")).localeCompare((y.d
 const METODI_RIC=[["contanti","Contanti"],["paypal","PayPal"],["altro","Altro"]];
 
 function Box({on,parz}){
-  return <span style={{width:22,height:22,flex:"none",boxSizing:"border-box",borderRadius:7,border:on?"none":"2px solid "+(parz?"#f0cc7c":"#5a564e"),background:on?"#f0cc7c":"transparent",color:"#0e0b08",fontSize:14,fontWeight:800,display:"flex",alignItems:"center",justifyContent:"center"}}>{on?"✓":(parz?"–":"")}</span>;
+  return <span style={{width:22,height:22,flex:"none",boxSizing:"border-box",borderRadius:7,border:on?"none":"2px solid "+(parz?"var(--lf0cc7c,#f0cc7c)":"var(--l5a564e,#5a564e)"),background:on?"var(--bf0cc7c,#f0cc7c)":"transparent",color:"var(--t0e0b08,#0e0b08)",fontSize:14,fontWeight:800,display:"flex",alignItems:"center",justifyContent:"center"}}>{on?"✓":(parz?"–":"")}</span>;
 }
 
 function Commissioni({servizi,setServizi,clienti,driver}){
@@ -72,10 +72,10 @@ function Commissioni({servizi,setServizi,clienti,driver}){
   const T=ric?{tot:"Ti devono i collaboratori",col:"#7fc99a",da:"Da ricevere",vuoto:"Nessuno ti deve commissioni",vuotoSt:"Nessuna commissione incassata negli ultimi 13 mesi",hint:"Tocca le commissioni che ti hanno pagato",az:"Segna incassate",fatte:["commissione incassata","commissioni incassate"],tit:"Da pagare"}
              :{tot:"Da corrispondere ai committenti",col:"#f0cc7c",da:"Da pagare",vuoto:"Nessuna commissione da pagare",vuotoSt:"Nessuna commissione corrisposta negli ultimi 13 mesi",hint:"Tocca le commissioni da segnare come corrisposte",az:"Segna corrisposte",fatte:["commissione corrisposta","commissioni corrisposte"],tit:"Da pagare"};
 
-  const pill=(id,l,c)=><button onClick={()=>{setLato(id);setTab("da");setSel({});setSelS({});}} style={{flex:1,height:38,borderRadius:19,cursor:"pointer",fontSize:14,fontWeight:600,border:"1px solid "+(lato===id?c+"88":"#2e271e"),background:lato===id?c+"22":"transparent",color:lato===id?c:"#a39a8a"}}>{l}</button>;
-  const segBtn=(id,l)=><button onClick={()=>{setTab(id);setSel({});}} style={{flex:1,height:38,border:"none",borderRadius:8,cursor:"pointer",fontSize:14,fontWeight:600,background:tab===id?"#f0cc7c22":"transparent",color:tab===id?"#f0cc7c":"#a39a8a"}}>{l}</button>;
-  const freccia=aperto=><span style={{color:"#a39a8a",display:"inline-block",transform:aperto?"rotate(90deg)":"none",transition:"transform 200ms ease",width:14}}>›</span>;
-  const rigaBtn={width:"100%",display:"flex",alignItems:"center",gap:12,padding:"10px 12px",border:"none",borderTop:"1px solid #2e271e",color:"#f2efe8",cursor:"pointer",textAlign:"left",fontFamily:"inherit"};
+  const pill=(id,l,c)=><button onClick={()=>{setLato(id);setTab("da");setSel({});setSelS({});}} style={{flex:1,height:38,borderRadius:19,cursor:"pointer",fontSize:14,fontWeight:600,border:"1px solid "+(lato===id?c+"88":"var(--l2e271e,#2e271e)"),background:lato===id?c+"22":"transparent",color:lato===id?c:"var(--ta39a8a,#a39a8a)"}}>{l}</button>;
+  const segBtn=(id,l)=><button onClick={()=>{setTab(id);setSel({});}} style={{flex:1,height:38,border:"none",borderRadius:8,cursor:"pointer",fontSize:14,fontWeight:600,background:tab===id?"color-mix(in srgb,var(--bf0cc7c,#f0cc7c) 13%,transparent)":"transparent",color:tab===id?"var(--tf0cc7c,#f0cc7c)":"var(--ta39a8a,#a39a8a)"}}>{l}</button>;
+  const freccia=aperto=><span style={{color:"var(--ta39a8a,#a39a8a)",display:"inline-block",transform:aperto?"rotate(90deg)":"none",transition:"transform 200ms ease",width:14}}>›</span>;
+  const rigaBtn={width:"100%",display:"flex",alignItems:"center",gap:12,padding:"10px 12px",border:"none",borderTop:"1px solid var(--l2e271e,#2e271e)",color:"var(--tf2efe8,#f2efe8)",cursor:"pointer",textAlign:"left",fontFamily:"inherit"};
   const nomeMet=k=>(METODI_RIC.find(x=>x[0]===k)||[k,k])[1];
 
   return <div style={{paddingBottom:selIds.length?110:20}}>
@@ -84,68 +84,68 @@ function Commissioni({servizi,setServizi,clienti,driver}){
       <div style={S.lbl}>{T.tot}</div>
       <div style={{fontFamily:"Georgia,serif",color:T.col,fontSize:30,fontWeight:700}}>{fmt(somma(da))}</div>
     </div>
-    <div style={{display:"flex",padding:3,borderRadius:10,background:"#262019",border:"1px solid #2e271e",marginBottom:12}}>{segBtn("da",T.da)}{segBtn("st","Storico")}</div>
-    {err&&<div style={{color:"#e8826b",fontSize:13,marginBottom:10}}>{err}</div>}
+    <div style={{display:"flex",padding:3,borderRadius:10,background:"var(--b262019,#262019)",border:"1px solid var(--l2e271e,#2e271e)",marginBottom:12}}>{segBtn("da",T.da)}{segBtn("st","Storico")}</div>
+    {err&&<div style={{color:"var(--te8826b,#e8826b)",fontSize:13,marginBottom:10}}>{err}</div>}
 
     {tab==="da"&&<>
-      {gruppi.length===0&&<div style={{textAlign:"center",color:"#a39a8a",padding:"40px 0"}}>{T.vuoto}</div>}
+      {gruppi.length===0&&<div style={{textAlign:"center",color:"var(--ta39a8a,#a39a8a)",padding:"40px 0"}}>{T.vuoto}</div>}
       {gruppi.map(g=>{const tutti=g.rr.every(s=>sel[s.id]);const alcuni=g.rr.some(s=>sel[s.id]);return <div key={g.id} style={{...S.card,padding:0,overflow:"hidden",marginBottom:12}}>
         <button onClick={()=>toggleG(g)} style={{...rigaBtn,borderTop:"none",background:"none",padding:"12px 14px"}}>
           <Box on={tutti} parz={alcuni&&!tutti}/>
-          <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:16,fontWeight:700,color:"#f0cc7c"}}>{g.nome}</span><span style={{fontSize:12,color:"#a39a8a"}}>{g.rr.length} {g.rr.length===1?"commissione":"commissioni"}</span></span>
+          <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:16,fontWeight:700,color:"var(--tf0cc7c,#f0cc7c)"}}>{g.nome}</span><span style={{fontSize:12,color:"var(--ta39a8a,#a39a8a)"}}>{g.rr.length} {g.rr.length===1?"commissione":"commissioni"}</span></span>
           <span style={{fontSize:16,fontWeight:700,color:T.col}}>{fmt(somma(g.rr))}</span>
         </button>
-        {g.rr.map(s=><button key={s.id} onClick={()=>toggle(s.id)} style={{...rigaBtn,background:sel[s.id]?"#f0cc7c1f":"none"}}>
+        {g.rr.map(s=><button key={s.id} onClick={()=>toggle(s.id)} style={{...rigaBtn,background:sel[s.id]?"color-mix(in srgb,var(--bf0cc7c,#f0cc7c) 12%,transparent)":"none"}}>
           <Box on={!!sel[s.id]}/>
-          <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:14}}>{l1(s)}</span><span style={{display:"block",fontSize:12,color:"#a39a8a",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{l2(s)}</span></span>
+          <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:14}}>{l1(s)}</span><span style={{display:"block",fontSize:12,color:"var(--ta39a8a,#a39a8a)",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{l2(s)}</span></span>
           <span style={{fontSize:14,fontWeight:600}}>{fmt(val(s))}</span>
         </button>)}
-        {telGruppo(g.id)&&<div style={{display:"flex",justifyContent:"flex-end",padding:"8px 12px",borderTop:"1px solid #2e271e"}}><button onClick={()=>invia(g.id,g.rr,T.tit)} style={{background:"none",border:"none",color:"#7fc99a",fontSize:13,cursor:"pointer"}}>Invia riepilogo</button></div>}
+        {telGruppo(g.id)&&<div style={{display:"flex",justifyContent:"flex-end",padding:"8px 12px",borderTop:"1px solid var(--l2e271e,#2e271e)"}}><button onClick={()=>invia(g.id,g.rr,T.tit)} style={{background:"none",border:"none",color:"var(--t7fc99a,#7fc99a)",fontSize:13,cursor:"pointer"}}>Invia riepilogo</button></div>}
       </div>;})}
-      {gruppi.length>0&&<div style={{textAlign:"center",fontSize:12,color:"#a39a8a"}}>{T.hint}</div>}
+      {gruppi.length>0&&<div style={{textAlign:"center",fontSize:12,color:"var(--ta39a8a,#a39a8a)"}}>{T.hint}</div>}
     </>}
 
     {tab==="st"&&<>
-      {mesi.length===0&&<div style={{textAlign:"center",color:"#a39a8a",padding:"40px 0"}}>{T.vuotoSt}</div>}
+      {mesi.length===0&&<div style={{textAlign:"center",color:"var(--ta39a8a,#a39a8a)",padding:"40px 0"}}>{T.vuotoSt}</div>}
       {mesi.map(M=>{const km=lato+M.m;return <div key={km} style={{...S.card,padding:0,overflow:"hidden",marginBottom:10}}>
         <button onClick={()=>setApM(p=>({...p,[km]:!p[km]}))} style={{...rigaBtn,borderTop:"none",background:"none",padding:"13px 14px"}}>
           {freccia(apM[km])}
-          <span style={{flex:1}}><span style={{display:"block",fontSize:17,fontWeight:700}}>{M.nome}</span><span style={{fontSize:12,color:"#a39a8a"}}>{M.pag.length} {M.pag.length===1?"pagamento":"pagamenti"} · {M.n} {M.n===1?"commissione":"commissioni"}</span></span>
-          <span style={{fontSize:16,fontWeight:700,color:"#7fc99a"}}>{fmt(M.tot)}</span>
+          <span style={{flex:1}}><span style={{display:"block",fontSize:17,fontWeight:700}}>{M.nome}</span><span style={{fontSize:12,color:"var(--ta39a8a,#a39a8a)"}}>{M.pag.length} {M.pag.length===1?"pagamento":"pagamenti"} · {M.n} {M.n===1?"commissione":"commissioni"}</span></span>
+          <span style={{fontSize:16,fontWeight:700,color:"var(--t7fc99a,#7fc99a)"}}>{fmt(M.tot)}</span>
         </button>
-        {apM[km]&&<div style={{padding:"0 10px 10px"}}>{M.pag.map(P=><div key={P.k} style={{marginTop:8,borderRadius:10,background:"#201a14",border:"1px solid #2e271e",overflow:"hidden"}}>
+        {apM[km]&&<div style={{padding:"0 10px 10px"}}>{M.pag.map(P=><div key={P.k} style={{marginTop:8,borderRadius:10,background:"var(--b201a14,#201a14)",border:"1px solid var(--l2e271e,#2e271e)",overflow:"hidden"}}>
           <button onClick={()=>setApP(p=>({...p,[P.k]:!p[P.k]}))} style={{...rigaBtn,borderTop:"none",background:"none"}}>
             {freccia(apP[P.k])}
-            <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:15,fontWeight:600,color:"#f0cc7c"}}>{nomeGruppo(P.gid)}</span><span style={{fontSize:12,color:"#a39a8a"}}>{P.rr.length} {P.rr.length===1?T.fatte[0]:T.fatte[1]} il {fmtD(P.d)}{ric&&P.mt?" · "+nomeMet(P.mt):""}</span></span>
-            <span style={{fontSize:15,fontWeight:700,color:"#7fc99a"}}>{fmt(somma(P.rr))}</span>
+            <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:15,fontWeight:600,color:"var(--tf0cc7c,#f0cc7c)"}}>{nomeGruppo(P.gid)}</span><span style={{fontSize:12,color:"var(--ta39a8a,#a39a8a)"}}>{P.rr.length} {P.rr.length===1?T.fatte[0]:T.fatte[1]} il {fmtD(P.d)}{ric&&P.mt?" · "+nomeMet(P.mt):""}</span></span>
+            <span style={{fontSize:15,fontWeight:700,color:"var(--t7fc99a,#7fc99a)"}}>{fmt(somma(P.rr))}</span>
           </button>
           {apP[P.k]&&<>
-            {P.rr.map(s=><button key={s.id} onClick={()=>setSelS(p=>({...p,[s.id]:!p[s.id]}))} style={{...rigaBtn,background:selS[s.id]?"#e8826b22":"none"}}>
+            {P.rr.map(s=><button key={s.id} onClick={()=>setSelS(p=>({...p,[s.id]:!p[s.id]}))} style={{...rigaBtn,background:selS[s.id]?"color-mix(in srgb,var(--be8826b,#e8826b) 13%,transparent)":"none"}}>
               <Box on={!!selS[s.id]}/>
-              <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:13}}>{l1(s)}</span><span style={{display:"block",fontSize:12,color:"#a39a8a",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{l2(s)}</span></span>
+              <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:13}}>{l1(s)}</span><span style={{display:"block",fontSize:12,color:"var(--ta39a8a,#a39a8a)",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{l2(s)}</span></span>
               <span style={{fontSize:13}}>{fmt(val(s))}</span>
             </button>)}
-            <div style={{display:"flex",justifyContent:"flex-end",gap:16,padding:"8px 12px",borderTop:"1px solid #2e271e"}}>
-              {telGruppo(P.gid)&&<button onClick={()=>invia(P.gid,P.rr,(ric?"Incassate il ":"Pagate il ")+fmtD(P.d))} style={{background:"none",border:"none",color:"#7fc99a",fontSize:13,cursor:"pointer"}}>Invia riepilogo</button>}
-              <button onClick={()=>{const q=P.rr.filter(s=>selS[s.id]);salva((q.length?q:P.rr).map(s=>s.id),null);setSelS({});}} style={{background:"none",border:"none",color:"#e8826b",fontSize:13,cursor:"pointer"}}>{P.rr.some(s=>selS[s.id])?"Annulla selezionate ("+P.rr.filter(s=>selS[s.id]).length+")":"Annulla tutto il pagamento"}</button>
+            <div style={{display:"flex",justifyContent:"flex-end",gap:16,padding:"8px 12px",borderTop:"1px solid var(--l2e271e,#2e271e)"}}>
+              {telGruppo(P.gid)&&<button onClick={()=>invia(P.gid,P.rr,(ric?"Incassate il ":"Pagate il ")+fmtD(P.d))} style={{background:"none",border:"none",color:"var(--t7fc99a,#7fc99a)",fontSize:13,cursor:"pointer"}}>Invia riepilogo</button>}
+              <button onClick={()=>{const q=P.rr.filter(s=>selS[s.id]);salva((q.length?q:P.rr).map(s=>s.id),null);setSelS({});}} style={{background:"none",border:"none",color:"var(--te8826b,#e8826b)",fontSize:13,cursor:"pointer"}}>{P.rr.some(s=>selS[s.id])?"Annulla selezionate ("+P.rr.filter(s=>selS[s.id]).length+")":"Annulla tutto il pagamento"}</button>
             </div>
           </>}
         </div>)}</div>}
       </div>;})}
     </>}
 
-    {selIds.length>0&&tab==="da"&&createPortal(<div style={{position:"fixed",left:12,right:12,bottom:"calc(16px + var(--tabbar-h, 0px) + env(safe-area-inset-bottom))",zIndex:50,maxWidth:600,margin:"0 auto",display:"flex",alignItems:"center",gap:10,padding:"10px 10px 10px 16px",borderRadius:16,background:"rgba(26,22,18,0.95)",border:"1px solid #3a3226",boxShadow:"0 10px 30px rgba(0,0,0,0.5)"}}>
-      <span style={{flex:1}}><span style={{display:"block",fontSize:12,color:"#a39a8a"}}>{selIds.length} {selIds.length===1?"selezionata":"selezionate"}</span><span style={{fontFamily:"Georgia,serif",color:T.col,fontSize:20,fontWeight:700}}>{fmt(selTot)}</span></span>
-      <button onClick={()=>setSel({})} style={{background:"none",border:"none",color:"#a39a8a",fontSize:13,cursor:"pointer",padding:8}}>Deseleziona</button>
+    {selIds.length>0&&tab==="da"&&createPortal(<div style={{position:"fixed",left:12,right:12,bottom:"calc(16px + var(--tabbar-h, 0px) + env(safe-area-inset-bottom))",zIndex:50,maxWidth:600,margin:"0 auto",display:"flex",alignItems:"center",gap:10,padding:"10px 10px 10px 16px",borderRadius:16,background:"color-mix(in srgb,var(--b1a1612,#1a1612) 95%,transparent)",border:"1px solid var(--l3a3226,#3a3226)",boxShadow:"0 10px 30px color-mix(in srgb,var(--l000000,#000000) 50%,transparent)"}}>
+      <span style={{flex:1}}><span style={{display:"block",fontSize:12,color:"var(--ta39a8a,#a39a8a)"}}>{selIds.length} {selIds.length===1?"selezionata":"selezionate"}</span><span style={{fontFamily:"Georgia,serif",color:T.col,fontSize:20,fontWeight:700}}>{fmt(selTot)}</span></span>
+      <button onClick={()=>setSel({})} style={{background:"none",border:"none",color:"var(--ta39a8a,#a39a8a)",fontSize:13,cursor:"pointer",padding:8}}>Deseleziona</button>
       <button onClick={()=>{setDataPag(today());setMetodo("contanti");setModal(true);}} style={{...S.bG,height:44,padding:"0 16px"}}>{T.az}</button>
     </div>,document.body)}
 
     {modal&&<Modal title={T.az} onClose={()=>setModal(false)}>
-      <div style={{color:"#a39a8a",marginBottom:14}}>{selIds.length} {selIds.length===1?"commissione":"commissioni"} · <span style={{fontFamily:"Georgia,serif",color:T.col,fontWeight:700}}>{fmt(selTot)}</span></div>
+      <div style={{color:"var(--ta39a8a,#a39a8a)",marginBottom:14}}>{selIds.length} {selIds.length===1?"commissione":"commissioni"} · <span style={{fontFamily:"Georgia,serif",color:T.col,fontWeight:700}}>{fmt(selTot)}</span></div>
       {ric&&<>
         <div style={S.lbl}>Come ti hanno pagato</div>
         <div style={{display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:6,marginBottom:14}}>
-          {METODI_RIC.map(([k,l])=><button key={k} onClick={()=>setMetodo(k)} style={{height:44,borderRadius:10,cursor:"pointer",fontSize:13,fontWeight:600,border:"1px solid "+(metodo===k?"#f0cc7c88":"#3a3226"),background:metodo===k?"#f0cc7c22":"transparent",color:metodo===k?"#f0cc7c":"#a39a8a"}}>{l}</button>)}
+          {METODI_RIC.map(([k,l])=><button key={k} onClick={()=>setMetodo(k)} style={{height:44,borderRadius:10,cursor:"pointer",fontSize:13,fontWeight:600,border:"1px solid "+(metodo===k?"color-mix(in srgb,var(--lf0cc7c,#f0cc7c) 53%,transparent)":"var(--l3a3226,#3a3226)"),background:metodo===k?"color-mix(in srgb,var(--bf0cc7c,#f0cc7c) 13%,transparent)":"transparent",color:metodo===k?"var(--tf0cc7c,#f0cc7c)":"var(--ta39a8a,#a39a8a)"}}>{l}</button>)}
         </div>
       </>}
       <div style={S.lbl}>Data del pagamento</div>
