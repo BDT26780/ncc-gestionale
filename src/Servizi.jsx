@@ -1,4 +1,5 @@
 import React,{useState,useEffect,useRef} from "react";
+import {createPortal} from "react-dom";
 import Indirizzo from "./Indirizzo.jsx";
 import {eur,S,Ic,Badge,Modal,DelModal,F,fmt,fmtD,dcol,ivaS,prezzoLordo,uid,today,deleteRecord,SwipeToDelete,PagModal,supa} from "./shared.jsx";
 
@@ -299,7 +300,7 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
       </div>
     </Modal>}
 
-    {cartelloPass&&<div
+    {cartelloPass&&createPortal(<div
       style={{position:"fixed",top:0,left:0,right:0,bottom:0,background:"#000",zIndex:9999,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"space-evenly",gap:0,padding:"20px 40px"}}
       onTouchEnd={e=>{const now=Date.now();if(now-lastTap.current<350){setCartelloPass(null);setIntestazioneVisible(true);}lastTap.current=now;}}
     >
@@ -324,7 +325,7 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
         })()}
       </div>
       <div style={{width:80,height:1,background:"#b8955a",opacity:0.6}}></div>
-    </div>}
+    </div>,document.body)}
     {scegliTel&&<Modal title="A quale numero?" onClose={()=>setScegliTel(null)}>
       {scegliTel.tt.map((t,i)=><button key={i} type="button" onClick={()=>{setWaPreview({tel:t,msg:scegliTel.msg});setScegliTel(null);}} style={{...S.bGr,display:"block",width:"100%",textAlign:"left",padding:"12px 14px",fontSize:15,marginBottom:8}}>{t}</button>)}
     </Modal>}

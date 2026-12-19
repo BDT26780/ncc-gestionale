@@ -1,4 +1,5 @@
 import React,{useState,useEffect,useMemo,useRef}from"react";
+import {createPortal} from "react-dom";
 
 import{createClient}from"@supabase/supabase-js";
 
@@ -191,7 +192,7 @@ export const Modal=({title,onClose,children})=>{
     return()=>{document.body.style.overflow=prev;};
   },[]);
   const chiudi=()=>{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();onClose();};
-  return <div style={{position:"fixed",inset:0,background:"rgba(0,0,0,.65)",zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center",padding:12}}>
+  return createPortal(<div style={{position:"fixed",inset:0,background:"rgba(0,0,0,.65)",zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center",padding:12}}>
     <div style={{background:"#1a1612",border:"1px solid #2e271e",borderRadius:12,width:"100%",maxWidth:600,maxHeight:"92vh",overflow:"auto"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"14px 18px",borderBottom:"1px solid #2e271e"}}>
         <h3 style={{margin:0,...S.gld,fontSize:16}}>{title}</h3>
@@ -199,7 +200,7 @@ export const Modal=({title,onClose,children})=>{
       </div>
       <div style={{padding:18}}>{children}</div>
     </div>
-  </div>;
+  </div>,document.body);
 };
 
 export const DelModal=({title,onClose,onConfirm})=>(

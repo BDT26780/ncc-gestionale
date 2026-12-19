@@ -1,4 +1,5 @@
 import {useState} from "react";
+import {createPortal} from "react-dom";
 import {S,supa,fmt,fmtD,today,Modal} from "./shared.jsx";
 
 // ── COMMISSIONI: AI COMMITTENTI (da pagare) E DAI COLLABORATORI (da ricevere) ──
@@ -133,11 +134,11 @@ function Commissioni({servizi,setServizi,clienti,driver}){
       </div>;})}
     </>}
 
-    {selIds.length>0&&tab==="da"&&<div style={{position:"fixed",left:12,right:12,bottom:"calc(16px + var(--tabbar-h, 0px) + env(safe-area-inset-bottom))",zIndex:50,maxWidth:600,margin:"0 auto",display:"flex",alignItems:"center",gap:10,padding:"10px 10px 10px 16px",borderRadius:16,background:"rgba(26,22,18,0.95)",border:"1px solid #3a3226",boxShadow:"0 10px 30px rgba(0,0,0,0.5)"}}>
+    {selIds.length>0&&tab==="da"&&createPortal(<div style={{position:"fixed",left:12,right:12,bottom:"calc(16px + var(--tabbar-h, 0px) + env(safe-area-inset-bottom))",zIndex:50,maxWidth:600,margin:"0 auto",display:"flex",alignItems:"center",gap:10,padding:"10px 10px 10px 16px",borderRadius:16,background:"rgba(26,22,18,0.95)",border:"1px solid #3a3226",boxShadow:"0 10px 30px rgba(0,0,0,0.5)"}}>
       <span style={{flex:1}}><span style={{display:"block",fontSize:12,color:"#a39a8a"}}>{selIds.length} {selIds.length===1?"selezionata":"selezionate"}</span><span style={{fontFamily:"Georgia,serif",color:T.col,fontSize:20,fontWeight:700}}>{fmt(selTot)}</span></span>
       <button onClick={()=>setSel({})} style={{background:"none",border:"none",color:"#a39a8a",fontSize:13,cursor:"pointer",padding:8}}>Deseleziona</button>
       <button onClick={()=>{setDataPag(today());setMetodo("contanti");setModal(true);}} style={{...S.bG,height:44,padding:"0 16px"}}>{T.az}</button>
-    </div>}
+    </div>,document.body)}
 
     {modal&&<Modal title={T.az} onClose={()=>setModal(false)}>
       <div style={{color:"#a39a8a",marginBottom:14}}>{selIds.length} {selIds.length===1?"commissione":"commissioni"} · <span style={{fontFamily:"Georgia,serif",color:T.col,fontWeight:700}}>{fmt(selTot)}</span></div>
