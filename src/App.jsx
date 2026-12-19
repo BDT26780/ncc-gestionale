@@ -1,5 +1,5 @@
 import React,{useState,useEffect,useMemo,useRef}from"react";
-import {SUPA_URL,SUPA_KEY,supa,loadAll,saveAll,deleteRecord,uid,fmt,fmtD,today,isExp,isNear,DCOL,dcol,ALIQ_MAP,ivaS,ivaImpon,prezzoLordo,S,Ic,Badge,Modal,DelModal,SwipeToDelete,PagModal,F} from "./shared.jsx";
+import {SUPA_URL,SUPA_KEY,supa,loadAll,saveAll,deleteRecord,uid,fmt,fmtD,today,isExp,isNear,DCOL,dcol,ALIQ_MAP,ivaS,ivaImpon,prezzoLordo,S,Ic,Badge,Modal,DelModal,SwipeToDelete,PagModal,F,mkTracc} from "./shared.jsx";
 import Driver from "./Driver.jsx";
 import Clienti from "./Clienti.jsx";
 import Preventivi from "./Preventivi.jsx";
@@ -8,6 +8,7 @@ import Servizi from "./Servizi.jsx";
 import Calendario from "./Calendario.jsx";
 import Banca from "./Banca.jsx";
 import Commissioni from "./Commissioni.jsx";
+import Impostazioni from "./Impostazioni.jsx";
 import logoBDT from "./bdt-logo.png";
 // ── IVA TRIMESTRALE ───────────────────────────────────────────────────────────
 const TRIM=[
@@ -27,7 +28,7 @@ const calcIRPEF=base=>{
 };
 
 // ── HOME ──────────────────────────────────────────────────────────────────────
-function FatturatoMensile({servizi,anno,setVista}){
+function FatturatoMensile({servizi,anno,setVista,tracc}){
   const [apertoMese,setApertoMese]=useState(null);
   const dati=useMemo(()=>{
     const filtrati=anno&&anno!=="tutti"?servizi.filter(s=>(s.data||"").slice(0,4)===anno):servizi;
@@ -39,12 +40,12 @@ function FatturatoMensile({servizi,anno,setVista}){
       const importo=prezzoLordo(s);
       mesiMap[m].totale+=importo;
       if(!s.dataPagamento){mesiMap[m].nonIncassato+=importo;mesiMap[m].nonPagati.push(s);}
-      else if(["bonifico","carta"].includes(s.metodoPagamento)){mesiMap[m].tracciato+=importo;}
+      else if(tracc(s.metodoPagamento,s.dataPagamento)){mesiMap[m].tracciato+=importo;}
       else{mesiMap[m].nonTracciato+=importo;}
-      const mc=parseFloat(s.mancia)||0;if(mc>0){mesiMap[m].totale+=mc;mesiMap[m].mance+=mc;if(["bonifico","carta"].includes(s.metodoMancia))mesiMap[m].tracciato+=mc;else mesiMap[m].nonTracciato+=mc;}
+      const mc=parseFloat(s.mancia)||0;if(mc>0){mesiMap[m].totale+=mc;mesiMap[m].mance+=mc;if(tracc(s.metodoMancia,s.dataPagamento||s.data))mesiMap[m].tracciato+=mc;else mesiMap[m].nonTracciato+=mc;}
     });
     return Object.values(mesiMap).sort((a,b)=>b.mese.localeCompare(a.mese));
-  },[servizi,anno]);
+  },[servizi,anno,tracc]);
 
   return <div>
     <button onClick={()=>setVista("dashboard")} style={{...S.bGr,marginBottom:12}}>← Torna a Dashboard</button>
@@ -70,7 +71,7 @@ function FatturatoMensile({servizi,anno,setVista}){
   </div>;
 }
 
-function Home({servizi,spese,anno,tutteSpese}){
+function Home({servizi,spese,anno,tutteSpese,tracc}){
   const [vista,setVista]=useState("dashboard");
   const [showSpeseDett,setShowSpeseDett]=useState(false);
   const [ivaRiportata,setIvaRiportata]=useState(0);
@@ -80,7 +81,7 @@ function Home({servizi,spese,anno,tutteSpese}){
   useEffect(()=>{supa.from("tariffario").select("reddito_taxi_2025").eq("id","default").single().then(({data})=>{if(data?.reddito_taxi_2025)setRedditoTaxi(parseFloat(data.reddito_taxi_2025)||0);});},[]);
   const mnImp=s=>parseFloat(s.mancia)||0;
   const mn=(servizi||[]).filter(s=>mnImp(s)>0);
-  const manciaTr=mn.filter(s=>["bonifico","carta"].includes(s.metodoMancia)).reduce((a,s)=>a+mnImp(s),0);
+  const manciaTr=mn.filter(s=>tracc(s.metodoMancia,s.dataPagamento||s.data)).reduce((a,s)=>a+mnImp(s),0);
   const manciaTot=mn.reduce((a,s)=>a+mnImp(s),0);
   const manciaNonTr=manciaTot-manciaTr;
   const st=useMemo(()=>{
@@ -91,9 +92,9 @@ function Home({servizi,spese,anno,tutteSpese}){
     pag.forEach(s=>{if(s.metodoPagamento)xm[s.metodoPagamento]=(xm[s.metodoPagamento]||0)+prezzoLordo(s)});
     mn.forEach(s=>{const k=s.metodoMancia||"contanti";xm[k]=(xm[k]||0)+mnImp(s);});
     const taxiExtra=anno==="2025"?redditoTaxi:0;
-    const dichNCC=(xm.bonifico||0)+(xm.carta||0);
+    const dichNCC=pag.filter(s=>tracc(s.metodoPagamento,s.dataPagamento)).reduce((a,s)=>a+prezzoLordo(s),0)+manciaTr;
     const dich=dichNCC+taxiExtra;
-    const iva=pag.filter(s=>["bonifico","carta"].includes(s.metodoPagamento)).reduce((a,s)=>a+ivaS(s),0)+(manciaTr-manciaTr/1.1);
+    const iva=pag.filter(s=>tracc(s.metodoPagamento,s.dataPagamento)).reduce((a,s)=>a+ivaS(s),0)+(manciaTr-manciaTr/1.1);
     const dichNetto=dichNCC-iva+taxiExtra;
     const ts=spese||[];
     const totSp=ts.filter(s=>s.tipo!=="inps_anno_prec"&&s.tipo!=="detrazioni_19"&&s.tipo!=="perdita_anno_prec").reduce((a,s)=>a+(parseFloat(s.importo)||0),0);
@@ -120,7 +121,7 @@ function Home({servizi,spese,anno,tutteSpese}){
       let riporto=ivaRiportata;
       return TRIM.map(t=>{
         const mOk=d=>t.months.includes(parseInt(d?.slice(5,7)));
-        const deb=pag.filter(s=>["bonifico","carta"].includes(s.metodoPagamento)&&mOk(s.dataPagamento)).reduce((a,s)=>a+ivaS(s),0)+mn.filter(s=>["bonifico","carta"].includes(s.metodoMancia)&&mOk(s.data)).reduce((a,s)=>a+mnImp(s)-mnImp(s)/1.1,0);
+        const deb=pag.filter(s=>tracc(s.metodoPagamento,s.dataPagamento)&&mOk(s.dataPagamento)).reduce((a,s)=>a+ivaS(s),0)+mn.filter(s=>tracc(s.metodoMancia,s.dataPagamento||s.data)&&mOk(s.data)).reduce((a,s)=>a+mnImp(s)-mnImp(s)/1.1,0);
         const cred=allSp.filter(s=>mOk(s.data)).reduce((a,s)=>{const m=s.descrizione?.match(/\[IVA:([\d.]+)\]/);if(m)return a+parseFloat(m[1]);if(s.isQuota)return a;const imp=parseFloat(s.importo)||0;const al=ALIQ_MAP[s.aliqIva]||0;return a+imp*(al/(1+al))},0);
         const saldo=deb-(cred+riporto);
         const daVersare=Math.max(0,saldo);
@@ -144,8 +145,8 @@ function Home({servizi,spese,anno,tutteSpese}){
       const ded=b.quote.filter(q=>q.anno<=annoC).reduce((a,q)=>a+q.imp,0);
       return{...b,ded,res:b.totale-ded,future:b.quote.filter(q=>q.anno>annoC).sort((a,z)=>a.anno-z.anno)};
     }).filter(b=>b.totale>0);
-    return{tot,xm,dich,dichNetto,iva,ivaCred,ivaNet,totSp,commB,inpsPre,perditaPre,det19,impDet,baseOrd,irpef,irpefN,inps,tassaOrd:irpefN+inps,baseForf,tassaForf:baseForf*0.15,detIRPEF,trim,ammort,annoC,totCommissioni};
-  },[servizi,spese,tutteSpese]);
+    return{tot,xm,dich,dichNetto,iva,ivaCred,ivaNet,totSp,commB,inpsPre,perditaPre,det19,impDet,baseOrd,irpef,irpefN,inps,tassaOrd:irpefN+inps,baseForf,tassaForf:baseForf*0.15,detIRPEF,trim,ammort,annoC,totCommissioni,dichNCC};
+  },[servizi,spese,tutteSpese,tracc,anno,redditoTaxi,ivaRiportata]);
 
   const Row=({l,v,s})=><div style={{display:"flex",justifyContent:"space-between",padding:"4px 0",borderBottom:"1px solid #1e1a15"}}>
     <span style={{color:s?"#a39a8a":"#e6e0d4",fontSize:s?11:13}}>{l}</span>
@@ -173,13 +174,13 @@ function Home({servizi,spese,anno,tutteSpese}){
       </Card>}
       <Card title="Reddito totale 2025" col="#d6b46a">
         <Big val={st.dich} col="#d6b46a"/>
-        <Row l="NCC (bonifico+carta)" v={fmt(st.dichNCC||((xm=>((xm.bonifico||0)+(xm.carta||0)))(st.xm)))}/>
+        <Row l="NCC (metodi tracciati)" v={fmt(st.dichNCC)}/>
         {redditoTaxi>0&&anno==="2025"&&<Row l="Taxi (esente IVA)" v={fmt(redditoTaxi)}/>}
         <Row l="Imponibile netto NCC" v={fmt((st.dichNCC||(st.dich-redditoTaxi))-st.iva)}/>
         <Row l="IVA 10% a debito (solo NCC)" v={fmt(st.iva)}/>
       </Card>
       <Card title="Regime Forfettario ATECO 49.33.20" col="#b08a45">
-        <Row l="Ricavi dichiarati (bonifico+carta)" v={fmt(st.dich)}/>
+        <Row l="Ricavi dichiarati (metodi tracciati)" v={fmt(st.dich)}/>
         <Row l="× 67% = Reddito imponibile" v={fmt(st.baseForf)} s/>
         <div style={{background:"#b08a4522",border:"1px solid #b08a4566",borderRadius:6,padding:"8px 10px",margin:"8px 0"}}>
           <div style={{color:"#b08a45",fontWeight:700,fontSize:13}}>Imposta sostitutiva 15%</div>
@@ -188,7 +189,7 @@ function Home({servizi,spese,anno,tutteSpese}){
         </div>
       </Card>
       <Card title="Regime Ordinario — IRPEF 2024" col="#f97316">
-        <Row l="Dichiarato (bonifico+carta)" v={fmt(st.dich)}/>
+        <Row l="Dichiarato (metodi tracciati)" v={fmt(st.dich)}/>
         <Row l="IVA scorporata" v={fmt(st.iva)} s/>
         <Row l="Totale netto fiscale" v={fmt(st.dichNetto)}/>
         <Row l="Spese deducibili" v={fmt(st.totSp)} s/>
@@ -222,7 +223,7 @@ function Home({servizi,spese,anno,tutteSpese}){
       </Card>
       <Card title="Mance" col="#d6b46a">
         <Big val={manciaTot}/>
-        <Row l="Tracciate (carta/bonifico)" v={fmt(manciaTr)}/>
+        <Row l="Tracciate" v={fmt(manciaTr)}/>
         <Row l="Non tracciate" v={fmt(manciaNonTr)}/>
       </Card>
       <Card title="Spese totali (deducibili)" col="#e8826b">
@@ -255,7 +256,7 @@ function Home({servizi,spese,anno,tutteSpese}){
       {ivaRiportata>0&&<div style={{background:"#1a2a1e",border:"1px solid #7fc99a44",borderRadius:6,padding:"6px 12px",marginBottom:8,fontSize:11,color:"#7fc99a"}}>↩ Credito IVA riportato dall'anno precedente: {fmt(ivaRiportata)}</div>}
       <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(155px,1fr))",gap:10,marginBottom:12}}>
         {[
-          {label:"IVA a Debito",val:st.iva,col:"#e8826b",sub:"Servizi bonifico+carta"},
+          {label:"IVA a Debito",val:st.iva,col:"#e8826b",sub:"Servizi con metodi tracciati"},
           {label:"IVA a Credito",val:st.ivaCred,col:"#7fc99a",sub:"Dalle spese con IVA"},
           {label:st.ivaNet>0?"Netto annuale da versare":"Netto annuale a credito",val:Math.abs(st.ivaNet),col:st.ivaNet>0?"#e9b949":"#7fc99a",sub:st.ivaNet<=0?"Compensazione totale — versamento €0":"Debito totale - Credito totale"},
         ].map((x,i)=><div key={i} style={{background:"#1a1612",border:`1px solid ${x.col}`,borderRadius:8,padding:"10px 13px"}}>
@@ -321,7 +322,7 @@ function Home({servizi,spese,anno,tutteSpese}){
         </div>;
       })}
     </div>}
-  </>:<FatturatoMensile servizi={servizi} anno={anno} setVista={setVista}/>}</div>;
+  </>:<FatturatoMensile servizi={servizi} anno={anno} setVista={setVista} tracc={tracc}/>}</div>;
 }
 
 // ── FATTURAZIONE ──────────────────────────────────────────────────────────────
@@ -708,6 +709,10 @@ function AppContent(){
 
   useEffect(()=>{dataRef.current={clienti,driver,servizi,spese};},[clienti,driver,servizi,spese]);
   const [refreshTick,setRefreshTick]=useState(0);
+  const [regole,setRegole]=useState([]);
+  const [impAperte,setImpAperte]=useState(false);
+  useEffect(()=>{supa.from("tariffario").select("metodi_tracciati").eq("id","default").single().then(({data})=>{if(Array.isArray(data?.metodi_tracciati))setRegole(data.metodi_tracciati);});},[refreshTick]);
+  const tracc=useMemo(()=>mkTracc(regole),[regole]);
   const refreshData=async()=>{
     if(saveTimer.current)return;
     setSaveStatus("Aggiornamento...");
@@ -805,6 +810,7 @@ function AppContent(){
       <div style={{display:"flex",alignItems:"center",gap:6,padding:"8px 0",flexWrap:"wrap"}}>
         {saveStatus&&<span style={{fontSize:11,color:saveStatus.includes("Errore")?"#e8826b":"#7fc99a",background:"#1a1612",border:"1px solid #2e271e",borderRadius:6,padding:"3px 10px"}}>{saveStatus}</span>}
         <button onClick={refreshData} style={{fontSize:11,color:"#d6b46a",background:"#1a1612",border:"1px solid #d6b46a33",borderRadius:6,padding:"3px 10px",cursor:"pointer"}}>⟳ Aggiorna</button>
+        <button onClick={()=>setImpAperte(true)} aria-label="Impostazioni" style={{fontSize:15,lineHeight:1,color:"#d6b46a",background:"#1a1612",border:"1px solid #d6b46a33",borderRadius:6,padding:"3px 9px",cursor:"pointer"}}>⚙️</button>
         {alerts.length>0&&<div style={{display:"flex",alignItems:"center",gap:5,background:"#7a2e1e33",border:"1px solid #d9634b",borderRadius:6,padding:"4px 10px"}}><Ic n="wrn" z={13}/><span style={{color:"#e8826b",fontSize:11}}>{alerts.length} scadenza critica</span></div>}
         <div style={{display:"flex",alignItems:"center",gap:5,background:"#1e1a15",border:"1px solid #d6b46a33",borderRadius:6,padding:"3px 10px"}}>
           <span style={{color:"#a39a8a",fontSize:11}}>Anno:</span>
@@ -831,7 +837,7 @@ function AppContent(){
       <button onClick={()=>supa.auth.signOut()} style={{background:"none",border:"none",color:"#8c877c",fontSize:12,cursor:"pointer",padding:"9px 11px",whiteSpace:"nowrap",flexShrink:0}}>Esci</button>
     </div>}
     <div style={{...S.cnt,paddingBottom:isPhone?"calc(110px + env(safe-area-inset-bottom))":18}}>
-      {page==="home"&&<Home servizi={srvF} spese={spF} anno={anno} tutteSpese={spese}/>}
+      {page==="home"&&<Home servizi={srvF} spese={spF} anno={anno} tutteSpese={spese} tracc={tracc}/>}
       {page==="calendario"&&<Calendario servizi={servizi} setServizi={setServizi} driver={driver}/>}
       {page==="servizi"&&<Servizi servizi={srvF} setServizi={setServizi} clienti={clienti} driver={driver} anno={anno} bozza={bozzaServizio} onBozzaUsata={()=>setBozzaServizio(null)} apriId={apriServizioId} onApriUsato={()=>setApriServizioId(null)}/>}
       {page==="dapagare"&&<DaPagare servizi={srvF} clienti={clienti} driver={driver} setServizi={setServizi} onApriServizio={id=>{setApriServizioId(id);setPage("servizi");}}/>}
@@ -842,6 +848,7 @@ function AppContent(){
       {page==="driver"&&<Driver driver={driver} setDriver={setDriver}/>}
       {page==="report"&&<Report servizi={srvF} spese={spF} clienti={clienti} driver={driver} anno={anno}/>}
     </div>
+    {impAperte&&<Impostazioni regole={regole} setRegole={setRegole} onClose={()=>setImpAperte(false)}/>}
     {isPhone&&(()=>{
       const rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const ALTRO=NAV.filter(n=>!["servizi","calendario","dapagare"].includes(n.id));
