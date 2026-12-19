@@ -10,7 +10,7 @@ function Driver({driver,setDriver}){
   const salva=async()=>{
     if(!form.nome)return alert("Inserire il nome");
     setDriver(p=>{const ex=p.find(d=>d.id===form.id);return ex?p.map(d=>d.id===form.id?form:d):[...p,form]});
-    const p2=(form.nome||"").trim().split(" ");await supa.from("driver").upsert({id:form.id,nome:p2[0]||"",cognome:p2.slice(1).join("")||"",nome_completo:form.nome,genere:form.genere||"F",modello:form.modello||null,targa:form.targa||null,telefono:form.telefono||null,email:form.email||null,scad_bollo:form.scadBollo||null,scad_patente:form.scadPatente||null,scad_assicurazione:form.scadAss||null,scad_revisione:form.scadRev||null,note:form.note||null,ztl:form.ztl||[]});
+    const p2=(form.nome||"").trim().split(" ");await supa.from("driver").upsert({id:form.id,nome:p2[0]||"",cognome:p2.slice(1).join("")||"",nome_completo:form.nome,genere:form.genere||"F",modello:form.modello||null,targa:form.targa||null,telefono:form.telefono||null,email:form.email||null,tipo:form.tipo||"interno",azienda:form.azienda||null,piva:form.piva||null,codice_fiscale:form.cf||null,indirizzo:form.indirizzo||null,licenza_ncc:form.licenza||null,scad_bollo:form.scadBollo||null,scad_patente:form.scadPatente||null,scad_assicurazione:form.scadAss||null,scad_revisione:form.scadRev||null,note:form.note||null,ztl:form.ztl||[]});
     setModal(null);
   };
   const ScT=({label,data})=>{
@@ -20,12 +20,15 @@ function Driver({driver,setDriver}){
   return <div>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:14}}>
       <h2 style={{...S.gld,margin:0}}>Driver & Vetture</h2>
-      <button style={S.bG} onClick={()=>{setForm({id:uid(),genere:"F"});setModal(1)}}><Ic n="pls" z={14}/>Nuovo</button>
+      <button style={S.bG} onClick={()=>{setForm({id:uid(),genere:"F",tipo:"interno"});setModal(1)}}><Ic n="pls" z={14}/>Nuovo</button>
     </div>
-    {driver.map((d,i)=><div key={d.id} style={{...S.card,borderLeft:`4px solid ${DCOL[i%DCOL.length]}`}}>
+    {[["interno","I tuoi autisti"],["esterno","Collaboratori esterni"]].map(([tp,tit])=>{const lista=driver.map((d,i)=>({d,i})).filter(({d})=>(d.tipo||"interno")===tp);if(!lista.length)return null;return <div key={tp}>
+    <div style={{...S.lbl,margin:"14px 0 8px"}}>{tit}</div>
+    {lista.map(({d,i})=><div key={d.id} style={{...S.card,borderLeft:`4px solid ${DCOL[i%DCOL.length]}`}}>
       <div style={{display:"flex",justifyContent:"space-between"}}>
         <div>
           <div style={{color:"#f2efe8",fontWeight:600}}>{d.nome}</div>
+          {d.tipo==="esterno"&&(d.azienda||d.piva)&&<div style={{color:"#d6b46a",fontSize:12}}>{[d.azienda,d.piva&&"P.IVA "+d.piva,d.licenza&&"Lic. "+d.licenza].filter(Boolean).join(" · ")}</div>}
           <div style={{color:"#a39a8a",fontSize:12}}>{[d.modello,d.targa].filter(Boolean).join(" · ")}</div>
           {d.telefono&&<div style={{color:"#a39a8a",fontSize:12}}>WA: {d.telefono}</div>}
         </div>
@@ -43,10 +46,27 @@ function Driver({driver,setDriver}){
         {(d.ztl||[]).filter(z=>z.comune).map((z,idx)=><ScT key={idx} label={"ZTL "+z.comune} data={z.scadenza||null}/>)}
       </div>
     </div>)}
+    </div>;})}
     {driver.length===0&&<div style={{color:"#5a564e",textAlign:"center",padding:40}}>Nessun driver</div>}
     {delId&&<DelModal title="Eliminare questo driver?" onClose={()=>setDelId(null)} onConfirm={()=>{deleteRecord("driver",delId);setDriver(p=>p.filter(x=>x.id!==delId));setDelId(null);}}/>}
     {modal&&<Modal title={form.nome?"Modifica driver":"Nuovo driver"} onClose={()=>setModal(null)}>
+      <F label="Tipo">
+        <div style={{display:"flex",gap:8}}>
+          {[["interno","Autista interno"],["esterno","Collaboratore esterno"]].map(([v,l])=><button key={v} type="button" onClick={()=>setForm(p=>({...p,tipo:v}))} style={{flex:1,padding:"9px 7px",borderRadius:8,border:`1px solid ${(form.tipo||"interno")===v?"#d6b46a":"#2e271e"}`,background:(form.tipo||"interno")===v?"#d6b46a22":"#0e0b08",color:(form.tipo||"interno")===v?"#d6b46a":"#a39a8a",cursor:"pointer",fontSize:13,fontWeight:600}}>{l}</button>)}
+        </div>
+      </F>
       <F label="Nome e Cognome"><input style={S.inp} value={form.nome||""} onChange={set("nome")}/></F>
+      {form.tipo==="esterno"&&<>
+        <F label="Azienda"><input style={S.inp} value={form.azienda||""} onChange={set("azienda")}/></F>
+        <div style={{display:"flex",gap:10}}>
+          <F label="Partita IVA" w="50%"><input style={S.inp} value={form.piva||""} onChange={set("piva")}/></F>
+          <F label="Codice fiscale" w="50%"><input style={S.inp} value={form.cf||""} onChange={set("cf")}/></F>
+        </div>
+        <div style={{display:"flex",gap:10}}>
+          <F label="Indirizzo" w="65%"><input style={S.inp} value={form.indirizzo||""} onChange={set("indirizzo")}/></F>
+          <F label="Licenza NCC n." w="35%"><input style={S.inp} value={form.licenza||""} onChange={set("licenza")}/></F>
+        </div>
+      </>}
       <F label="Genere (per messaggio WhatsApp)">
         <div style={{display:"flex",gap:8}}>
           {[["F","Femminile"],["M","Maschile"]].map(([v,l])=>(
