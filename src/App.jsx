@@ -370,7 +370,7 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
         <option value="">Tutti i committenti</option>
         {clienti.map(c=><option key={c.id} value={c.id}>{c.nome}</option>)}
       </select>
-      <div style={{background:"#d9634b33",border:"1px solid #d9634b",borderRadius:8,padding:"5px 12px",color:"#e8826b",fontWeight:700,whiteSpace:"nowrap"}}>{fmt(totDovuto)}</div>
+      <div style={{background:"#d9634b55",border:"1px solid #d9634b",borderRadius:8,padding:"5px 12px",color:"#e8826b",fontWeight:700,whiteSpace:"nowrap"}}>{fmt(totDovuto)}</div>
     </div>
     <div style={{position:"relative",marginBottom:14}}>
       <input style={{...S.inp,paddingLeft:32}} placeholder="Cerca data, nome, committente, percorso..." value={filtroTesto} onChange={e=>setFiltroTesto(e.target.value)}/>
@@ -379,7 +379,7 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
     {perCli.filter(g=>meseGruppo(g)>=oggiMese).length>0&&<div style={{marginBottom:20}}>
       <div style={{fontSize:11,color:"#d6b46a",textTransform:"uppercase",letterSpacing:1,marginBottom:10}}>Da fatturare e incassare</div>
       {perCli.filter(g=>meseGruppo(g)>=oggiMese).map(({gid,cli,ss,chiuso,tot:totG})=>(
-        <div key={gid} style={{...S.card,border:chiuso?"1px solid #7fc99a44":"1px solid #d6b46a44",marginBottom:10}}>
+        <div key={gid} style={{...S.card,border:chiuso?"2px solid #7fc99a":"2px solid #d6b46a",marginBottom:10}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:8,marginBottom:8}}>
             <div style={{flex:1,minWidth:0}}><div style={{color:"#d6b46a",fontWeight:700,fontSize:14}}>{cli.nome}{chiuso&&<span style={{color:"#7fc99a",fontSize:11,fontWeight:600,marginLeft:8}}>✅ Fatturato</span>}</div><div style={{color:"#a39a8a",fontSize:12}}>{ss.length} servizi</div></div>
             <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:6,flexShrink:0}}>
@@ -396,7 +396,7 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
               const fattLabel=sf==="emessa"?"✅ Emessa":sf==="preparata"?"🟡 Preparata":"🔴 Mancante";
               const pagato=!!s.dataPagamento;
               const scaduto=!pagato&&s.data&&(new Date()-new Date(s.data+"T00:00:00"))/86400000>30;
-              return <div key={s.id} onClick={apriDa(s.id)} style={{cursor:"pointer",padding:"7px 8px",marginBottom:4,borderRadius:6,background:pagato?"#13221a":"#2a120e",border:s.noShow?"3px solid #00d4ff":pagato?"1px solid #7fc99a33":s.statoFattura==="emessa"?"2px solid #7fc99a":scaduto?"3px solid #e8584a":"1px solid #d9634b33"}}>
+              return <div key={s.id} onClick={apriDa(s.id)} style={{cursor:"pointer",padding:"7px 8px",marginBottom:4,borderRadius:6,background:pagato?"#1d4029":"#43180f",border:s.noShow?"3px solid #00d4ff":pagato?"1px solid #7fc99a33":s.statoFattura==="emessa"?"2px solid #7fc99a":scaduto?"3px solid #e8584a":"1px solid #d9634b33"}}>
                 <div style={{marginBottom:5}}>
                   <div style={{color:"#e6e0d4",fontSize:13}}>{fmtD(s.data)} {s.ora} — {s.nomeUtente||"—"}</div>
                   <div style={{color:"#a39a8a",fontSize:12}}>{drv?.nome||"—"} · {s.pickup||"—"} → {s.dropoff||"—"}</div>
@@ -405,7 +405,7 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
                 <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",borderTop:"1px solid #2e271e",paddingTop:5}}>
                   <span style={{color:"#7fc99a",fontWeight:700,fontFamily:"Georgia,serif",fontSize:13}}>{fmt(prezzoLordo(s))}</span>
                   <div style={{display:"flex",gap:5}}>
-                    <button onClick={()=>cycleFattura(s)} style={{background:"none",border:"1px solid "+fattColor+"44",color:fattColor,cursor:"pointer",fontSize:11,padding:"2px 8px",borderRadius:4}}>{fattLabel}</button>
+                    <button onClick={()=>cycleFattura(s)} style={{background:"none",border:"2px solid "+fattColor,color:fattColor,cursor:"pointer",fontSize:11,padding:"2px 8px",borderRadius:4}}>{fattLabel}</button>
                     {!pagato&&<button onClick={()=>setPagId(s.id)} style={{background:"#5fae7e",border:"none",color:"white",borderRadius:6,padding:"3px 8px",cursor:"pointer",fontSize:11,fontWeight:600}}>Paga</button>}
                     <button onClick={()=>toggleFattura(s)} style={{background:"#3a1a14",border:"none",color:"#e8826b",borderRadius:4,padding:"3px 8px",cursor:"pointer",fontSize:11}}>Rimuovi</button>
                   </div>
@@ -422,11 +422,11 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
       const nonPagati=servMese.filter(s=>!s.dataPagamento).sort((a,b)=>a.data+a.ora>b.data+b.ora?1:-1);
       const pagati=servMese.filter(s=>s.dataPagamento).sort((a,b)=>a.data+a.ora>b.data+b.ora?1:-1);
       const gruppiMese=perCli.filter(g=>meseGruppo(g)<oggiMese&&meseGruppo(g)===mese);
-      const totPag=pagati.reduce((a,s)=>a+prezzoLordo(s),0);const togglePag=<div onClick={()=>setPagAperti(p=>({...p,[mese]:!p[mese]}))} style={{display:"flex",justifyContent:"space-between",alignItems:"center",background:"#13221a",border:"1px solid #7fc99a55",borderRadius:8,padding:"10px 12px",marginBottom:8,cursor:"pointer",color:"#7fc99a",fontSize:13}}><span>✓ Pagati · {pagati.length} {pagati.length===1?"servizio":"servizi"}</span><span>{fmt(totPag)} {pagAperti[mese]?"▾":"▸"}</span></div>;
+      const totPag=pagati.reduce((a,s)=>a+prezzoLordo(s),0);const togglePag=<div onClick={()=>setPagAperti(p=>({...p,[mese]:!p[mese]}))} style={{display:"flex",justifyContent:"space-between",alignItems:"center",background:"#13221a",border:"2px solid #7fc99a",borderRadius:8,padding:"10px 12px",marginBottom:8,cursor:"pointer",color:"#7fc99a",fontSize:13}}><span>✓ Pagati · {pagati.length} {pagati.length===1?"servizio":"servizi"}</span><span>{fmt(totPag)} {pagAperti[mese]?"▾":"▸"}</span></div>;
       return <div key={mese} style={{marginBottom:20}}>
         <div style={{fontSize:11,color:"#d6b46a",textTransform:"uppercase",letterSpacing:2,marginBottom:8,borderBottom:"1px solid #2e271e",paddingBottom:6}}>{nomeM}</div>
         {gruppiMese.map(({gid,cli,ss,chiuso,tot:totG})=>(
-          <div key={gid} style={{...S.card,border:chiuso?"1px solid #7fc99a44":"1px solid #d6b46a44",marginBottom:10}}>
+          <div key={gid} style={{...S.card,border:chiuso?"2px solid #7fc99a":"2px solid #d6b46a",marginBottom:10}}>
             <div style={{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:8,marginBottom:8}}>
               <div style={{flex:1,minWidth:0}}><div style={{color:"#d6b46a",fontWeight:700,fontSize:14}}>{cli.nome}{chiuso&&<span style={{color:"#7fc99a",fontSize:11,fontWeight:600,marginLeft:8}}>✅ Fatturato</span>}</div><div style={{color:"#a39a8a",fontSize:12}}>{ss.length} servizi</div></div>
               <div style={{display:"flex",flexDirection:"column",alignItems:"flex-end",gap:6,flexShrink:0}}>
@@ -443,7 +443,7 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
                 const fattLabel=sf==="emessa"?"✅ Emessa":sf==="preparata"?"🟡 Preparata":"🔴 Mancante";
                 const pagato=!!s.dataPagamento;
                 const scaduto=!pagato&&s.data&&(new Date()-new Date(s.data+"T00:00:00"))/86400000>30;
-                return <div key={s.id} onClick={apriDa(s.id)} style={{cursor:"pointer",padding:"7px 8px",marginBottom:4,borderRadius:6,background:pagato?"#13221a":"#2a120e",border:s.noShow?"3px solid #00d4ff":pagato?"1px solid #7fc99a33":s.statoFattura==="emessa"?"2px solid #7fc99a":scaduto?"3px solid #e8584a":"1px solid #d9634b33"}}>
+                return <div key={s.id} onClick={apriDa(s.id)} style={{cursor:"pointer",padding:"7px 8px",marginBottom:4,borderRadius:6,background:pagato?"#1d4029":"#43180f",border:s.noShow?"3px solid #00d4ff":pagato?"1px solid #7fc99a33":s.statoFattura==="emessa"?"2px solid #7fc99a":scaduto?"3px solid #e8584a":"1px solid #d9634b33"}}>
                   <div style={{marginBottom:5}}>
                     <div style={{color:"#e6e0d4",fontSize:13}}>{fmtD(s.data)} {s.ora} — {s.nomeUtente||"—"}</div>
                     <div style={{color:"#a39a8a",fontSize:12}}>{drv?.nome||"—"} · {s.pickup||"—"} → {s.dropoff||"—"}</div>
@@ -452,7 +452,7 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
                   <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",borderTop:"1px solid #2e271e",paddingTop:5}}>
                     <span style={{color:"#7fc99a",fontWeight:700,fontFamily:"Georgia,serif",fontSize:13}}>{fmt(prezzoLordo(s))}</span>
                     <div style={{display:"flex",gap:5}}>
-                      <button onClick={()=>cycleFattura(s)} style={{background:"none",border:"1px solid "+fattColor+"44",color:fattColor,cursor:"pointer",fontSize:11,padding:"2px 8px",borderRadius:4}}>{fattLabel}</button>
+                      <button onClick={()=>cycleFattura(s)} style={{background:"none",border:"2px solid "+fattColor,color:fattColor,cursor:"pointer",fontSize:11,padding:"2px 8px",borderRadius:4}}>{fattLabel}</button>
                       {!pagato&&<button onClick={()=>setPagId(s.id)} style={{background:"#5fae7e",border:"none",color:"white",borderRadius:6,padding:"3px 8px",cursor:"pointer",fontSize:11,fontWeight:600}}>Paga</button>}
                       <button onClick={()=>toggleFattura(s)} style={{background:"#3a1a14",border:"none",color:"#e8826b",borderRadius:4,padding:"3px 8px",cursor:"pointer",fontSize:11}}>Rimuovi</button>
                     </div>
@@ -473,11 +473,11 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
           const fattLabel=sf==="emessa"?"✅ Fattura emessa":sf==="preparata"?"🟡 Preparata":"🔴 Mancante";
           const scaduto=!pagato&&s.data&&(new Date()-new Date(s.data+"T00:00:00"))/86400000>30;
           const giallo=!pagato&&!s.inFattura&&sf==="preparata";
-          return <React.Fragment key={s.id}>{primoPag?togglePag:null}<div key={s.id} onClick={apriDa(s.id)} style={{cursor:"pointer",...S.card,border:s.noShow?"3px solid #00d4ff":pagato?"2px solid #7fc99a":s.statoFattura==="emessa"?"2px solid #7fc99a":scaduto?"3px solid #e8584a":giallo?"3px solid #e9b949":"1px solid #d9634b44",boxShadow:s.noShow?"0 0 10px #00d4ff66":pagato?"0 0 8px #7fc99a66":s.statoFattura==="emessa"?"0 0 8px #7fc99a66":scaduto?"0 0 10px #e8584a66":giallo?"0 0 8px #e9b94966":"none",background:pagato?"#13221a":"#2a120e",marginBottom:8,opacity:pagato?0.7:1}}>
+          return <React.Fragment key={s.id}>{primoPag?togglePag:null}<div key={s.id} onClick={apriDa(s.id)} style={{cursor:"pointer",...S.card,border:s.noShow?"3px solid #00d4ff":pagato?"2px solid #7fc99a":s.statoFattura==="emessa"?"2px solid #7fc99a":scaduto?"3px solid #e8584a":giallo?"3px solid #e9b949":"2px solid #d9634b",boxShadow:s.noShow?"0 0 10px #00d4ff66":pagato?"0 0 8px #7fc99a66":s.statoFattura==="emessa"?"0 0 8px #7fc99a66":scaduto?"0 0 10px #e8584a66":giallo?"0 0 8px #e9b94966":"none",background:pagato?"#1d4029":"#43180f",marginBottom:8,opacity:pagato?0.7:1}}>
             <div style={{marginBottom:6}}>
               <div style={{display:"flex",gap:5,marginBottom:4,flexWrap:"wrap",alignItems:"center"}}>
                 <Badge color={s.tipo==="trasferimento"?"blue":s.tipo==="ar"?"teal":s.tipo==="combinato"?"green":"amber"}>{s.tipo==="trasferimento"?"Trasf.":s.tipo==="ar"?"A/R":s.tipo==="combinato"?"Comb. "+(s.oreDisp||"?")+"h":"Disp. "+(s.oreDisp||"?")+"h"}</Badge>
-                {!noFatt&&<button onClick={()=>cycleFattura(s)} style={{background:"none",border:"1px solid "+fattColor+"44",color:fattColor,cursor:"pointer",fontSize:11,padding:"2px 8px",borderRadius:4}}>{fattLabel}</button>}
+                {!noFatt&&<button onClick={()=>cycleFattura(s)} style={{background:"none",border:"2px solid "+fattColor,color:fattColor,cursor:"pointer",fontSize:11,padding:"2px 8px",borderRadius:4}}>{fattLabel}</button>}
                 {pagato&&<span style={{color:"#7fc99a",fontSize:11}}>✓ {fmtD(s.dataPagamento)} · {s.metodoPagamento}</span>}
               </div>
               <div style={{color:"#e6e0d4",fontSize:15,fontWeight:600}}>{fmtD(s.data)} {s.ora} — {s.nomeUtente||"—"}</div>
@@ -490,7 +490,7 @@ function DaPagare({servizi,clienti,driver,setServizi,onApriServizio}){
                 {!pagato&&!s.inFattura&&<button onClick={()=>toggleFattura(s)} style={{background:"#2a2218",border:"1px solid #d6b46a",color:"#d6b46a",borderRadius:6,padding:"4px 10px",cursor:"pointer",fontSize:11,fontWeight:600}}>+ Aggiungi</button>}
                 {!pagato&&<button onClick={()=>setPagId(s.id)} style={{background:"#5fae7e",border:"none",color:"white",borderRadius:6,padding:"6px 12px",cursor:"pointer",fontSize:12,fontWeight:600}}>Paga</button>}
                 {pagato&&<input type="date" value={s.dataPagamento||""} onChange={e=>upd(s.id,{dataPagamento:e.target.value})} style={{background:"#0e0b08",border:"1px solid #5fae7e",borderRadius:4,color:"#7fc99a",padding:"3px 6px",fontSize:11,cursor:"pointer"}}/>}
-                {pagato&&<button onClick={()=>setDelPagId(s.id)} style={{background:"#5fae7e22",border:"1px solid #5fae7e",borderRadius:4,padding:"3px 8px",cursor:"pointer",color:"#7fc99a",fontSize:11}}>✓ Pagato</button>}
+                {pagato&&<button onClick={()=>setDelPagId(s.id)} style={{background:"#5fae7e44",border:"1px solid #5fae7e",borderRadius:4,padding:"3px 8px",cursor:"pointer",color:"#7fc99a",fontSize:11}}>✓ Pagato</button>}
               </div>
             </div>
           </div></React.Fragment>;
