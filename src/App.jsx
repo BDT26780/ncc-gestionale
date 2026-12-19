@@ -10,6 +10,7 @@ import Banca from "./Banca.jsx";
 import Commissioni from "./Commissioni.jsx";
 import Impostazioni from "./Impostazioni.jsx";
 import Collaboratori from "./Collaboratori.jsx";
+import Grafici from "./Grafici.jsx";
 import logoBDT from "./bdt-logo.png";
 // ── IVA TRIMESTRALE ───────────────────────────────────────────────────────────
 const TRIM=[
@@ -673,6 +674,11 @@ function AppContent(){
   const [isPhone,setIsPhone]=useState(()=>window.innerWidth<768);
   const [kbAperta,setKbAperta]=useState(false);
   const [altroAperto,setAltroAperto]=useState(false);
+  const [latoAperto,setLatoAperto]=useState(true);
+  const [latoHover,setLatoHover]=useState(false);
+  const [largo3D,setLargo3D]=useState(()=>window.innerWidth>=1200);
+  useEffect(()=>{const f=()=>setLargo3D(window.innerWidth>=1200);window.addEventListener("resize",f);return()=>window.removeEventListener("resize",f);},[]);
+  const rif3D=useRef(null);
   useEffect(()=>{
     const campo=t=>t&&(t.tagName==="TEXTAREA"||t.tagName==="SELECT"||(t.tagName==="INPUT"&&!["checkbox","radio","button","submit"].includes(t.type)));
     const r=()=>setIsPhone(window.innerWidth<768);
@@ -801,7 +807,130 @@ function AppContent(){
     {id:"report",l:"Report",i:"fatt"},
   ];
 
+
+  // ── iPad e Mac: tre pannelli in vetro con profondità 3D ──
+  const contenuto=<>
+      {page==="home"&&<Grafici servizi={srvFisc} tutti={servizi} clienti={clienti} anno={anno}/>}
+      {page==="home"&&<Home servizi={srvFisc} spese={spF} anno={anno} tutteSpese={spese} tracc={tracc}/>}
+      {page==="calendario"&&<Calendario servizi={servizi} setServizi={setServizi} driver={driver}/>}
+      {page==="servizi"&&<Servizi servizi={srvF} setServizi={setServizi} clienti={clienti} driver={driver} anno={anno} bozza={bozzaServizio} onBozzaUsata={()=>setBozzaServizio(null)} apriId={apriServizioId} onApriUsato={()=>setApriServizioId(null)}/>}
+      {page==="dapagare"&&<DaPagare servizi={srvFisc} clienti={clienti} driver={driver} setServizi={setServizi} onApriServizio={id=>{setApriServizioId(id);setPage("servizi");}}/>}
+      {page==="commissioni"&&<Commissioni servizi={servizi} setServizi={setServizi} clienti={clienti} driver={driver}/>}
+      {page==="collaboratori"&&<Collaboratori servizi={servizi} setServizi={setServizi} driver={driver} clienti={clienti} setSpese={setSpese} onVai={id=>{setPage(id);window.scrollTo(0,0);}}/>}
+      {page==="spese"&&<Spese spese={spF} setSpese={setSpese} driver={driver} anno={anno}/>}
+      {page==="preventivi"&&<Preventivi refreshTick={refreshTick} onCreaServizio={daPreventivoAServizio} clienti={clienti}/>}
+      {page==="clienti"&&<Clienti clienti={clienti} setClienti={setClienti} servizi={servizi}/>}
+      {page==="driver"&&<Driver driver={driver} setDriver={setDriver}/>}
+      {page==="report"&&<Report servizi={srvFisc} spese={spF} clienti={clienti} driver={driver} anno={anno}/>}
+  </>;
+  const annoRif=anno==="tutti"?String(new Date().getFullYear()):anno;
+  const annoPrec=String(+annoRif-1);
+  const oggiISO=today();
+  const finoA=annoRif===oggiISO.slice(0,4)?annoPrec+oggiISO.slice(4):annoPrec+"-12-31";
+  const srvConto=servizi.filter(x=>x.affido!=="commissione");
+  const incAnno=srvConto.filter(x=>x.dataPagamento&&x.data&&x.data.startsWith(annoRif)).reduce((a,x)=>a+prezzoLordo(x),0);
+  const incPrec=srvConto.filter(x=>x.dataPagamento&&x.data&&x.data.startsWith(annoPrec)&&x.data<=finoA).reduce((a,x)=>a+prezzoLordo(x),0);
+  const varPerc=incPrec>0?Math.round((incAnno/incPrec-1)*100):null;
+  const archi=incPrec>0?Math.min(100,Math.round(incAnno/incPrec*89)):(incAnno>0?100:0);
+  const adesso=oggiISO+"T"+new Date().toTimeString().slice(0,5);
+  const prossimo=servizi.filter(x=>x.data&&x.ora&&(x.data+"T"+x.ora)>=adesso).sort((a,b)=>(a.data+a.ora).localeCompare(b.data+b.ora))[0];
+  const daIncTot=srvFisc.filter(x=>!x.dataPagamento).reduce((a,x)=>a+prezzoLordo(x),0);
+  const oggiLista=servizi.filter(x=>x.data===oggiISO&&x.ora).sort((a,b)=>a.ora.localeCompare(b.ora));
+  const largoL=latoAperto||latoHover;
+  const vai3=id=>{setPage(id);};
+  const CSS3D=".gl{background:linear-gradient(180deg,rgba(44,35,25,0.74),rgba(22,18,13,0.66));backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);border:1px solid rgba(255,226,170,0.10);box-shadow:inset 0 1px 0 rgba(255,236,200,0.16),inset 1px 0 0 rgba(255,236,200,0.05),inset -1px 0 0 rgba(0,0,0,0.25),0 34px 70px rgba(0,0,0,0.6),0 10px 22px rgba(0,0,0,0.4);border-radius:26px}"
+   +".p3{transition:transform 500ms cubic-bezier(0.32,0.72,0,1)}.lato{transition:width 380ms cubic-bezier(0.32,0.72,0,1)}"
+   +".sb{transition:transform 100ms ease-out,background 180ms ease,color 180ms ease}.sb:active{transform:scale(0.96)}.sb .sbi,.sb .sbt{transition:transform 200ms cubic-bezier(0.32,0.72,0,1)}.sb .sbt{transform-origin:left center}"
+   +"@media (hover:hover){.sb:not(.att):not(.sbn):hover{background:rgba(214,180,106,0.13)!important;color:#f2d998!important}.sb:hover .sbi{transform:scale(1.4)}.sb:hover + .sb .sbi,.sb:has(+ .sb:hover) .sbi{transform:scale(1.18)}.sb:hover .sbt{transform:translateX(4px) scale(1.16)}.sb:hover + .sb .sbt,.sb:has(+ .sb:hover) .sbt{transform:translateX(2px) scale(1.07)}.pr:hover{background:rgba(214,180,106,0.1)}}"
+   +"@keyframes pg3d{from{opacity:0;transform:translateY(12px) scale(0.99)}}.pg3d{animation:pg3d 420ms cubic-bezier(0.32,0.72,0,1) backwards}"
+   +"@media (prefers-reduced-motion: reduce){.p3,.lato,.sb,.sb .sbi,.sb .sbt{transition:none}.sb:active,.sb .sbi,.sb .sbt{transform:none!important}.pg3d{animation:none}}"
+   +"@media (prefers-reduced-transparency: reduce){.gl{background:#1a1612;backdrop-filter:none;-webkit-backdrop-filter:none}}";
+  const voce3={width:"100%",height:44,flex:"none",display:"flex",alignItems:"center",gap:12,padding:"0 13px",boxSizing:"border-box",border:"none",borderRadius:14,cursor:"pointer",fontFamily:"inherit",fontSize:15,textAlign:"left",whiteSpace:"nowrap",position:"relative"};
+  const ctl={height:34,padding:"0 12px",borderRadius:11,border:"1px solid rgba(255,226,170,0.12)",background:"rgba(255,236,200,0.05)",color:"#d6b46a",fontSize:13,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:6};
+  const mostraDestra=largo3D&&page!=="calendario"&&page!=="collaboratori";
+  const tiltOn=!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const muovi=e=>{if(!tiltOn||e.pointerType!=="mouse"||!rif3D.current)return;const x=e.clientX/window.innerWidth-0.5,y=e.clientY/window.innerHeight-0.5;rif3D.current.style.setProperty("--tx",(-y*3).toFixed(2)+"deg");rif3D.current.style.setProperty("--ty",(x*4).toFixed(2)+"deg");};
+  const ferma=()=>{if(rif3D.current){rif3D.current.style.setProperty("--tx","0deg");rif3D.current.style.setProperty("--ty","0deg");}};
+  const sezione=(titolo,destraTxt,corpo,extra)=><section className="gl" style={{padding:"16px 18px",...(extra||{})}}>
+    <div style={{display:"flex",justifyContent:"space-between",alignItems:"baseline",gap:8}}><h2 style={{margin:0,fontSize:15,fontWeight:600,color:"#f2efe8"}}>{titolo}</h2>{destraTxt&&<span style={{fontSize:12,color:"#a39a8a"}}>{destraTxt}</span>}</div>{corpo}</section>;
   if(!loaded)return <div style={{...S.pg,display:"flex",alignItems:"center",justifyContent:"center",color:"#a39a8a",fontFamily:"Georgia,serif"}}>Caricamento...</div>;
+
+
+  if(!isPhone)return <div ref={rif3D} onPointerMove={muovi} onPointerLeave={ferma} style={{position:"fixed",inset:0,overflow:"hidden",color:"#f2efe8",fontFamily:"system-ui,-apple-system,'Segoe UI',sans-serif",background:"radial-gradient(45% 40% at 22% 18%,rgba(176,122,52,0.26) 0%,rgba(176,122,52,0) 70%),radial-gradient(40% 45% at 82% 78%,rgba(120,84,44,0.22) 0%,rgba(120,84,44,0) 70%),linear-gradient(180deg,#110d09 0%,#070605 100%)"}}>
+    <style>{CSS3D}</style>
+    <div style={{position:"absolute",inset:0,padding:"22px 24px",boxSizing:"border-box",display:"flex",gap:20}}>
+      <div className="lato" style={{position:"relative",flex:"none",width:latoAperto?226:72,zIndex:20}}>
+        <nav className="gl p3 lato" aria-label="Menu" onPointerEnter={e=>{if(e.pointerType==="mouse"&&!latoAperto)setLatoHover(true);}} onPointerLeave={()=>setLatoHover(false)} style={{position:"absolute",top:0,left:0,bottom:0,width:largoL?226:72,boxSizing:"border-box",padding:"16px 10px",display:"flex",flexDirection:"column",gap:4,overflowX:"hidden",overflowY:"auto",transformOrigin:"right center",transform:"perspective(1600px) rotateX(var(--tx,0deg)) rotateY(calc(14deg + var(--ty,0deg))) translateZ(-10px)"}}>
+          <div style={{display:"flex",alignItems:"center",gap:10,height:48,flex:"none",padding:"0 6px",marginBottom:6}}>
+            <img src={logoBDT} alt="BDT" style={{height:34,width:"auto",flex:"none"}}/>
+            {largoL&&<span style={{whiteSpace:"nowrap",fontFamily:"Georgia,serif",fontSize:15,fontWeight:700,backgroundImage:"linear-gradient(180deg,#f8e9b6 0%,#e0b84e 40%,#c08f22 70%,#8a6212 100%)",WebkitBackgroundClip:"text",backgroundClip:"text",WebkitTextFillColor:"transparent"}}>BDT Gestionale</span>}
+          </div>
+          {NAV.map(n=>{const att=page===n.id;return <button key={n.id} className={"sb"+(att?" att":"")} onClick={()=>vai3(n.id)} aria-label={n.l} aria-current={att?"page":undefined} title={largoL?undefined:n.l} style={{...voce3,background:att?"linear-gradient(180deg,#E7C98A,#C9A55C)":"none",color:att?"#0E0B08":"#E6E0D4",fontWeight:att?700:400,boxShadow:att?"0 6px 16px rgba(214,180,106,0.35), inset 0 1px 0 rgba(255,255,255,0.35)":"none"}}>
+            <span className="sbi" style={{display:"flex",flex:"none",position:"relative"}}><Ic n={n.i} z={21}/>{n.badge>0&&<span style={{position:"absolute",top:-6,left:13,minWidth:16,height:16,boxSizing:"border-box",padding:"0 4px",borderRadius:8,background:"#D9634B",color:"#fff",fontSize:10,fontWeight:700,lineHeight:"16px",textAlign:"center"}}>{n.badge}</span>}</span>
+            {largoL&&<span className="sbt" style={{flex:1,overflow:"hidden",textOverflow:"ellipsis"}}>{n.l}</span>}
+          </button>;})}
+          <div style={{flex:1,minHeight:10}}/>
+          <div style={{height:1,flex:"none",background:"rgba(255,226,170,0.08)",margin:"6px 6px"}}/>
+          <button className="sb" onClick={()=>supa.auth.signOut()} aria-label="Esci" title={largoL?undefined:"Esci"} style={{...voce3,background:"none",color:"#E8826B"}}>
+            <svg className="sbi" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{flex:"none"}}><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            {largoL&&<span className="sbt">Esci</span>}
+          </button>
+          <button className="sb sbn" onClick={()=>{setLatoAperto(v=>!v);setLatoHover(false);}} aria-label={latoAperto?"Chiudi barra":"Tieni aperta la barra"} style={{...voce3,background:"rgba(255,236,200,0.06)",color:"#A39A8A",fontSize:13}}>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{flex:"none"}}><path d={latoAperto?"M15 18l-6-6 6-6":"M9 18l6-6-6-6"}/></svg>
+            {largoL&&<span>{latoAperto?"Chiudi barra":"Tieni aperta"}</span>}
+          </button>
+        </nav>
+      </div>
+      <main style={{flex:1,minWidth:0,boxSizing:"border-box",padding:"18px 22px 0",display:"flex",flexDirection:"column",gap:12,position:"relative",zIndex:10,borderRadius:26}}>
+        <div aria-hidden="true" style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:0,borderRadius:26,background:"linear-gradient(180deg,#18130e,#0d0a08)",border:"1px solid rgba(255,226,170,0.10)",boxShadow:"inset 0 1px 0 rgba(255,236,200,0.14),0 34px 70px rgba(0,0,0,0.6),0 10px 22px rgba(0,0,0,0.4)"}}/>
+        <div style={{position:"relative",zIndex:1,display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,flexWrap:"wrap",flex:"none"}}>
+          <div style={{fontSize:13,color:"#A39A8A",textTransform:"capitalize"}}>{new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})} · Anno {anno==="tutti"?"tutti":anno}</div>
+          <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+            {saveStatus&&<span style={{fontSize:12,color:saveStatus.includes("Errore")?"#e8826b":"#7fc99a"}}>{saveStatus}</span>}
+            {alerts.length>0&&<button onClick={()=>vai3("driver")} style={{...ctl,color:"#e8826b",borderColor:"#d9634b88",background:"#7a2e1e33"}}><Ic n="wrn" z={13}/>{alerts.length} scadenz{alerts.length===1?"a":"e"}</button>}
+            <div style={{...ctl,cursor:"default",gap:4}}><span style={{color:"#a39a8a",fontSize:12}}>Anno</span>
+              <select value={anno} onChange={e=>setAnno(e.target.value)} style={{background:"transparent",border:"none",color:"#d6b46a",fontSize:13,fontWeight:700,cursor:"pointer",outline:"none",fontFamily:"Georgia,serif"}}><option value="tutti">Tutti</option>{anni.map(a=><option key={a} value={a}>{a}</option>)}</select></div>
+            <button onClick={refreshData} style={ctl}>⟳ Aggiorna</button>
+            <button onClick={()=>setImpAperte(true)} aria-label="Impostazioni" style={{...ctl,fontSize:15,padding:"0 10px"}}>⚙️</button>
+            <button onClick={exportBk} style={{...ctl,color:"#7fc99a"}}>Backup</button>
+            <button onClick={importBk} style={ctl}>Ripristina</button>
+            <button onClick={()=>{setBozzaServizio({});setPage("servizi");}} style={{...ctl,border:"none",background:"#D6B46A",color:"#0E0B08",fontWeight:700,fontSize:14,padding:"0 14px",boxShadow:"0 6px 16px rgba(214,180,106,0.3)"}}>+ Nuovo servizio</button>
+          </div>
+        </div>
+        <div key={page} className="pg3d" style={{position:"relative",zIndex:1,flex:1,minHeight:0,overflowY:"auto",paddingBottom:24}}>{contenuto}</div>
+      </main>
+      {mostraDestra&&<aside className="p3" style={{flex:"none",width:262,display:"flex",flexDirection:"column",gap:16,transformOrigin:"left center",transform:"perspective(1600px) rotateX(var(--tx,0deg)) rotateY(calc(-14deg + var(--ty,0deg))) translateZ(-10px)"}}>
+        {sezione("Incassato "+annoRif,"vs "+annoPrec,<div style={{position:"relative",width:200,height:110,margin:"12px auto 0"}}>
+          <svg width="200" height="110" viewBox="0 0 200 110" role="img" aria-label={"Incassato "+annoRif}>
+            <path d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke="#2E271E" strokeWidth="14" strokeLinecap="round"/>
+            {archi>0&&<path d="M15 100 A85 85 0 0 1 185 100" fill="none" stroke="#D6B46A" strokeWidth="14" strokeLinecap="round" pathLength="100" strokeDasharray={archi+" 100"} style={{filter:"drop-shadow(0 0 6px rgba(214,180,106,0.5))"}}/>}
+          </svg>
+          <div style={{position:"absolute",left:0,right:0,bottom:2,textAlign:"center"}}><div style={{fontSize:22,fontWeight:700,fontVariantNumeric:"tabular-nums"}}>{fmt(incAnno)}</div><div style={{fontSize:12,color:varPerc===null?"#a39a8a":varPerc>=0?"#7FC99A":"#E8826B"}}>{varPerc===null?"nessun dato "+annoPrec:(varPerc>=0?"+":"")+varPerc+"% · "+annoPrec+": "+fmt(incPrec)}</div></div>
+        </div>)}
+        <section className="gl" style={{padding:"16px 18px"}}>
+          <div style={{fontSize:11,fontWeight:600,letterSpacing:1.2,textTransform:"uppercase",color:"#A39A8A"}}>Prossimo servizio</div>
+          {prossimo?<div className="pr" onClick={()=>{setApriServizioId(prossimo.id);setPage("servizi");}} style={{cursor:"pointer",borderRadius:10,margin:"4px -6px 0",padding:"2px 6px"}}>
+            <div style={{fontSize:22,fontWeight:700,color:"#D6B46A"}}>{prossimo.ora}{prossimo.data!==oggiISO&&<span style={{fontSize:13,fontWeight:500,color:"#a39a8a"}}> · {fmtD?fmtD(prossimo.data):prossimo.data}</span>}</div>
+            <div style={{fontSize:13,color:"#E6E0D4"}}>{prossimo.nomeUtente||"—"}{clienti.find(c=>c.id===prossimo.committenteId)?" · "+clienti.find(c=>c.id===prossimo.committenteId).nome:""}</div>
+            <div style={{fontSize:12,color:"#A39A8A"}}>{[prossimo.pickup,prossimo.dropoff].filter(Boolean).join(" → ")}</div>
+          </div>:<div style={{fontSize:13,color:"#8c877c",marginTop:6}}>Nessun servizio in programma</div>}
+          <div style={{height:1,background:"rgba(255,226,170,0.08)",margin:"12px 0"}}/>
+          <div className="pr" onClick={()=>setPage("dapagare")} style={{display:"flex",justifyContent:"space-between",fontSize:13,cursor:"pointer",borderRadius:8,margin:"0 -6px",padding:"4px 6px"}}><span style={{color:"#A39A8A"}}>Da incassare</span><span style={{color:"#E8826B",fontWeight:700,fontVariantNumeric:"tabular-nums"}}>{fmt(daIncTot)}</span></div>
+        </section>
+        {sezione("Oggi",oggiLista.length?String(oggiLista.length):"",<div style={{display:"flex",flexDirection:"column",gap:2,marginTop:8,overflowY:"auto",minHeight:0,flex:1}}>
+          {oggiLista.length===0&&<div style={{fontSize:13,color:"#8c877c"}}>Nessun servizio oggi</div>}
+          {oggiLista.map(x=><div key={x.id} className="pr" onClick={()=>{setApriServizioId(x.id);setPage("servizi");}} style={{display:"flex",alignItems:"center",gap:10,padding:"6px",borderRadius:10,cursor:"pointer"}}>
+            <span style={{width:8,height:8,borderRadius:4,background:dcol(x.driverId,driver),flex:"none"}}/>
+            <span style={{fontWeight:700,color:"#d6b46a",fontSize:13,fontVariantNumeric:"tabular-nums"}}>{x.ora}</span>
+            <span style={{flex:1,minWidth:0,fontSize:13,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{x.nomeUtente||x.pickup||x.id}</span>
+          </div>)}
+          <div style={{flex:1}}/>
+          {alerts.length>0&&<div className="pr" onClick={()=>vai3("driver")} style={{display:"flex",alignItems:"center",gap:8,padding:"9px 10px",borderRadius:12,background:"#7a2e1e33",border:"1px solid #D9634B66",fontSize:13,color:"#E8826B",cursor:"pointer",marginTop:8}}><span style={{width:8,height:8,borderRadius:"50%",background:"#E8826B",flex:"none"}}/>{alerts.length} {alerts.length===1?"autista con scadenze":"autisti con scadenze"}</div>}
+        </div>,{flex:1,minHeight:0,display:"flex",flexDirection:"column"})}
+      </aside>}
+    </div>
+    {impAperte&&<Impostazioni regole={regole} setRegole={setRegole} sugg={sugg} setSugg={v=>{IMPOST.suggerimenti=v;setSugg(v);}} onClose={()=>setImpAperte(false)}/>}
+  </div>;
 
   return <div style={S.pg}>
     <div style={S.hdr}>
@@ -842,17 +971,7 @@ function AppContent(){
       <button onClick={()=>supa.auth.signOut()} style={{background:"none",border:"none",color:"#8c877c",fontSize:12,cursor:"pointer",padding:"9px 11px",whiteSpace:"nowrap",flexShrink:0}}>Esci</button>
     </div>}
     <div style={{...S.cnt,paddingBottom:isPhone?"calc(110px + env(safe-area-inset-bottom))":18}}>
-      {page==="home"&&<Home servizi={srvFisc} spese={spF} anno={anno} tutteSpese={spese} tracc={tracc}/>}
-      {page==="calendario"&&<Calendario servizi={servizi} setServizi={setServizi} driver={driver}/>}
-      {page==="servizi"&&<Servizi servizi={srvF} setServizi={setServizi} clienti={clienti} driver={driver} anno={anno} bozza={bozzaServizio} onBozzaUsata={()=>setBozzaServizio(null)} apriId={apriServizioId} onApriUsato={()=>setApriServizioId(null)}/>}
-      {page==="dapagare"&&<DaPagare servizi={srvFisc} clienti={clienti} driver={driver} setServizi={setServizi} onApriServizio={id=>{setApriServizioId(id);setPage("servizi");}}/>}
-      {page==="commissioni"&&<Commissioni servizi={servizi} setServizi={setServizi} clienti={clienti} driver={driver}/>}
-      {page==="collaboratori"&&<Collaboratori servizi={servizi} setServizi={setServizi} driver={driver} clienti={clienti} setSpese={setSpese} onVai={id=>{setPage(id);window.scrollTo(0,0);}}/>}
-      {page==="spese"&&<Spese spese={spF} setSpese={setSpese} driver={driver} anno={anno}/>}
-      {page==="preventivi"&&<Preventivi refreshTick={refreshTick} onCreaServizio={daPreventivoAServizio} clienti={clienti}/>}
-      {page==="clienti"&&<Clienti clienti={clienti} setClienti={setClienti} servizi={servizi}/>}
-      {page==="driver"&&<Driver driver={driver} setDriver={setDriver}/>}
-      {page==="report"&&<Report servizi={srvFisc} spese={spF} clienti={clienti} driver={driver} anno={anno}/>}
+      {contenuto}
     </div>
     {impAperte&&<Impostazioni regole={regole} setRegole={setRegole} sugg={sugg} setSugg={v=>{IMPOST.suggerimenti=v;setSugg(v);}} onClose={()=>setImpAperte(false)}/>}
     {isPhone&&(()=>{
