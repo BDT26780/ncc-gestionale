@@ -143,12 +143,12 @@ export const prezzoLordo=s=>{const p=parseFloat(s.prezzo)||0;return s.ivaSeparat
 
 // ── STILI ─────────────────────────────────────────────────────────────────────
 export const S={
-  pg:{background:"radial-gradient(130% 75% at 0% 0%,#2b2318 0%,#17130f 45%,#0b0a0c 100%) top left/100% 100vh no-repeat,#0b0a0c",minHeight:"100vh",fontFamily:"'Segoe UI',system-ui,sans-serif",color:"#f2efe8"},
+  pg:{background:"radial-gradient(130% 75% at 0% 0%,#3b2f21 0%,#221c15 45%,#15120f 100%) top left/100% 100vh no-repeat,#15120f",minHeight:"100vh",fontFamily:"'Segoe UI',system-ui,sans-serif",color:"#f2efe8"},
   hdr:{background:"rgba(21,17,13,0.45)",WebkitBackdropFilter:"blur(20px)",backdropFilter:"blur(20px)",borderBottom:"1px solid #2e271e",padding:"0 14px",paddingTop:"env(safe-area-inset-top)",display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:8},
   nav:{background:"rgba(21,17,13,0.45)",WebkitBackdropFilter:"blur(20px)",backdropFilter:"blur(20px)",borderBottom:"1px solid #2e271e",display:"flex",overflowX:"auto",padding:"0 14px"},
   cnt:{padding:"18px 14px",maxWidth:1200,margin:"0 auto"},
-  card:{background:"rgba(30,25,20,0.85)",border:"1px solid #4a3d2a",borderRadius:14,padding:"11px 13px",marginBottom:8},
-  inp:{width:"100%",minWidth:0,maxWidth:"100%",background:"#2f271e",border:"1px solid #7d6744",borderRadius:9,color:"#ffffff",padding:"0 12px",height:44,lineHeight:"44px",fontSize:17,fontWeight:500,fontFamily:"inherit",boxSizing:"border-box"},
+  card:{background:"rgba(40,33,26,0.9)",border:"1px solid #4a3d2a",borderRadius:14,padding:"11px 13px",marginBottom:8},
+  inp:{width:"100%",minWidth:0,maxWidth:"100%",background:"#3a3127",border:"1px solid #7d6744",borderRadius:9,color:"#ffffff",padding:"0 12px",height:44,lineHeight:"44px",fontSize:17,fontWeight:500,fontFamily:"inherit",boxSizing:"border-box"},
   bG:{background:"#d6b46a",color:"#0e0b08",border:"none",borderRadius:6,padding:"7px 14px",cursor:"pointer",fontWeight:700,display:"flex",alignItems:"center",gap:5},
   bGr:{background:"#3a3226",border:"none",color:"#e6dccb",borderRadius:6,padding:"7px 14px",cursor:"pointer"},
   bR:{background:"#3a1a14",border:"none",color:"#e8826b",borderRadius:4,padding:"4px 7px",cursor:"pointer"},
@@ -193,7 +193,7 @@ export const Modal=({title,onClose,children})=>{
   },[]);
   const chiudi=()=>{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();onClose();};
   return createPortal(<div style={{position:"fixed",inset:0,background:"rgba(0,0,0,.65)",zIndex:1000,display:"flex",alignItems:"center",justifyContent:"center",padding:12}}>
-    <div style={{background:"#1a1612",border:"1px solid #2e271e",borderRadius:12,width:"100%",maxWidth:600,maxHeight:"92vh",overflow:"auto"}}>
+    <div style={{background:"#262019",border:"1px solid #2e271e",borderRadius:12,width:"100%",maxWidth:600,maxHeight:"92vh",overflow:"auto"}}>
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"14px 18px",borderBottom:"1px solid #2e271e"}}>
         <h3 style={{margin:0,...S.gld,fontSize:16}}>{title}</h3>
         <button onClick={chiudi} style={{background:"none",border:"none",color:"#a39a8a",cursor:"pointer",padding:8}}><Ic n="x"/></button>

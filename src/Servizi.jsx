@@ -82,8 +82,8 @@ function StatoVolo({numero}){
     <a href="https://www.trenord.it/viaggia-con-noi/in-viaggio/" target="_blank" rel="noreferrer" style={{display:"inline-flex",alignItems:"center",gap:4,background:"#1a2a1e",border:"1px solid #5fae7e44",borderRadius:5,padding:"4px 10px",color:"#a8ddb8",fontSize:11,fontWeight:700,textDecoration:"none"}}>Trenord</a>
   </div>;
   return <div style={{display:"flex",gap:6,marginTop:5,flexWrap:"wrap"}}>
-    <a href="https://it.flightaware.com" target="_blank" rel="noreferrer" style={{display:"inline-flex",alignItems:"center",gap:4,background:"#1e1a15",border:"1px solid #d6b46a",borderRadius:5,padding:"4px 10px",color:"#d6b46a",fontSize:11,fontWeight:700,textDecoration:"none"}}>FlightAware</a>
-    <a href="https://www.flightradar24.com" target="_blank" rel="noreferrer" style={{display:"inline-flex",alignItems:"center",gap:4,background:"#1e1a15",border:"1px solid #d6b46a88",borderRadius:5,padding:"4px 10px",color:"#e7c98a",fontSize:11,fontWeight:700,textDecoration:"none"}}>Flightradar24</a>
+    <a href="https://it.flightaware.com" target="_blank" rel="noreferrer" style={{display:"inline-flex",alignItems:"center",gap:4,background:"#2a231c",border:"1px solid #d6b46a",borderRadius:5,padding:"4px 10px",color:"#d6b46a",fontSize:11,fontWeight:700,textDecoration:"none"}}>FlightAware</a>
+    <a href="https://www.flightradar24.com" target="_blank" rel="noreferrer" style={{display:"inline-flex",alignItems:"center",gap:4,background:"#2a231c",border:"1px solid #d6b46a88",borderRadius:5,padding:"4px 10px",color:"#e7c98a",fontSize:11,fontWeight:700,textDecoration:"none"}}>Flightradar24</a>
   </div>;
 }
 
@@ -166,7 +166,7 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
       <h2 style={{...S.gld,margin:0}}>Servizi {anno!=="tutti"&&<span style={{fontSize:14,color:"#d6b46a"}}>— {anno}</span>}</h2>
       <button style={S.bG} onClick={()=>{setForm({id:uid(),data:dataFiltro||today(),tipo:"trasferimento",oreDisp:2,aliqIva:"10",ivaSeparata:false,passeggeri:1});setModal("edit")}}><Ic n="pls" z={14}/>Nuovo</button>
     </div>
-    <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:16,marginBottom:14,background:"#1a1612",position:"relative",borderRadius:8,padding:"10px"}}>
+    <div style={{display:"flex",alignItems:"center",justifyContent:"center",gap:16,marginBottom:14,background:"#262019",position:"relative",borderRadius:8,padding:"10px"}}>
       <button onClick={()=>{const d=new Date(dataFiltro+"T12:00:00");d.setDate(d.getDate()-1);setDataFiltro(d.toISOString().slice(0,10));}} style={{background:"none",border:"none",color:"#d6b46a",fontSize:22,cursor:"pointer",padding:"0 8px"}}>‹</button>
       <input type="date" id="dateFiltroInput" value={dataFiltro} onChange={e=>setDataFiltro(e.target.value)} style={{background:"none",border:"none",color:"#d6b46a",fontSize:16,fontFamily:"Georgia,serif",fontWeight:700,cursor:"pointer",textAlign:"center"}}/>
       <button onClick={()=>{const d=new Date(dataFiltro+"T12:00:00");d.setDate(d.getDate()+1);setDataFiltro(d.toISOString().slice(0,10));}} style={{background:"none",border:"none",color:"#d6b46a",fontSize:22,cursor:"pointer",padding:"0 8px"}}>›</button>
@@ -176,7 +176,7 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
       <input style={{...S.inp,paddingLeft:32}} placeholder="Cerca ID, utente, committente, volo..." value={filter} onChange={e=>setFilter(e.target.value)}/>
       <span style={{position:"absolute",left:10,top:"50%",transform:"translateY(-50%)",color:"#a39a8a",pointerEvents:"none"}}><Ic n="src" z={14}/></span>
     </div>
-    <div style={{display:"flex",justifyContent:"flex-end",marginBottom:10,padding:"6px 10px",background:"#1a1612",borderRadius:6,border:"1px solid #2e271e"}}>
+    <div style={{display:"flex",justifyContent:"flex-end",marginBottom:10,padding:"6px 10px",background:"#262019",borderRadius:6,border:"1px solid #2e271e"}}>
       <span style={{color:"#7fc99a",fontFamily:"Georgia,serif",fontWeight:700,fontSize:16}}>Totale: {fmt(filtered.reduce((a,s)=>a+prezzoLordo(s),0))}</span>
       {filtered.reduce((a,s)=>a+(parseFloat(s.mancia)||0),0)>0&&<span style={{color:"#d6b46a",fontFamily:"Georgia,serif",fontWeight:700,fontSize:16,marginLeft:10}}>+ mance {fmt(filtered.reduce((a,s)=>a+(parseFloat(s.mancia)||0),0))}</span>}
     </div>
@@ -185,7 +185,7 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
       const drv=driver.find(d=>d.id===s.driverId);
       const cli=clienti.find(c=>c.id===s.committenteId);
       const col=dcol(s.driverId,driver);
-      return <SwipeToDelete key={s.id} onDelete={()=>setDelId(s.id)}><div style={{...S.card,marginBottom:0,border:s.noShow?"2px solid #00d4ff":s.dataPagamento?"2px solid #7fc99a":s.statoFattura==="emessa"?"2px solid #7fc99a":s.statoFattura==="preparata"?"2px solid #e9b949":`1px solid #2e271e`,boxShadow:s.noShow?"0 0 8px #00d4ff66":s.dataPagamento?"0 0 8px #7fc99a66":s.statoFattura==="emessa"?"0 0 8px #7fc99a66":s.statoFattura==="preparata"?"0 0 8px #e9b94966":undefined,background:s.dataPagamento?"#13221a":s.noShow?"#00d4ff1a":"#1a1612",opacity:s.dataPagamento?0.75:1,...(evid===s.id?{outline:"3px solid #d6b46a",outlineOffset:2}:{})}} id={"srv-"+s.id}>
+      return <SwipeToDelete key={s.id} onDelete={()=>setDelId(s.id)}><div style={{...S.card,marginBottom:0,border:s.noShow?"2px solid #00d4ff":s.dataPagamento?"2px solid #7fc99a":s.statoFattura==="emessa"?"2px solid #7fc99a":s.statoFattura==="preparata"?"2px solid #e9b949":`1px solid #2e271e`,boxShadow:s.noShow?"0 0 8px #00d4ff66":s.dataPagamento?"0 0 8px #7fc99a66":s.statoFattura==="emessa"?"0 0 8px #7fc99a66":s.statoFattura==="preparata"?"0 0 8px #e9b94966":undefined,background:s.dataPagamento?"#13221a":s.noShow?"#00d4ff1a":"#262019",opacity:s.dataPagamento?0.75:1,...(evid===s.id?{outline:"3px solid #d6b46a",outlineOffset:2}:{})}} id={"srv-"+s.id}>
         {inline!==s.id?<div>
           <div style={{display:"flex",flexDirection:"column",gap:8}}>
             <div style={{flex:1,minWidth:170}}>
@@ -228,8 +228,8 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
                 <button onClick={()=>{setForm({...s});setModal("edit");}} style={{...S.bGr,padding:"10px 18px"}}><Ic n="edt" z={20}/></button>
                 <button onClick={()=>drv?.telefono?apriWA(drv.telefono,msgDriver(s,drv)):alert("Aggiungi WhatsApp al driver")} style={{background:"#1a2a1e",border:"1px solid #25d36688",borderRadius:4,padding:"6px 12px",color:"#25d366",cursor:"pointer",fontSize:13,fontWeight:700,opacity:drv?.telefono?1:0.4}}>WA Driver</button>
                 {telefoniDi(s).length>0&&<button onClick={()=>{const msg=msgUtente(s,drv);const tt=telefoniDi(s);if(tt.length>1){setScegliTel({tt,msg});}else setWaPreview({tel:tt[0],msg});}} style={{background:"#1a2a1e",border:"1px solid #25d36644",borderRadius:4,padding:"6px 12px",color:"#a8ddb8",cursor:"pointer",fontSize:13,fontWeight:700}}>WA Pass.</button>}
-                <button onClick={()=>apriGCal(s,drv,cli)} style={{background:"#1e1a15",border:"1px solid #d6b46a",borderRadius:4,padding:"6px 12px",color:"#d6b46a",cursor:"pointer",fontSize:13,fontWeight:700}}>GCal</button>
-                {s.nomeUtente&&<button onClick={()=>setCartelloPass(s.nomeUtente)} style={{background:"#1a1612",border:"1px solid #b08a45",borderRadius:4,padding:"6px 12px",color:"#b08a45",cursor:"pointer",fontSize:13,fontWeight:700}}>🪧 Cartello</button>}
+                <button onClick={()=>apriGCal(s,drv,cli)} style={{background:"#2a231c",border:"1px solid #d6b46a",borderRadius:4,padding:"6px 12px",color:"#d6b46a",cursor:"pointer",fontSize:13,fontWeight:700}}>GCal</button>
+                {s.nomeUtente&&<button onClick={()=>setCartelloPass(s.nomeUtente)} style={{background:"#262019",border:"1px solid #b08a45",borderRadius:4,padding:"6px 12px",color:"#b08a45",cursor:"pointer",fontSize:13,fontWeight:700}}>🪧 Cartello</button>}
               </div>
             </div>
           </div>
@@ -393,9 +393,9 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
           </div>}
         </div>)}
         <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
-          <button type="button" onClick={()=>addVoce("trasferimento")} style={{background:"#1e1a15",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"6px 12px",cursor:"pointer",fontSize:12}}>+ Trasferimento</button>
-          <button type="button" onClick={()=>addVoce("disposizione")} style={{background:"#1e1a15",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"6px 12px",cursor:"pointer",fontSize:12}}>+ Disposizione</button>
-          <button type="button" onClick={()=>addVoce("attesa")} style={{background:"#1e1a15",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"6px 12px",cursor:"pointer",fontSize:12}}>+ Attesa</button>
+          <button type="button" onClick={()=>addVoce("trasferimento")} style={{background:"#2a231c",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"6px 12px",cursor:"pointer",fontSize:12}}>+ Trasferimento</button>
+          <button type="button" onClick={()=>addVoce("disposizione")} style={{background:"#2a231c",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"6px 12px",cursor:"pointer",fontSize:12}}>+ Disposizione</button>
+          <button type="button" onClick={()=>addVoce("attesa")} style={{background:"#2a231c",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"6px 12px",cursor:"pointer",fontSize:12}}>+ Attesa</button>
         </div>
         {(form.tratte||[]).length>0&&<div style={{color:"#a39a8a",fontSize:11,marginTop:6}}>Al salvataggio, orario, presa, destinazione, tipo e durata del servizio vengono calcolati da queste voci (1,5 h per ogni trasferimento, più disposizione e attese). Il campo Durata sopra viene ignorato.</div>}
       </div>

@@ -84,7 +84,7 @@ function Commissioni({servizi,setServizi,clienti,driver}){
       <div style={S.lbl}>{T.tot}</div>
       <div style={{fontFamily:"Georgia,serif",color:T.col,fontSize:30,fontWeight:700}}>{fmt(somma(da))}</div>
     </div>
-    <div style={{display:"flex",padding:3,borderRadius:10,background:"#1a1612",border:"1px solid #2e271e",marginBottom:12}}>{segBtn("da",T.da)}{segBtn("st","Storico")}</div>
+    <div style={{display:"flex",padding:3,borderRadius:10,background:"#262019",border:"1px solid #2e271e",marginBottom:12}}>{segBtn("da",T.da)}{segBtn("st","Storico")}</div>
     {err&&<div style={{color:"#e8826b",fontSize:13,marginBottom:10}}>{err}</div>}
 
     {tab==="da"&&<>
@@ -113,7 +113,7 @@ function Commissioni({servizi,setServizi,clienti,driver}){
           <span style={{flex:1}}><span style={{display:"block",fontSize:17,fontWeight:700}}>{M.nome}</span><span style={{fontSize:12,color:"#a39a8a"}}>{M.pag.length} {M.pag.length===1?"pagamento":"pagamenti"} · {M.n} {M.n===1?"commissione":"commissioni"}</span></span>
           <span style={{fontSize:16,fontWeight:700,color:"#7fc99a"}}>{fmt(M.tot)}</span>
         </button>
-        {apM[km]&&<div style={{padding:"0 10px 10px"}}>{M.pag.map(P=><div key={P.k} style={{marginTop:8,borderRadius:10,background:"#15110d",border:"1px solid #2e271e",overflow:"hidden"}}>
+        {apM[km]&&<div style={{padding:"0 10px 10px"}}>{M.pag.map(P=><div key={P.k} style={{marginTop:8,borderRadius:10,background:"#201a14",border:"1px solid #2e271e",overflow:"hidden"}}>
           <button onClick={()=>setApP(p=>({...p,[P.k]:!p[P.k]}))} style={{...rigaBtn,borderTop:"none",background:"none"}}>
             {freccia(apP[P.k])}
             <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:15,fontWeight:600,color:"#d6b46a"}}>{nomeGruppo(P.gid)}</span><span style={{fontSize:12,color:"#a39a8a"}}>{P.rr.length} {P.rr.length===1?T.fatte[0]:T.fatte[1]} il {fmtD(P.d)}{ric&&P.mt?" · "+nomeMet(P.mt):""}</span></span>

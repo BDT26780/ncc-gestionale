@@ -73,7 +73,7 @@ function Spese({spese,setSpese,driver,anno}){
       <h2 style={{...S.gld,margin:0}}>Spese {anno!=="tutti"&&<span style={{fontSize:14,color:"#d6b46a"}}>— {anno}</span>}</h2>
       <button style={S.bG} onClick={()=>{setForm({id:uid(),data:today(),tipo:"",anniAmmort:3,pctAmmort:25,aliqIva:"22"});setModal(1)}}><Ic n="pls" z={14}/>Nuova</button>
     </div>
-    <div style={{background:"#1a1612",border:"1px solid #e8826b",borderRadius:10,padding:"12px 16px",marginBottom:14}}>
+    <div style={{background:"#262019",border:"1px solid #e8826b",borderRadius:10,padding:"12px 16px",marginBottom:14}}>
       <div style={{fontSize:11,color:"#a39a8a",textTransform:"uppercase"}}>Totale Spese</div>
       <div style={{color:"#e8826b",fontSize:26,fontFamily:"Georgia,serif",fontWeight:700}}>{fmt(tot)}</div>
     </div>
@@ -82,7 +82,7 @@ function Spese({spese,setSpese,driver,anno}){
       const totC=voci.reduce((a,s)=>a+(parseFloat(s.importo)||0),0);
       if(totC===0)return null;
       const isOpen=aperto===cat.k;
-      return <div key={cat.k} style={{background:"#1a1612",border:"1px solid #2e271e",borderRadius:8,marginBottom:8,overflow:"hidden"}}>
+      return <div key={cat.k} style={{background:"#262019",border:"1px solid #2e271e",borderRadius:8,marginBottom:8,overflow:"hidden"}}>
         <div onClick={()=>setAperto(isOpen?null:cat.k)} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 13px",cursor:"pointer",userSelect:"none"}}>
           <span style={{color:"#e6e0d4",fontWeight:600,fontSize:13}}>{cat.l}</span>
           <div style={{display:"flex",alignItems:"center",gap:10}}>
@@ -96,7 +96,7 @@ function Spese({spese,setSpese,driver,anno}){
             const mTag=s.descrizione?.match(/\[IVA:([\d.]+)\]/);
             const aliq=ALIQ_MAP[s.aliqIva]||0;
             const ivaC=mTag?parseFloat(mTag[1]):(aliq>0?(parseFloat(s.importo)||0)*(aliq/(1+aliq)):0);
-            return <div key={s.id} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 13px",borderBottom:"1px solid #1e1a15"}}>
+            return <div key={s.id} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"8px 13px",borderBottom:"1px solid #2a231c"}}>
               <div>
                 <div style={{color:"#e6e0d4",fontSize:12}}>{(s.descrizione||cat.l).replace(/\s*\[IVA:[\d.]+\]/,"")}{s.isQuota&&<span style={{color:"#a39a8a",fontSize:11}}> (quota {s.quotaNum}/{s.quotaTot})</span>}</div>
                 <div style={{color:"#a39a8a",fontSize:11}}>{fmtD(s.data)}{drv&&" · "+drv.nome}{s.aliqIva&&s.aliqIva!=="0"&&" · IVA "+s.aliqIva+"%"}{s.note&&" · "+s.note}</div>
@@ -116,10 +116,10 @@ function Spese({spese,setSpese,driver,anno}){
     {delId&&<DelModal title={spese.find(x=>x.id===delId)?.isQuota?"Eliminare tutto l'ammortamento (tutte le quote)?":"Eliminare questa spesa?"} onClose={()=>setDelId(null)} onConfirm={async()=>{const sp=spese.find(x=>x.id===delId);if(sp?.isQuota){const base=sp.descrizione?.slice(0,30);const ids=spese.filter(x=>x.isQuota&&x.tipo===sp.tipo&&x.descrizione?.slice(0,30)===base).map(x=>x.id);for(const i of ids)await deleteRecord("spese",i);setSpese(p=>p.filter(x=>!ids.includes(x.id)));}else{await deleteRecord("spese",delId);setSpese(p=>p.filter(x=>x.id!==delId));}setDelId(null);}}/>}
     {modal&&<Modal title="Spesa" onClose={()=>setModal(null)}>
       <F label="Categoria"><select style={{...S.inp,fontSize:16}} value={form.tipo||""} onChange={set("tipo")}><option value="">— Seleziona —</option>{CATS.map(c=><option key={c.k} value={c.k}>{c.l}</option>)}</select></F>
-      {form.tipo==="inps_anno_prec"&&<div style={{background:"#1e1a15",border:"1px solid #d6b46a",borderRadius:7,padding:"10px 12px",marginBottom:10}}><div style={{color:"#d6b46a",fontSize:12,fontWeight:700,marginBottom:3}}>INPS anno precedente</div><div style={{color:"#e6e0d4",fontSize:11}}>Dedotta dal reddito imponibile IRPEF come costo. Aliquota IVA: 0%.</div></div>}
-      {form.tipo==="perdita_anno_prec"&&<div style={{background:"#1e1a15",border:"1px solid #d6b46a",borderRadius:7,padding:"10px 12px",marginBottom:10}}><div style={{color:"#d6b46a",fontSize:12,fontWeight:700,marginBottom:3}}>Perdita anno precedente</div><div style={{color:"#e6e0d4",fontSize:11}}>Dedotta dal reddito imponibile IRPEF, inserimento manuale.</div></div>}
-      {form.tipo==="detrazioni_19"&&<div style={{background:"#1e1a15",border:"1px solid #b08a45",borderRadius:7,padding:"10px 12px",marginBottom:10}}><div style={{color:"#b08a45",fontSize:12,fontWeight:700,marginBottom:3}}>Detrazioni 19%</div><div style={{color:"#e6e0d4",fontSize:11}}>Il 19% dell&apos;importo verrà sottratto dall&apos;IRPEF lorda in Dashboard.</div></div>}
-      {form.tipo==="riparazione_assicurativa"&&<div style={{background:"#1e1a15",border:"1px solid #d6b46a",borderRadius:7,padding:"10px 12px",marginBottom:10}}><div style={{color:"#d6b46a",fontSize:12,fontWeight:700,marginBottom:3}}>Riparazione Assicurativa (scoperto)</div><div style={{color:"#e6e0d4",fontSize:11}}>L&apos;importo qui sotto è solo lo scoperto a tuo carico: non genera IVA automatica. Se vuoi registrare l&apos;IVA a credito della fattura del carrozziere, inseriscila più sotto a mano.</div></div>}
+      {form.tipo==="inps_anno_prec"&&<div style={{background:"#2a231c",border:"1px solid #d6b46a",borderRadius:7,padding:"10px 12px",marginBottom:10}}><div style={{color:"#d6b46a",fontSize:12,fontWeight:700,marginBottom:3}}>INPS anno precedente</div><div style={{color:"#e6e0d4",fontSize:11}}>Dedotta dal reddito imponibile IRPEF come costo. Aliquota IVA: 0%.</div></div>}
+      {form.tipo==="perdita_anno_prec"&&<div style={{background:"#2a231c",border:"1px solid #d6b46a",borderRadius:7,padding:"10px 12px",marginBottom:10}}><div style={{color:"#d6b46a",fontSize:12,fontWeight:700,marginBottom:3}}>Perdita anno precedente</div><div style={{color:"#e6e0d4",fontSize:11}}>Dedotta dal reddito imponibile IRPEF, inserimento manuale.</div></div>}
+      {form.tipo==="detrazioni_19"&&<div style={{background:"#2a231c",border:"1px solid #b08a45",borderRadius:7,padding:"10px 12px",marginBottom:10}}><div style={{color:"#b08a45",fontSize:12,fontWeight:700,marginBottom:3}}>Detrazioni 19%</div><div style={{color:"#e6e0d4",fontSize:11}}>Il 19% dell&apos;importo verrà sottratto dall&apos;IRPEF lorda in Dashboard.</div></div>}
+      {form.tipo==="riparazione_assicurativa"&&<div style={{background:"#2a231c",border:"1px solid #d6b46a",borderRadius:7,padding:"10px 12px",marginBottom:10}}><div style={{color:"#d6b46a",fontSize:12,fontWeight:700,marginBottom:3}}>Riparazione Assicurativa (scoperto)</div><div style={{color:"#e6e0d4",fontSize:11}}>L&apos;importo qui sotto è solo lo scoperto a tuo carico: non genera IVA automatica. Se vuoi registrare l&apos;IVA a credito della fattura del carrozziere, inseriscila più sotto a mano.</div></div>}
       {form.tipo==="acquisto_auto"&&<>
         <div style={{marginBottom:8}}><label style={{color:"#a39a8a",fontSize:12,display:"flex",alignItems:"center",gap:6,cursor:"pointer"}}><input type="checkbox" checked={!!form.quotaManuale} onChange={e=>setForm(p=>({...p,quotaManuale:e.target.checked}))}/>Quota manuale</label></div>
         {!form.quotaManuale&&<>

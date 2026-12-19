@@ -372,7 +372,7 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
     </div>
     {msg&&<div style={{background:"#3a1a14",color:"#e8826b",borderRadius:6,padding:"8px 12px",marginBottom:12,fontSize:12}}>{msg}</div>}
 
-    {showTariff&&<div style={{background:"#1a1612",border:"1px solid #d99a2b",borderRadius:8,padding:14,marginBottom:14}}>
+    {showTariff&&<div style={{background:"#262019",border:"1px solid #d99a2b",borderRadius:8,padding:14,marginBottom:14}}>
       <div style={{color:"#d99a2b",fontWeight:700,fontSize:12,marginBottom:10,textTransform:"uppercase"}}>Tariffario base — non visibile al cliente</div>
       <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
         {[["Trasferimento (€)","prezzoTrasf"],["Ora disposizione (€)","prezzoOra"],["Pedaggio std (€)","pedaggioStd"],["IVA default (%)","iva"]].map(([l,k])=>(
@@ -402,7 +402,7 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
             <div style={{display:"flex",gap:6,flexWrap:"wrap",justifyContent:"flex-end"}}>
               <button onClick={()=>{setForm({...p});setUsaAnag(!!p.committenteId);setModal("edit");}} style={{...S.bGr,padding:"5px 12px",fontSize:12}}>Modifica</button>
               <button onClick={()=>creaServizioDaPrev(p,c,tariff,onCreaServizio)} style={{background:"#1a2a1e",border:"1px solid #7fc99a88",borderRadius:6,color:"#7fc99a",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>→ Servizio</button>
-              <button onClick={()=>stampaPDF(p)} style={{background:"#1e1a15",border:"1px solid #d6b46a",borderRadius:6,color:"#d6b46a",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:600}}>PDF / Stampa</button>
+              <button onClick={()=>stampaPDF(p)} style={{background:"#2a231c",border:"1px solid #d6b46a",borderRadius:6,color:"#d6b46a",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:600}}>PDF / Stampa</button>
               <button onClick={()=>inviaWA(p)} style={{background:"#1a2a1e",border:"1px solid #25d36688",borderRadius:6,color:"#25d366",padding:"5px 12px",cursor:"pointer",fontSize:12,fontWeight:700}}>WhatsApp</button>
               <button onClick={()=>setDelId(p.id)} style={{...S.bR,padding:"5px 8px"}}>🗑</button>
             </div>
@@ -481,14 +481,14 @@ function Preventivi({refreshTick=0,onCreaServizio,clienti=[]}){
           {r.tipo==="trasferimento"&&<div style={{display:"flex",gap:8,marginTop:8,alignItems:"flex-end"}}>
             <div style={{flex:"1 1 0",minWidth:0}}><div style={S.lbl}>Km</div><input style={S.inp} type="number" step="0.1" min="0" value={r.km||""} onChange={e=>updRigaKm(r.id,{km:e.target.value})} placeholder="Es. 52"/></div>
             <div style={{flex:"1 1 0",minWidth:0}}><div style={S.lbl}>€/km</div><input style={S.inp} type="number" step="0.01" min="0" value={r.prezzoKm||""} onChange={e=>updRigaKm(r.id,{prezzoKm:e.target.value})} placeholder="Es. 2.20"/></div>
-            <button type="button" onClick={()=>apriPercorso(r)} style={{background:"#1e1a15",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"0 12px",height:34,cursor:"pointer",fontSize:12,whiteSpace:"nowrap"}}>📍 Percorso</button>
+            <button type="button" onClick={()=>apriPercorso(r)} style={{background:"#2a231c",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"0 12px",height:34,cursor:"pointer",fontSize:12,whiteSpace:"nowrap"}}>📍 Percorso</button>
           </div>}
         </div>
       ))}
 
       <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:14}}>
         {[["trasferimento","+ Trasferimento"],["disposizione","+ Disposizione"],["pedaggio","+ Pedaggio"],["custom","+ Personalizzata"]].map(([tipo,label])=>(
-          <button key={tipo} onClick={()=>addRiga(tipo)} style={{background:"#1e1a15",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"6px 12px",cursor:"pointer",fontSize:12}}>{label}</button>
+          <button key={tipo} onClick={()=>addRiga(tipo)} style={{background:"#2a231c",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"6px 12px",cursor:"pointer",fontSize:12}}>{label}</button>
         ))}
       </div>
 

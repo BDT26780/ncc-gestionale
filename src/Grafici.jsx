@@ -5,7 +5,7 @@ import {fmt,prezzoLordo,today} from "./shared.jsx";
 const MESI=["Gen","Feb","Mar","Apr","Mag","Giu","Lug","Ago","Set","Ott","Nov","Dic"];
 const COL_MET={contanti:"#7FC99A",bonifico:"#D6B46A",carta:"#6FA8DC",mypos:"#B48CE0",paypal:"#E8826B"};
 const NOME_MET={contanti:"Contanti",bonifico:"Bonifico",carta:"Carta",mypos:"myPOS",paypal:"PayPal"};
-const box={background:"#16120e",border:"1px solid #2e271e",borderRadius:18,padding:"16px 18px",boxShadow:"0 10px 30px rgba(0,0,0,0.35)",minWidth:0};
+const box={background:"#231d17",border:"1px solid #2e271e",borderRadius:18,padding:"16px 18px",boxShadow:"0 10px 30px rgba(0,0,0,0.35)",minWidth:0};
 const tit={fontSize:15,fontWeight:600,color:"#f2efe8",margin:0};
 const sub={fontSize:12,color:"#a39a8a"};
 const k=v=>v>=1000?(Math.round(v/100)/10).toString().replace(".",",")+"k":Math.round(v).toString();
@@ -77,7 +77,7 @@ export default function Grafici({servizi,tutti,clienti,anno}){
         {totMet===0?<div style={{...sub,marginTop:10}}>Nessun pagamento registrato nel {A}</div>:
         <div style={{display:"flex",alignItems:"center",gap:16,marginTop:10,flexWrap:"wrap"}}>
           <svg viewBox="0 0 180 180" style={{width:170,height:170,flex:"none"}} onMouseLeave={()=>setHd(null)}>
-            {fette.map((f,i)=><path key={f.m} d={arco(f.a0,f.a1,hd===i?52:56,hd===i?88:84)} fill={COL_MET[f.m]||"#a39a8a"} stroke="#16120e" strokeWidth="2" onMouseEnter={()=>setHd(i)} onPointerDown={()=>setHd(i)} style={{cursor:"pointer",transition:"d 200ms"}}/>)}
+            {fette.map((f,i)=><path key={f.m} d={arco(f.a0,f.a1,hd===i?52:56,hd===i?88:84)} fill={COL_MET[f.m]||"#a39a8a"} stroke="#231d17" strokeWidth="2" onMouseEnter={()=>setHd(i)} onPointerDown={()=>setHd(i)} style={{cursor:"pointer",transition:"d 200ms"}}/>)}
             <text x="90" y="86" textAnchor="middle" fill="#a39a8a" fontSize="11">{hd!==null?(NOME_MET[fette[hd].m]||fette[hd].m):"Totale"}</text>
             <text x="90" y="104" textAnchor="middle" fill="#f2efe8" fontSize="15" fontWeight="700">{k(hd!==null?fette[hd].v:totMet)} €</text>
           </svg>

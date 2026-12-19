@@ -94,7 +94,7 @@ function Collaboratori({servizi,setServizi,driver,clienti,setSpese,onVai}){
         {selD.length>0&&<div style={{padding:"10px 12px",borderTop:"1px solid #2e271e"}}><button onClick={()=>{setDataPag(today());setMetodo("bonifico");setAliq("10");setModal({d,ids:selD.map(s=>s.id)});}} style={{...S.bG,width:"100%",justifyContent:"center",height:44}}>Segna pagate · {fmt(somma(selD))}</button></div>}
         {mesi.length>0&&<>
           <button onClick={()=>setApSt(p=>({...p,[d.id]:!p[d.id]}))} style={{...rigaBtn,fontSize:13,color:"#a39a8a"}}>{freccia(apSt[d.id])}<span style={{flex:1}}>Storico pagamenti</span><span>{st.length} {st.length===1?"fattura":"fatture"}</span></button>
-          {apSt[d.id]&&<div style={{padding:"0 10px 10px"}}>{mesi.map(M=><div key={M.m} style={{marginTop:8,borderRadius:10,background:"#15110d",border:"1px solid #2e271e",overflow:"hidden"}}>
+          {apSt[d.id]&&<div style={{padding:"0 10px 10px"}}>{mesi.map(M=><div key={M.m} style={{marginTop:8,borderRadius:10,background:"#201a14",border:"1px solid #2e271e",overflow:"hidden"}}>
             <div style={{display:"flex",justifyContent:"space-between",padding:"10px 12px"}}><span style={{fontWeight:700}}>{M.nome}</span><span style={{fontWeight:700,color:"#7fc99a"}}>{fmt(somma(M.rr))}</span></div>
             {M.rr.map(s=><div key={s.id} style={{display:"flex",alignItems:"center",gap:10,padding:"9px 12px",borderTop:"1px solid #2e271e"}}>
               <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:13}}>{l1(s)}</span><span style={{display:"block",fontSize:12,color:"#a39a8a"}}>pagata il {fmtD(s.collabPagatoIl)}{s.metodoCollabPagato?" · "+nomeMet(s.metodoCollabPagato):""}</span></span>

@@ -150,11 +150,11 @@ function Home({servizi,spese,anno,tutteSpese,tracc}){
     return{tot,xm,dich,dichNetto,iva,ivaCred,ivaNet,totSp,commB,inpsPre,perditaPre,det19,impDet,baseOrd,irpef,irpefN,inps,tassaOrd:irpefN+inps,baseForf,tassaForf:baseForf*0.15,detIRPEF,trim,ammort,annoC,totCommissioni,dichNCC};
   },[servizi,spese,tutteSpese,tracc,anno,redditoTaxi,ivaRiportata]);
 
-  const Row=({l,v,s})=><div style={{display:"flex",justifyContent:"space-between",padding:"4px 0",borderBottom:"1px solid #1e1a15"}}>
+  const Row=({l,v,s})=><div style={{display:"flex",justifyContent:"space-between",padding:"4px 0",borderBottom:"1px solid #2a231c"}}>
     <span style={{color:s?"#a39a8a":"#e6e0d4",fontSize:s?11:13}}>{l}</span>
     <span style={{color:s?"#a39a8a":"#d6b46a",fontWeight:600,fontFamily:"Georgia,serif"}}>{v}</span>
   </div>;
-  const Card=({title,col,children})=><div style={{background:"#1a1612",border:`1px solid ${col||"#2e271e"}`,borderRadius:10,padding:14,marginBottom:12}}>
+  const Card=({title,col,children})=><div style={{background:"#262019",border:`1px solid ${col||"#2e271e"}`,borderRadius:10,padding:14,marginBottom:12}}>
     <div style={{fontSize:11,color:col||"#a39a8a",textTransform:"uppercase",letterSpacing:1.5,marginBottom:10}}>{title}</div>
     {children}
   </div>;
@@ -171,7 +171,7 @@ function Home({servizi,spese,anno,tutteSpese,tracc}){
       </Card>
       {anno==="2025"&&<Card title="Reddito Taxi 2025 (esente IVA)" col="#f59e0b">
         <div style={{fontSize:11,color:"#e6e0d4",marginBottom:8}}>Reddito da attività taxi precedente all'NCC — esente IVA, sommato al reddito NCC per IRPEF</div>
-        <div style={{display:"flex",gap:8,alignItems:"center"}}><input type="number" id="taxi-input" style={{background:"#1a1612",border:"1px solid #f59e0b66",borderRadius:6,padding:"6px 10px",color:"#d6b46a",fontSize:15,fontFamily:"Georgia,serif",flex:1}} defaultValue={redditoTaxi||""} placeholder="0"/><button onClick={()=>{const v=parseFloat(document.getElementById("taxi-input").value)||0;setRedditoTaxi(v);supa.from("tariffario").update({reddito_taxi_2025:v}).eq("id","default").then(({error})=>{if(error)console.error("Errore salvataggio reddito taxi:",error);});}} style={{background:"#f59e0b",color:"#000",border:"none",borderRadius:6,padding:"6px 12px",cursor:"pointer",fontWeight:700,fontSize:12}}>Salva</button></div>
+        <div style={{display:"flex",gap:8,alignItems:"center"}}><input type="number" id="taxi-input" style={{background:"#262019",border:"1px solid #f59e0b66",borderRadius:6,padding:"6px 10px",color:"#d6b46a",fontSize:15,fontFamily:"Georgia,serif",flex:1}} defaultValue={redditoTaxi||""} placeholder="0"/><button onClick={()=>{const v=parseFloat(document.getElementById("taxi-input").value)||0;setRedditoTaxi(v);supa.from("tariffario").update({reddito_taxi_2025:v}).eq("id","default").then(({error})=>{if(error)console.error("Errore salvataggio reddito taxi:",error);});}} style={{background:"#f59e0b",color:"#000",border:"none",borderRadius:6,padding:"6px 12px",cursor:"pointer",fontWeight:700,fontSize:12}}>Salva</button></div>
         <div style={{fontSize:11,color:"#f59e0b"}}>Totale incluso nel reddito: € {fmt(redditoTaxi)}</div>
       </Card>}
       <Card title="Reddito totale 2025" col="#d6b46a">
@@ -233,7 +233,7 @@ function Home({servizi,spese,anno,tutteSpese,tracc}){
         <button onClick={()=>setShowSpeseDett(p=>!p)} style={{...S.bGr,fontSize:11,padding:"5px 10px"}}>{showSpeseDett?"Nascondi dettaglio":"Mostra dettaglio"}</button>
         {showSpeseDett&&<div style={{marginTop:10,maxHeight:300,overflowY:"auto"}}>
           {spese.filter(s=>s.tipo!=="inps_anno_prec"&&s.tipo!=="detrazioni_19"&&s.tipo!=="perdita_anno_prec").map(s=>(
-            <div key={s.id} style={{display:"flex",justifyContent:"space-between",padding:"4px 0",borderBottom:"1px solid #1e1a15",fontSize:11}}>
+            <div key={s.id} style={{display:"flex",justifyContent:"space-between",padding:"4px 0",borderBottom:"1px solid #2a231c",fontSize:11}}>
               <span style={{color:"#e6e0d4"}}>{s.descrizione||s.tipo}<br/><span style={{color:"#8c877c"}}>{fmtD(s.data)} · {s.tipo}</span></span>
               <span style={{color:"#e8826b",fontWeight:700}}>{fmt(s.importo)}</span>
             </div>
@@ -251,8 +251,8 @@ function Home({servizi,spese,anno,tutteSpese,tracc}){
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:12}}>
         <h3 style={{...S.gld,margin:0,fontSize:15}}>IVA — Compensazione {anno!=="tutti"?anno:""}</h3>
         {anno!=="tutti"&&<div style={{display:"flex",gap:6}}>
-          <button onClick={salvaRiportoAnno} style={{background:"#1e1a15",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"5px 12px",cursor:"pointer",fontSize:11}}>📋 Riporta IVA anno succ.</button>
-          <button onClick={async()=>{const credito=st.trim[3]?.nuovoCred||0;if(credito<=0){alert("Nessun credito IVA residuo da compensare");return;}const usato=parseFloat(prompt("Quanto IVA hai usato in compensazione F24? (Credito disponibile: "+credito.toFixed(2)+"€)",""));if(isNaN(usato)||usato<=0)return;const residuo=Math.max(0,credito-usato);const {data}=await supa.from("tariffario").select("iva_credito_riportato").eq("id","default").single();const r=data?.iva_credito_riportato||{};r[anno]=residuo;await supa.from("tariffario").update({iva_credito_riportato:r}).eq("id","default");alert("Usati "+usato.toFixed(2)+"€ in F24. Residuo riportato: "+residuo.toFixed(2)+"€");}} style={{background:"#1e1a15",border:"1px solid #e8826b",borderRadius:5,color:"#e8826b",padding:"5px 12px",cursor:"pointer",fontSize:11}}>✓ Usata in compensazione F24</button>
+          <button onClick={salvaRiportoAnno} style={{background:"#2a231c",border:"1px solid #d6b46a44",borderRadius:5,color:"#d6b46a",padding:"5px 12px",cursor:"pointer",fontSize:11}}>📋 Riporta IVA anno succ.</button>
+          <button onClick={async()=>{const credito=st.trim[3]?.nuovoCred||0;if(credito<=0){alert("Nessun credito IVA residuo da compensare");return;}const usato=parseFloat(prompt("Quanto IVA hai usato in compensazione F24? (Credito disponibile: "+credito.toFixed(2)+"€)",""));if(isNaN(usato)||usato<=0)return;const residuo=Math.max(0,credito-usato);const {data}=await supa.from("tariffario").select("iva_credito_riportato").eq("id","default").single();const r=data?.iva_credito_riportato||{};r[anno]=residuo;await supa.from("tariffario").update({iva_credito_riportato:r}).eq("id","default");alert("Usati "+usato.toFixed(2)+"€ in F24. Residuo riportato: "+residuo.toFixed(2)+"€");}} style={{background:"#2a231c",border:"1px solid #e8826b",borderRadius:5,color:"#e8826b",padding:"5px 12px",cursor:"pointer",fontSize:11}}>✓ Usata in compensazione F24</button>
         </div>}
       </div>
       {ivaRiportata>0&&<div style={{background:"#1a2a1e",border:"1px solid #7fc99a44",borderRadius:6,padding:"6px 12px",marginBottom:8,fontSize:11,color:"#7fc99a"}}>↩ Credito IVA riportato dall'anno precedente: {fmt(ivaRiportata)}</div>}
@@ -261,7 +261,7 @@ function Home({servizi,spese,anno,tutteSpese,tracc}){
           {label:"IVA a Debito",val:st.iva,col:"#e8826b",sub:"Servizi con metodi tracciati"},
           {label:"IVA a Credito",val:st.ivaCred,col:"#7fc99a",sub:"Dalle spese con IVA"},
           {label:st.ivaNet>0?"Netto annuale da versare":"Netto annuale a credito",val:Math.abs(st.ivaNet),col:st.ivaNet>0?"#e9b949":"#7fc99a",sub:st.ivaNet<=0?"Compensazione totale — versamento €0":"Debito totale - Credito totale"},
-        ].map((x,i)=><div key={i} style={{background:"#1a1612",border:`1px solid ${x.col}`,borderRadius:8,padding:"10px 13px"}}>
+        ].map((x,i)=><div key={i} style={{background:"#262019",border:`1px solid ${x.col}`,borderRadius:8,padding:"10px 13px"}}>
           <div style={{fontSize:10,color:x.col,textTransform:"uppercase",marginBottom:3}}>{x.label}</div>
           <div style={{color:x.col,fontSize:20,fontFamily:"Georgia,serif",fontWeight:700}}>{fmt(x.val)}</div>
           <div style={{fontSize:10,color:"#8c877c",marginTop:2}}>{x.sub}</div>
@@ -273,7 +273,7 @@ function Home({servizi,spese,anno,tutteSpese,tracc}){
           const cur=mese<=3?0:mese<=6?1:mese<=9?2:3;
           const past=i<cur,isCur=i===cur;
           const bc=t.daVersare>0?(past?"#d9634b":isCur?"#f59e0b":"#34d399"):"#5fae7e";
-          return <div key={i} style={{background:"#1a1612",border:`1px solid ${bc}`,borderRadius:10,padding:12,position:"relative"}}>
+          return <div key={i} style={{background:"#262019",border:`1px solid ${bc}`,borderRadius:10,padding:12,position:"relative"}}>
             {isCur&&<div style={{position:"absolute",top:0,right:0,background:"#f59e0b",color:"#0e0b08",fontSize:9,fontWeight:700,padding:"2px 6px",borderBottomLeftRadius:6}}>IN CORSO</div>}
             {past&&t.daVersare>0&&<div style={{position:"absolute",top:0,right:0,background:"#d9634b",color:"white",fontSize:9,fontWeight:700,padding:"2px 6px",borderBottomLeftRadius:6}}>SCADUTO</div>}
             <div style={{fontSize:11,color:"#a39a8a",marginBottom:5}}>{t.label}</div>
@@ -635,7 +635,7 @@ function Login({onLogin}){
     else onLogin();
   };
   return <div style={{minHeight:"100vh",background:"#0b0906",display:"flex",alignItems:"center",justifyContent:"center",padding:20}}>
-    <div style={{background:"#1a1612",border:"1px solid #2e271e",borderRadius:16,padding:"40px 32px",width:"100%",maxWidth:380}}>
+    <div style={{background:"#262019",border:"1px solid #2e271e",borderRadius:16,padding:"40px 32px",width:"100%",maxWidth:380}}>
       <div style={{textAlign:"center",marginBottom:32}}>
         <img src={logoBDT} alt="BDT" style={{height:96,width:"auto",display:"block",margin:"0 auto 14px"}}/>
         <div style={{fontFamily:"Georgia,serif",fontSize:20,fontWeight:700,letterSpacing:2,marginBottom:4,backgroundImage:"linear-gradient(180deg,#f8e9b6 0%,#e0b84e 40%,#c08f22 70%,#8a6212 100%)",WebkitBackgroundClip:"text",backgroundClip:"text",WebkitTextFillColor:"transparent",display:"inline-block"}}>BLACK DIAMOND TRANSFERT</div>
@@ -844,7 +844,7 @@ function AppContent(){
    +"@media (hover:hover){.sb:not(.att):not(.sbn):hover{background:rgba(214,180,106,0.13)!important;color:#f2d998!important}.sb:hover .sbi{transform:scale(1.4)}.sb:hover + .sb .sbi,.sb:has(+ .sb:hover) .sbi{transform:scale(1.18)}.sb:hover .sbt{transform:translateX(4px) scale(1.16)}.sb:hover + .sb .sbt,.sb:has(+ .sb:hover) .sbt{transform:translateX(2px) scale(1.07)}.pr:hover{background:rgba(214,180,106,0.1)}}"
    +"@keyframes pg3d{from{opacity:0;transform:translateY(12px) scale(0.99)}}.pg3d{animation:pg3d 420ms cubic-bezier(0.32,0.72,0,1) backwards}"
    +"@media (prefers-reduced-motion: reduce){.p3,.lato,.sb,.sb .sbi,.sb .sbt{transition:none}.sb:active,.sb .sbi,.sb .sbt{transform:none!important}.pg3d{animation:none}}"
-   +"@media (prefers-reduced-transparency: reduce){.gl{background:#1a1612;backdrop-filter:none;-webkit-backdrop-filter:none}}";
+   +"@media (prefers-reduced-transparency: reduce){.gl{background:#262019;backdrop-filter:none;-webkit-backdrop-filter:none}}";
   const voce3={width:"100%",height:44,flex:"none",display:"flex",alignItems:"center",gap:12,padding:"0 13px",boxSizing:"border-box",border:"none",borderRadius:14,cursor:"pointer",fontFamily:"inherit",fontSize:15,textAlign:"left",whiteSpace:"nowrap",position:"relative"};
   const ctl={height:34,padding:"0 12px",borderRadius:11,border:"1px solid rgba(255,226,170,0.12)",background:"rgba(255,236,200,0.05)",color:"#d6b46a",fontSize:13,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:6};
   const mostraDestra=largo3D&&page!=="calendario"&&page!=="collaboratori";
@@ -856,7 +856,7 @@ function AppContent(){
   if(!loaded)return <div style={{...S.pg,display:"flex",alignItems:"center",justifyContent:"center",color:"#a39a8a",fontFamily:"Georgia,serif"}}>Caricamento...</div>;
 
 
-  if(!isPhone)return <div ref={rif3D} onPointerMove={muovi} onPointerLeave={ferma} style={{position:"fixed",inset:0,overflow:"hidden",color:"#f2efe8",fontFamily:"system-ui,-apple-system,'Segoe UI',sans-serif",background:"radial-gradient(45% 40% at 22% 18%,rgba(176,122,52,0.26) 0%,rgba(176,122,52,0) 70%),radial-gradient(40% 45% at 82% 78%,rgba(120,84,44,0.22) 0%,rgba(120,84,44,0) 70%),linear-gradient(180deg,#110d09 0%,#070605 100%)"}}>
+  if(!isPhone)return <div ref={rif3D} onPointerMove={muovi} onPointerLeave={ferma} style={{position:"fixed",inset:0,overflow:"hidden",color:"#f2efe8",fontFamily:"system-ui,-apple-system,'Segoe UI',sans-serif",background:"radial-gradient(45% 40% at 22% 18%,rgba(176,122,52,0.26) 0%,rgba(176,122,52,0) 70%),radial-gradient(40% 45% at 82% 78%,rgba(120,84,44,0.22) 0%,rgba(120,84,44,0) 70%),linear-gradient(180deg,#1c1611 0%,#100d0b 100%)"}}>
     <style>{CSS3D}</style>
     <div style={{position:"absolute",inset:0,padding:"22px 24px",boxSizing:"border-box",display:"flex",gap:20}}>
       <div className="lato" style={{position:"relative",flex:"none",width:latoAperto?226:72,zIndex:20}}>
@@ -882,7 +882,7 @@ function AppContent(){
         </nav>
       </div>
       <main style={{flex:1,minWidth:0,boxSizing:"border-box",padding:"18px 22px 0",display:"flex",flexDirection:"column",gap:12,position:"relative",borderRadius:26}}>
-        <div aria-hidden="true" style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:0,borderRadius:26,background:"linear-gradient(180deg,#18130e,#0d0a08)",border:"1px solid rgba(255,226,170,0.10)",boxShadow:"inset 0 1px 0 rgba(255,236,200,0.14),0 34px 70px rgba(0,0,0,0.6),0 10px 22px rgba(0,0,0,0.4)"}}/>
+        <div aria-hidden="true" style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:0,borderRadius:26,background:"linear-gradient(180deg,#231c15,#17130f)",border:"1px solid rgba(255,226,170,0.10)",boxShadow:"inset 0 1px 0 rgba(255,236,200,0.14),0 34px 70px rgba(0,0,0,0.6),0 10px 22px rgba(0,0,0,0.4)"}}/>
         <div style={{position:"relative",zIndex:1,display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,flexWrap:"wrap",flex:"none"}}>
           <div style={{fontSize:13,color:"#A39A8A",textTransform:"capitalize"}}>{new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})} · Anno {anno==="tutti"?"tutti":anno}</div>
           <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
@@ -942,11 +942,11 @@ function AppContent(){
         </div>
       </div>
       <div style={{display:"flex",alignItems:"center",gap:6,padding:"8px 0",flexWrap:"wrap"}}>
-        {saveStatus&&<span style={{fontSize:11,color:saveStatus.includes("Errore")?"#e8826b":"#7fc99a",background:"#1a1612",border:"1px solid #2e271e",borderRadius:6,padding:"3px 10px"}}>{saveStatus}</span>}
-        <button onClick={refreshData} style={{fontSize:11,color:"#d6b46a",background:"#1a1612",border:"1px solid #d6b46a33",borderRadius:6,padding:"3px 10px",cursor:"pointer"}}>⟳ Aggiorna</button>
-        <button onClick={()=>setImpAperte(true)} aria-label="Impostazioni" style={{fontSize:15,lineHeight:1,color:"#d6b46a",background:"#1a1612",border:"1px solid #d6b46a33",borderRadius:6,padding:"3px 9px",cursor:"pointer"}}>⚙️</button>
+        {saveStatus&&<span style={{fontSize:11,color:saveStatus.includes("Errore")?"#e8826b":"#7fc99a",background:"#262019",border:"1px solid #2e271e",borderRadius:6,padding:"3px 10px"}}>{saveStatus}</span>}
+        <button onClick={refreshData} style={{fontSize:11,color:"#d6b46a",background:"#262019",border:"1px solid #d6b46a33",borderRadius:6,padding:"3px 10px",cursor:"pointer"}}>⟳ Aggiorna</button>
+        <button onClick={()=>setImpAperte(true)} aria-label="Impostazioni" style={{fontSize:15,lineHeight:1,color:"#d6b46a",background:"#262019",border:"1px solid #d6b46a33",borderRadius:6,padding:"3px 9px",cursor:"pointer"}}>⚙️</button>
         {alerts.length>0&&<div style={{display:"flex",alignItems:"center",gap:5,background:"#7a2e1e33",border:"1px solid #d9634b",borderRadius:6,padding:"4px 10px"}}><Ic n="wrn" z={13}/><span style={{color:"#e8826b",fontSize:11}}>{alerts.length} scadenza critica</span></div>}
-        <div style={{display:"flex",alignItems:"center",gap:5,background:"#1e1a15",border:"1px solid #d6b46a33",borderRadius:6,padding:"3px 10px"}}>
+        <div style={{display:"flex",alignItems:"center",gap:5,background:"#2a231c",border:"1px solid #d6b46a33",borderRadius:6,padding:"3px 10px"}}>
           <span style={{color:"#a39a8a",fontSize:11}}>Anno:</span>
           <select value={anno} onChange={e=>setAnno(e.target.value)} style={{background:"transparent",border:"none",color:"#d6b46a",fontSize:13,fontWeight:700,cursor:"pointer",outline:"none",fontFamily:"Georgia,serif"}}>
             <option value="tutti">Tutti</option>
@@ -954,7 +954,7 @@ function AppContent(){
           </select>
         </div>
         <button onClick={exportBk} style={{background:"#13221a",border:"1px solid #5fae7e55",borderRadius:6,color:"#7fc99a",padding:"5px 10px",cursor:"pointer",fontSize:12}}>Backup</button>
-        <button onClick={importBk} style={{background:"#1e1a15",border:"1px solid #d6b46a55",borderRadius:6,color:"#d6b46a",padding:"5px 10px",cursor:"pointer",fontSize:12}}>Ripristina</button>
+        <button onClick={importBk} style={{background:"#2a231c",border:"1px solid #d6b46a55",borderRadius:6,color:"#d6b46a",padding:"5px 10px",cursor:"pointer",fontSize:12}}>Ripristina</button>
       </div>
     </div>
     {anno!=="tutti"&&<div style={{background:"#1a1410",borderBottom:"1px solid #2e271e",padding:"5px 14px",display:"flex",alignItems:"center",gap:8}}>
@@ -990,7 +990,7 @@ function AppContent(){
       return <>
         <style>{".tb{transition:transform 100ms ease-out}.tb:active{transform:scale(0.94)}@media (prefers-reduced-motion: reduce){.tb{transition:none}.tb:active{transform:none}}"}</style>
         <div onClick={()=>setAltroAperto(false)} style={{position:"fixed",inset:0,zIndex:880,background:"rgba(0,0,0,0.55)",opacity:altroAperto?1:0,pointerEvents:altroAperto?"auto":"none",transition:rm?"none":"opacity 300ms ease"}}/>
-        <div role="dialog" aria-label="Altro" aria-hidden={!altroAperto} style={{position:"fixed",left:0,right:0,bottom:0,zIndex:890,boxSizing:"border-box",padding:"8px 14px calc(76px + env(safe-area-inset-bottom))",background:"#1a1612",borderTop:"1px solid #3a3020",borderRadius:"20px 20px 0 0",transform:altroAperto?"translateY(0)":"translateY(105%)",visibility:altroAperto?"visible":"hidden",transition:rm?"none":"transform 380ms cubic-bezier(0.32,0.72,0,1), visibility 0s linear "+(altroAperto?"0ms":"380ms")}}>
+        <div role="dialog" aria-label="Altro" aria-hidden={!altroAperto} style={{position:"fixed",left:0,right:0,bottom:0,zIndex:890,boxSizing:"border-box",padding:"8px 14px calc(76px + env(safe-area-inset-bottom))",background:"#262019",borderTop:"1px solid #3a3020",borderRadius:"20px 20px 0 0",transform:altroAperto?"translateY(0)":"translateY(105%)",visibility:altroAperto?"visible":"hidden",transition:rm?"none":"transform 380ms cubic-bezier(0.32,0.72,0,1), visibility 0s linear "+(altroAperto?"0ms":"380ms")}}>
           <div style={{width:36,height:5,borderRadius:3,background:"rgba(255,255,255,0.25)",margin:"0 auto 10px"}}/>
           <div style={{fontSize:22,fontWeight:700,letterSpacing:-0.3,padding:"0 8px 6px",color:"#f2efe8"}}>Altro</div>
           {ALTRO.map(n=><button key={n.id} onClick={()=>vai(n.id)} style={{width:"100%",height:50,display:"flex",alignItems:"center",gap:14,padding:"0 8px",border:"none",borderRadius:10,background:page===n.id?"rgba(214,180,106,0.14)":"none",color:page===n.id?"#d6b46a":"#f2efe8",fontSize:17,cursor:"pointer",textAlign:"left",fontFamily:"inherit"}}>
