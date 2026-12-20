@@ -33,7 +33,7 @@ function Calendario({servizi,setServizi,driver}){
   const HOURS=Array.from({length:24},(_,i)=>i);
 
   // ── VISTA PERSONE: una riga per autista, 24 ore da sinistra a destra ──
-  const HW=60,RH=58,NW=118;
+  const HW=60,RH=78,NW=118;
   const scrollRef=useRef(null);
   useEffect(()=>{if(view==="persone"&&scrollRef.current){const h=ds(date)===todayStr?new Date().getHours():7;scrollRef.current.scrollLeft=Math.max(0,(h-1)*HW);}},[view,date]);
   const giornoS=servizi.filter(s=>s.data===ds(date)&&s.ora).sort((a,b)=>parseT(a.ora)-parseT(b.ora));
@@ -41,7 +41,7 @@ function Calendario({servizi,setServizi,driver}){
   const ora=new Date();
   const lineaOra=ds(date)===todayStr&&<div style={{position:"absolute",top:0,bottom:0,left:(ora.getHours()+ora.getMinutes()/60)*HW,width:2,background:"var(--be0604a,#e0604a)",zIndex:3}}/>;
   const etichetta=t=><div key={"g"+t} style={{display:"flex",height:26,borderBottom:"1px solid var(--l2e271e,#2e271e)",background:"var(--b1d1813,#1d1813)"}}><div style={{position:"sticky",left:0,zIndex:4,padding:"6px 10px",fontSize:10,letterSpacing:0.6,textTransform:"uppercase",color:"var(--tf0cc7c,#f0cc7c)",background:"var(--b1d1813,#1d1813)",whiteSpace:"nowrap"}}>{t}</div></div>;
-  const riga=(key,nome,sotto,col,lista)=>{const ov=sovr(lista);const fine=[],corsia={};lista.forEach(sv=>{const a=parseT(sv.ora);let k=fine.findIndex(e=>e<=a);if(k<0){k=fine.length;fine.push(0);}fine[k]=a+dur(sv);corsia[sv.id]=k;});const nC=Math.max(1,fine.length),BH=nC>1?40:RH-12,altR=nC>1?nC*(BH+4)+8:RH;return <div key={key} style={{display:"flex",height:altR,borderBottom:"1px solid var(--l2a231c,#2a231c)"}}>
+  const riga=(key,nome,sotto,col,lista)=>{const ov=sovr(lista);const fine=[],corsia={};lista.forEach(sv=>{const a=parseT(sv.ora);let k=fine.findIndex(e=>e<=a);if(k<0){k=fine.length;fine.push(0);}fine[k]=a+dur(sv);corsia[sv.id]=k;});const nC=Math.max(1,fine.length),BH=nC>1?56:RH-12,altR=nC>1?nC*(BH+4)+8:RH;return <div key={key} style={{display:"flex",height:altR,borderBottom:"1px solid var(--l2a231c,#2a231c)"}}>
     <div style={{position:"sticky",left:0,zIndex:4,width:NW,flex:"none",background:"var(--b201a14,#201a14)",borderRight:"1px solid var(--l2e271e,#2e271e)",padding:"0 10px",boxSizing:"border-box",display:"flex",alignItems:"center",gap:8}}>
       <div style={{width:8,height:8,borderRadius:4,background:col,flex:"none"}}/>
       <div style={{minWidth:0}}><div style={{fontSize:12,color:"var(--tf2efe8,#f2efe8)",fontWeight:600,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{nome}</div>{sotto&&<div style={{fontSize:10,color:"var(--t8c877c,#8c877c)",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{sotto}</div>}</div>
@@ -49,8 +49,8 @@ function Calendario({servizi,setServizi,driver}){
     <div style={{position:"relative",width:24*HW,flex:"none",background:`repeating-linear-gradient(90deg,transparent 0 ${HW-1}px,#2a231c ${HW-1}px ${HW}px)`}}>
       {lista.map(sv=>{const c=sv.driverId?dcol(sv.driverId,driver):"#8c877c";const aff=sv.affido==="fattura"||sv.affido==="commissione";const o=ov.has(sv.id);const st=parseT(sv.ora);const w=Math.max(Math.min(dur(sv),24-st)*HW-3,34);const tr=aff?"dashed ":"solid ";
         return <div key={sv.id} onClick={()=>setEditEv({...sv})} style={{position:"absolute",top:6+corsia[sv.id]*(BH+4),height:BH,left:st*HW+1,width:w,background:aff?c+"14":c+"33",border:o?"2px solid var(--le8584a,#e8584a)":"1px "+tr+c,borderLeft:o?"3px solid var(--le8584a,#e8584a)":"3px "+tr+c,borderRadius:6,padding:"3px 6px",boxSizing:"border-box",cursor:"pointer",overflow:"hidden",zIndex:2}}>
-          <div style={{fontSize:10,fontWeight:700,color:c,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{sv.ora} {sv.nomeUtente||sv.id}</div>
-          <div style={{fontSize:10,color:"var(--ta39a8a,#a39a8a)",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{[sv.pickup,sv.dropoff].filter(Boolean).join(" → ")}</div>
+          <div style={{fontSize:11,lineHeight:"14px",fontWeight:700,color:c,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{sv.ora} {sv.nomeUtente||sv.id}</div>
+          <div title={[sv.pickup,sv.dropoff].filter(Boolean).join(" → ")} style={{fontSize:10,lineHeight:"13px",color:"var(--ta39a8a,#a39a8a)",display:"-webkit-box",WebkitLineClamp:3,WebkitBoxOrient:"vertical",overflow:"hidden",wordBreak:"break-word"}}>{[sv.pickup,sv.dropoff].filter(Boolean).join(" → ")}</div>
         </div>;})}
       {lineaOra}
     </div>

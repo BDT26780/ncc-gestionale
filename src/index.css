@@ -132,3 +132,7 @@ input,select,textarea{color-scheme:dark}
 .g-oro{stroke:var(--lf0cc7c,#f0cc7c)}.g-orof{fill:var(--lf0cc7c,#f0cc7c)}
 .g-tx1{fill:var(--tf2efe8,#f2efe8)}.g-tx2{fill:var(--ta39a8a,#a39a8a)}.g-tx3{fill:var(--t8c877c,#8c877c)}
 .g-s1{stop-color:var(--bf7dc9e,#f7dc9e)}.g-s2{stop-color:var(--bb08a45,#b08a45)}
+
+/* niente bordi bianchi ai lati */
+html,:root{background:var(--b15120f,#15120f)}
+#root{width:100%!important;max-width:100%!important;border-inline:none!important}
