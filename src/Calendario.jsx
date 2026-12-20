@@ -12,6 +12,9 @@ function Calendario({servizi,setServizi,driver}){
   const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
   const parseT=t=>{if(!t)return 0;const[h,m]=t.split(":").map(Number);return h+(m||0)/60;};
   const dur=s=>parseFloat(s.durataManuale)||(s.tipo==="disposizione"?parseInt(s.oreDisp)||2:1.5);
+  // servizi del giorno + la parte dopo mezzanotte dei servizi iniziati il giorno prima
+  const giornoPrima=dstr=>{const d=new Date(dstr+"T12:00:00");d.setDate(d.getDate()-1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+  const delGiorno=dstr=>{const p=giornoPrima(dstr);return [...servizi.filter(s=>s.data===dstr&&s.ora),...servizi.filter(s=>s.data===p&&s.ora&&parseT(s.ora)+dur(s)>24).map(s=>({...s,ora:"00:00",durataManuale:String(parseT(s.ora)+dur(s)-24),_orig:s,_oraVera:s.ora}))];};
   const todayStr=today();
   const nav=dir=>{const d=new Date(date);d.setDate(d.getDate()+(view==="week"?dir*7:dir));setDate(d);};
   const navLabel=()=>{
@@ -20,7 +23,7 @@ function Calendario({servizi,setServizi,driver}){
     return wkStart.toLocaleDateString("it-IT",{day:"numeric",month:"short"})+" – "+e.toLocaleDateString("it-IT",{day:"numeric",month:"short",year:"numeric"});
   };
   const hasOvlp=dayObj=>{
-    const ss=servizi.filter(s=>s.data===ds(dayObj)&&s.ora);
+    const ss=delGiorno(ds(dayObj));
     for(let i=0;i<ss.length;i++)for(let j=i+1;j<ss.length;j++){
       if(ss[i].driverId&&ss[i].driverId===ss[j].driverId){
         const s1=parseT(ss[i].ora),e1=s1+dur(ss[i]),s2=parseT(ss[j].ora),e2=s2+dur(ss[j]);
@@ -36,7 +39,7 @@ function Calendario({servizi,setServizi,driver}){
   const HW=60,RH=78,NW=118;
   const scrollRef=useRef(null);
   useEffect(()=>{if(view==="persone"&&scrollRef.current){const h=ds(date)===todayStr?new Date().getHours():7;scrollRef.current.scrollLeft=Math.max(0,(h-1)*HW);}},[view,date]);
-  const giornoS=servizi.filter(s=>s.data===ds(date)&&s.ora).sort((a,b)=>parseT(a.ora)-parseT(b.ora));
+  const giornoS=delGiorno(ds(date)).sort((a,b)=>parseT(a.ora)-parseT(b.ora));
   const sovr=lista=>{const o=new Set();for(let i=0;i<lista.length;i++)for(let j=i+1;j<lista.length;j++){const a=lista[i],b=lista[j];const s1=parseT(a.ora),e1=s1+dur(a),s2=parseT(b.ora),e2=s2+dur(b);if(s1<e2&&s2<e1){o.add(a.id);o.add(b.id);}}return o;};
   const ora=new Date();
   const lineaOra=ds(date)===todayStr&&<div style={{position:"absolute",top:0,bottom:0,left:(ora.getHours()+ora.getMinutes()/60)*HW,width:2,background:"var(--be0604a,#e0604a)",zIndex:3}}/>;
@@ -48,8 +51,8 @@ function Calendario({servizi,setServizi,driver}){
     </div>
     <div style={{position:"relative",width:24*HW,flex:"none",background:`repeating-linear-gradient(90deg,transparent 0 ${HW-1}px,#2a231c ${HW-1}px ${HW}px)`}}>
       {lista.map(sv=>{const c=sv.driverId?dcol(sv.driverId,driver):"#8c877c";const aff=sv.affido==="fattura"||sv.affido==="commissione";const o=ov.has(sv.id);const st=parseT(sv.ora);const w=Math.max(Math.min(dur(sv),24-st)*HW-3,34);const tr=aff?"dashed ":"solid ";
-        return <div key={sv.id} onClick={()=>setEditEv({...sv})} style={{position:"absolute",top:6+corsia[sv.id]*(BH+4),height:BH,left:st*HW+1,width:w,background:aff?c+"14":c+"33",border:o?"2px solid var(--le8584a,#e8584a)":"1px "+tr+c,borderLeft:o?"3px solid var(--le8584a,#e8584a)":"3px "+tr+c,borderRadius:6,padding:"3px 6px",boxSizing:"border-box",cursor:"pointer",overflow:"hidden",zIndex:2}}>
-          <div style={{fontSize:11,lineHeight:"14px",fontWeight:700,color:c,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{sv.ora} {sv.nomeUtente||sv.id}</div>
+        return <div key={sv.id+(sv._orig?"c":"")} onClick={()=>setEditEv({...(sv._orig||sv)})} style={{position:"absolute",top:6+corsia[sv.id]*(BH+4),height:BH,left:st*HW+1,width:w,background:aff?c+"14":c+"33",border:o?"2px solid var(--le8584a,#e8584a)":"1px "+tr+c,borderLeft:o?"3px solid var(--le8584a,#e8584a)":"3px "+tr+c,borderRadius:6,padding:"3px 6px",boxSizing:"border-box",cursor:"pointer",overflow:"hidden",zIndex:2}}>
+          <div style={{fontSize:11,lineHeight:"14px",fontWeight:700,color:c,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{sv._oraVera?"↪ dalle "+sv._oraVera:sv.ora} {sv.nomeUtente||sv.id}</div>
           <div title={[sv.pickup,sv.dropoff].filter(Boolean).join(" → ")} style={{fontSize:10,lineHeight:"13px",color:"var(--ta39a8a,#a39a8a)",display:"-webkit-box",WebkitLineClamp:3,WebkitBoxOrient:"vertical",overflow:"hidden",wordBreak:"break-word"}}>{[sv.pickup,sv.dropoff].filter(Boolean).join(" → ")}</div>
         </div>;})}
       {lineaOra}
@@ -112,16 +115,16 @@ function Calendario({servizi,setServizi,driver}){
         <div style={{display:"grid",gridTemplateColumns:`44px repeat(${days.length},1fr)`}}>
           <div>{HOURS.map(h=><div key={h} style={{height:PH,borderBottom:"1px solid var(--l2a231c,#2a231c)",display:"flex",alignItems:"flex-start",justifyContent:"flex-end",paddingRight:4,paddingTop:2}}><span style={{fontSize:9,color:"var(--t5a564e,#5a564e)"}}>{String(h).padStart(2,"0")}:00</span></div>)}</div>
           {days.map((dayObj,di)=>{
-            const dayS=servizi.filter(s=>s.data===ds(dayObj)&&s.ora);
+            const dayS=delGiorno(ds(dayObj));
             return <div key={di} style={{position:"relative",borderLeft:"1px solid var(--l2a231c,#2a231c)"}}>
               {HOURS.map(h=><div key={h} style={{height:PH,borderBottom:"1px solid var(--l2a231c,#2a231c)"}}/>)}
               {ds(dayObj)===todayStr&&<div style={{position:"absolute",left:0,right:0,top:(new Date().getHours()+new Date().getMinutes()/60)*PH,height:2,background:"var(--be0604a,#e0604a)",zIndex:3}}/>}
               {dayS.map(s=>{
                 const col=dcol(s.driverId,driver);
                 const drv=driver.find(d=>d.id===s.driverId);
-                const top=parseT(s.ora)*PH,h=Math.max(dur(s)*PH-3,20);
-                return <div key={s.id} onClick={()=>setEditEv({...s})} style={{position:"absolute",left:2,right:2,top,height:h,background:col+"33",border:"1px solid "+col,borderLeft:"3px solid "+col,borderRadius:4,padding:"2px 4px",cursor:"pointer",overflow:"hidden",zIndex:2,boxSizing:"border-box"}}>
-                  <div style={{fontSize:9,fontWeight:700,color:col,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{s.ora} {s.nomeUtente||s.id}</div>
+                const top=parseT(s.ora)*PH,h=Math.max(Math.min(dur(s),24-parseT(s.ora))*PH-3,20);
+                return <div key={s.id+(s._orig?"c":"")} onClick={()=>setEditEv({...(s._orig||s)})} style={{position:"absolute",left:2,right:2,top,height:h,background:col+"33",border:"1px solid "+col,borderLeft:"3px solid "+col,borderRadius:4,padding:"2px 4px",cursor:"pointer",overflow:"hidden",zIndex:2,boxSizing:"border-box"}}>
+                  <div style={{fontSize:9,fontWeight:700,color:col,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{s._oraVera?"↪ dalle "+s._oraVera:s.ora} {s.nomeUtente||s.id}</div>
                   {h>28&&<div style={{fontSize:9,color:"var(--ta39a8a,#a39a8a)",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{drv?.nome||"—"}</div>}
                 </div>;
               })}
