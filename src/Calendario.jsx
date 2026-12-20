@@ -11,7 +11,7 @@ function Calendario({servizi,setServizi,driver}){
   const days=useMemo(()=>view==="day"?[date]:Array.from({length:7},(_,i)=>{const d=new Date(wkStart);d.setDate(d.getDate()+i);return d;}),[view,date,wkStart]);
   const ds=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
   const parseT=t=>{if(!t)return 0;const[h,m]=t.split(":").map(Number);return h+(m||0)/60;};
-  const dur=s=>parseFloat(s.durataManuale)||(s.tipo==="disposizione"?parseInt(s.oreDisp)||2:1.5);
+  const dur=s=>parseFloat(s.durataManuale)||(s.tipo==="disposizione"?parseInt(s.oreDisp)||2:s.tipo==="combinato"?(parseFloat(s.oreDisp)||2)+1.5:1.5);
   // servizi del giorno + la parte dopo mezzanotte dei servizi iniziati il giorno prima
   const giornoPrima=dstr=>{const d=new Date(dstr+"T12:00:00");d.setDate(d.getDate()-1);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
   const delGiorno=dstr=>{const p=giornoPrima(dstr);return [...servizi.filter(s=>s.data===dstr&&s.ora),...servizi.filter(s=>s.data===p&&s.ora&&parseT(s.ora)+dur(s)>24).map(s=>({...s,ora:"00:00",durataManuale:String(parseT(s.ora)+dur(s)-24),_orig:s,_oraVera:s.ora}))];};
@@ -38,7 +38,7 @@ function Calendario({servizi,setServizi,driver}){
   // ── VISTA PERSONE: una riga per autista, 24 ore da sinistra a destra ──
   const HW=60,RH=78,NW=118;
   const scrollRef=useRef(null);
-  useEffect(()=>{if(view==="persone"&&scrollRef.current){const h=ds(date)===todayStr?new Date().getHours():7;scrollRef.current.scrollLeft=Math.max(0,(h-1)*HW);}},[view,date]);
+  useEffect(()=>{if(view==="persone"&&scrollRef.current){const pr=giornoS.length?Math.floor(parseT(giornoS[0].ora)):7;const h=ds(date)===todayStr?Math.min(new Date().getHours(),pr):pr;scrollRef.current.scrollLeft=Math.max(0,(h-1)*HW);}},[view,date]);
   const giornoS=delGiorno(ds(date)).sort((a,b)=>parseT(a.ora)-parseT(b.ora));
   const sovr=lista=>{const o=new Set();for(let i=0;i<lista.length;i++)for(let j=i+1;j<lista.length;j++){const a=lista[i],b=lista[j];const s1=parseT(a.ora),e1=s1+dur(a),s2=parseT(b.ora),e2=s2+dur(b);if(s1<e2&&s2<e1){o.add(a.id);o.add(b.id);}}return o;};
   const ora=new Date();
