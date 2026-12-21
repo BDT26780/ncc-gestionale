@@ -11,6 +11,7 @@ import Commissioni from "./Commissioni.jsx";
 import Impostazioni from "./Impostazioni.jsx";
 import Collaboratori from "./Collaboratori.jsx";
 import Grafici from "./Grafici.jsx";
+import Documenti from "./Documenti.jsx";
 import logoBDT from "./bdt-logo.png";
 // ── IVA TRIMESTRALE ───────────────────────────────────────────────────────────
 const TRIM=[
@@ -804,6 +805,7 @@ function AppContent(){
     {id:"preventivi",l:"Preventivi",i:"fatt"},
     {id:"clienti",l:"Committenti",i:"users"},
     {id:"driver",l:"Driver",i:"car",badge:alerts.length},
+    {id:"documenti",l:"Documenti",i:"fatt"},
     {id:"report",l:"Report",i:"fatt"},
   ];
 
@@ -816,6 +818,7 @@ function AppContent(){
       {page==="servizi"&&<Servizi servizi={srvF} setServizi={setServizi} clienti={clienti} driver={driver} anno={anno} bozza={bozzaServizio} onBozzaUsata={()=>setBozzaServizio(null)} apriId={apriServizioId} onApriUsato={()=>setApriServizioId(null)}/>}
       {page==="dapagare"&&<DaPagare servizi={srvFisc} clienti={clienti} driver={driver} setServizi={setServizi} onApriServizio={id=>{setApriServizioId(id);setPage("servizi");}}/>}
       {page==="commissioni"&&<Commissioni servizi={servizi} setServizi={setServizi} clienti={clienti} driver={driver}/>}
+      {page==="documenti"&&<Documenti driver={driver}/>}
       {page==="collaboratori"&&<Collaboratori servizi={servizi} setServizi={setServizi} driver={driver} clienti={clienti} setSpese={setSpese} onVai={id=>{setPage(id);window.scrollTo(0,0);}}/>}
       {page==="spese"&&<Spese spese={spF} setSpese={setSpese} driver={driver} anno={anno}/>}
       {page==="preventivi"&&<Preventivi refreshTick={refreshTick} onCreaServizio={daPreventivoAServizio} clienti={clienti}/>}
@@ -847,7 +850,7 @@ function AppContent(){
    +"@media (prefers-reduced-transparency: reduce){.gl{background:var(--b262019,#262019);backdrop-filter:none;-webkit-backdrop-filter:none}}";
   const voce3={width:"100%",height:44,flex:"none",display:"flex",alignItems:"center",gap:12,padding:"0 13px",boxSizing:"border-box",border:"none",borderRadius:14,cursor:"pointer",fontFamily:"inherit",fontSize:15,textAlign:"left",whiteSpace:"nowrap",position:"relative"};
   const ctl={height:34,padding:"0 12px",borderRadius:11,border:"1px solid color-mix(in srgb,var(--lffe2aa,#ffe2aa) 12%,transparent)",background:"color-mix(in srgb,var(--bffecc8,#ffecc8) 5%,transparent)",color:"var(--tf0cc7c,#f0cc7c)",fontSize:13,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:6};
-  const mostraDestra=largo3D&&page!=="calendario"&&page!=="collaboratori";
+  const mostraDestra=false;
   const tiltOn=!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const muovi=e=>{if(!tiltOn||e.pointerType!=="mouse"||!rif3D.current)return;const x=e.clientX/window.innerWidth-0.5,y=e.clientY/window.innerHeight-0.5;rif3D.current.style.setProperty("--tx",(-y*3).toFixed(2)+"deg");rif3D.current.style.setProperty("--ty",(x*4).toFixed(2)+"deg");};
   const ferma=()=>{if(rif3D.current){rif3D.current.style.setProperty("--tx","0deg");rif3D.current.style.setProperty("--ty","0deg");}};
@@ -860,7 +863,7 @@ function AppContent(){
     <style>{CSS3D}</style>
     <div style={{position:"absolute",inset:0,padding:"22px 24px",boxSizing:"border-box",display:"flex",gap:20}}>
       <div className="lato" style={{position:"relative",flex:"none",width:latoAperto?226:72,zIndex:20}}>
-        <nav className="gl p3 lato" aria-label="Menu" onPointerEnter={e=>{if(e.pointerType==="mouse"&&!latoAperto)setLatoHover(true);}} onPointerLeave={()=>setLatoHover(false)} style={{position:"absolute",top:0,left:0,bottom:0,width:largoL?226:72,boxSizing:"border-box",padding:"16px 10px",display:"flex",flexDirection:"column",gap:4,overflowX:"hidden",overflowY:"auto",transformOrigin:"right center",transform:"perspective(1600px) rotateX(var(--tx,0deg)) rotateY(calc(14deg + var(--ty,0deg))) translateZ(-10px)"}}>
+        <nav className="gl p3 lato" aria-label="Menu" onPointerEnter={e=>{if(e.pointerType==="mouse"&&!latoAperto)setLatoHover(true);}} onPointerLeave={()=>setLatoHover(false)} style={{position:"absolute",top:0,left:0,bottom:0,width:largoL?226:72,boxSizing:"border-box",padding:"16px 10px",display:"flex",flexDirection:"column",gap:4,overflowX:"hidden",overflowY:"auto",transformOrigin:"right center",transform:"perspective(1600px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))"}}>
           <div style={{display:"flex",alignItems:"center",gap:10,height:48,flex:"none",padding:"0 6px",marginBottom:6}}>
             <img src={logoBDT} alt="BDT" style={{height:34,width:"auto",flex:"none"}}/>
             {largoL&&<span style={{whiteSpace:"nowrap",fontFamily:"Georgia,serif",fontSize:15,fontWeight:700,backgroundImage:"linear-gradient(180deg,var(--bf8e9b6,#f8e9b6) 0%,var(--be0b84e,#e0b84e) 40%,var(--bc08f22,#c08f22) 70%,var(--b8a6212,#8a6212) 100%)",WebkitBackgroundClip:"text",backgroundClip:"text",WebkitTextFillColor:"transparent"}}>BDT Gestionale</span>}
@@ -881,7 +884,7 @@ function AppContent(){
           </button>
         </nav>
       </div>
-      <main style={{flex:1,minWidth:0,boxSizing:"border-box",padding:"18px 22px 0",display:"flex",flexDirection:"column",gap:12,position:"relative",borderRadius:26}}>
+      <main style={{flex:1,minWidth:0,boxSizing:"border-box",padding:"18px 22px 0",display:"flex",flexDirection:"column",gap:12,position:"relative",borderRadius:26,transition:"transform 500ms cubic-bezier(0.32,0.72,0,1)",transform:"perspective(2200px) rotateX(calc(var(--tx,0deg) * 0.4)) rotateY(calc(var(--ty,0deg) * 0.4))"}}>
         <div aria-hidden="true" style={{position:"absolute",inset:0,pointerEvents:"none",zIndex:0,borderRadius:26,background:"linear-gradient(180deg,var(--b231c15,#231c15),var(--b17130f,#17130f))",border:"1px solid color-mix(in srgb,var(--lffe2aa,#ffe2aa) 10%,transparent)",boxShadow:"inset 0 1px 0 color-mix(in srgb,var(--lffecc8,#ffecc8) 14%,transparent),0 34px 70px color-mix(in srgb,var(--l000000,#000000) 60%,transparent),0 10px 22px color-mix(in srgb,var(--l000000,#000000) 40%,transparent)"}}/>
         <div style={{position:"relative",zIndex:1,display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,flexWrap:"wrap",flex:"none"}}>
           <div style={{fontSize:13,color:"var(--ta39a8a,#a39a8a)",textTransform:"capitalize"}}>{new Date().toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})} · Anno {anno==="tutti"?"tutti":anno}</div>

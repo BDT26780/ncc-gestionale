@@ -64,9 +64,33 @@ function Commissioni({servizi,setServizi,clienti,driver}){
   });
 
   const invia=(gid,rr,titolo)=>{
-    const tel=telGruppo(gid);if(!tel)return;
+    const tel=telGruppo(gid);
     const msg=["*Commissioni*",titolo,"",...rr.map(s=>"- "+l1(s)+" · "+(s.pickup||"")+" → "+(s.dropoff||"")+" → *"+fmt(val(s))+"*"),"","Totale: *"+fmt(somma(rr))+"*"].join("\n");
-    window.open("https://wa.me/"+tel+"?text="+encodeURIComponent(msg),"_blank");
+    window.open("https://wa.me/"+(tel||"")+"?text="+encodeURIComponent(msg),"_blank");
+  };
+
+  const pdf=async(gid,rr,titolo)=>{
+    const nome=nomeGruppo(gid);
+    const esc=t=>String(t==null?"":t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+    const box=document.createElement("div");
+    box.style.cssText="-webkit-text-size-adjust:none;text-size-adjust:none;width:680px;background:#fff;font-family:Arial,sans-serif;font-size:13px;color:#111;padding:0;margin:0";
+    const td="border-bottom:1px solid #ddd;padding:7px 4px;vertical-align:top";const th="text-align:left;border-bottom:2px solid #111;padding:7px 4px";
+    box.innerHTML='<div style="font-size:20px;font-weight:700;margin-bottom:4px">Riepilogo commissioni</div><div style="font-size:15px;margin-bottom:2px">'+esc(nome)+'</div><div style="color:#555;margin-bottom:16px">'+esc(titolo)+'</div>'
+      +'<table style="width:100%;border-collapse:collapse"><thead><tr><th style="'+th+'">Servizio</th><th style="'+th+'">Tratta</th><th style="'+th+';text-align:right">Commissione</th></tr></thead><tbody>'
+      +rr.map(x=>'<tr><td style="'+td+'">'+esc(l1(x))+'</td><td style="'+td+'">'+esc((x.pickup||"")+" → "+(x.dropoff||""))+'</td><td style="'+td+';text-align:right;white-space:nowrap">'+esc(fmt(val(x)))+'</td></tr>').join("")
+      +'</tbody></table><div style="text-align:right;font-size:16px;font-weight:700;margin-top:14px">Totale '+esc(fmt(somma(rr)))+'</div>';
+    const wrap=document.createElement("div");wrap.style.cssText="position:fixed;left:-10000px;top:0";wrap.appendChild(box);document.body.appendChild(wrap);
+    try{
+      const html2pdf=(await import("html2pdf.js")).default;
+      await new Promise(r=>setTimeout(r,200));
+      const fn="Commissioni_"+String(nome).replace(/[^A-Za-z0-9]+/g,"_")+"_"+today()+".pdf";
+      const blob=await html2pdf().set({margin:[15,15,15,15],filename:fn,image:{type:"jpeg",quality:0.95},html2canvas:{scale:2,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:["tr"]}}).from(box).outputPdf("blob");
+      const file=new File([blob],fn,{type:"application/pdf"});
+      let fatto=false;
+      if(navigator.maxTouchPoints>1&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});fatto=true;}catch(e){if(e&&e.name==="AbortError")fatto=true;}}
+      if(!fatto){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();}
+    }catch(e){console.error("Errore PDF commissioni:",e);setErr("PDF non riuscito: riprova.");}
+    finally{wrap.remove();}
   };
 
   const T=ric?{tot:"Ti devono i collaboratori",col:"#7fc99a",da:"Da ricevere",vuoto:"Nessuno ti deve commissioni",vuotoSt:"Nessuna commissione incassata negli ultimi 13 mesi",hint:"Tocca le commissioni che ti hanno pagato",az:"Segna incassate",fatte:["commissione incassata","commissioni incassate"],tit:"Da pagare"}
@@ -100,7 +124,7 @@ function Commissioni({servizi,setServizi,clienti,driver}){
           <span style={{flex:1,minWidth:0}}><span style={{display:"block",fontSize:14}}>{l1(s)}</span><span style={{display:"block",fontSize:12,color:"var(--ta39a8a,#a39a8a)",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{l2(s)}</span></span>
           <span style={{fontSize:14,fontWeight:600}}>{fmt(val(s))}</span>
         </button>)}
-        {telGruppo(g.id)&&<div style={{display:"flex",justifyContent:"flex-end",padding:"8px 12px",borderTop:"1px solid var(--l2e271e,#2e271e)"}}><button onClick={()=>invia(g.id,g.rr,T.tit)} style={{background:"none",border:"none",color:"var(--t7fc99a,#7fc99a)",fontSize:13,cursor:"pointer"}}>Invia riepilogo</button></div>}
+        <div style={{display:"flex",justifyContent:"flex-end",gap:16,padding:"8px 12px",borderTop:"1px solid var(--l2e271e,#2e271e)"}}><button onClick={()=>pdf(g.id,g.rr,T.tit)} style={{background:"none",border:"none",color:"var(--tf0cc7c,#f0cc7c)",fontSize:13,cursor:"pointer"}}>PDF</button><button onClick={()=>invia(g.id,g.rr,T.tit)} style={{background:"none",border:"none",color:"var(--t7fc99a,#7fc99a)",fontSize:13,cursor:"pointer"}}>Invia riepilogo</button></div>
       </div>;})}
       {gruppi.length>0&&<div style={{textAlign:"center",fontSize:12,color:"var(--ta39a8a,#a39a8a)"}}>{T.hint}</div>}
     </>}
@@ -126,7 +150,7 @@ function Commissioni({servizi,setServizi,clienti,driver}){
               <span style={{fontSize:13}}>{fmt(val(s))}</span>
             </button>)}
             <div style={{display:"flex",justifyContent:"flex-end",gap:16,padding:"8px 12px",borderTop:"1px solid var(--l2e271e,#2e271e)"}}>
-              {telGruppo(P.gid)&&<button onClick={()=>invia(P.gid,P.rr,(ric?"Incassate il ":"Pagate il ")+fmtD(P.d))} style={{background:"none",border:"none",color:"var(--t7fc99a,#7fc99a)",fontSize:13,cursor:"pointer"}}>Invia riepilogo</button>}
+              <button onClick={()=>pdf(P.gid,P.rr,(ric?"Incassate il ":"Pagate il ")+fmtD(P.d))} style={{background:"none",border:"none",color:"var(--tf0cc7c,#f0cc7c)",fontSize:13,cursor:"pointer"}}>PDF</button>{<button onClick={()=>invia(P.gid,P.rr,(ric?"Incassate il ":"Pagate il ")+fmtD(P.d))} style={{background:"none",border:"none",color:"var(--t7fc99a,#7fc99a)",fontSize:13,cursor:"pointer"}}>Invia riepilogo</button>}
               <button onClick={()=>{const q=P.rr.filter(s=>selS[s.id]);salva((q.length?q:P.rr).map(s=>s.id),null);setSelS({});}} style={{background:"none",border:"none",color:"var(--te8826b,#e8826b)",fontSize:13,cursor:"pointer"}}>{P.rr.some(s=>selS[s.id])?"Annulla selezionate ("+P.rr.filter(s=>selS[s.id]).length+")":"Annulla tutto il pagamento"}</button>
             </div>
           </>}
