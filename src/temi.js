@@ -53,7 +53,11 @@ export const TEMI={
 "--l8c877c": "#828286",
 "--lbbbbbb": "#bababc",
 "--lcccccc": "#cbcbcd",
-"--ldddddd": "#dcdcde"
+"--ldddddd": "#dcdcde",
+"--td9d1c2": "#d1d1d6",
+"--tf7dc9e": "#f7dc9e",
+"--bb07a34": "#3a3a44",
+"--b78542c": "#2c2c34"
 },
 "blu": {
 "--t0b0906": "#06070b",
@@ -111,7 +115,10 @@ export const TEMI={
 "--l8c877c": "#757e93",
 "--lbbbbbb": "#b3b7c3",
 "--lcccccc": "#c6c9d2",
-"--ldddddd": "#d9dbe1"
+"--ldddddd": "#d9dbe1",
+"--td9d1c2": "#cdd3e0",
+"--bb07a34": "#2a3a66",
+"--b78542c": "#1f2b4d"
 },
 "chiaro": {
 "--b000000": "rgba(255,240,244,0.70)",
@@ -218,10 +225,13 @@ export const TEMI={
 "--tf2d998": "#97710c",
 "--tf2efe8": "#201316",
 "--tf59e0b": "#a36700",
-"--tf7dc9e": "#9e7006",
+"--tf7dc9e": "#6e1530",
 "--tf97316": "#a34300",
 "--tffcf4d": "#a37700",
-"--tffffff": "#201316"
+"--tffffff": "#201316",
+"--td9d1c2": "#3a2a30",
+"--bb07a34": "#8a2c44",
+"--b78542c": "#b35d70"
 }
 };
 export const SFONDI={"marrone": "#15120f", "grafite": "#111114", "blu": "#0f1320", "chiaro": "#e9cfd3"};
