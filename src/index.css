@@ -137,22 +137,28 @@ input,select,textarea{color-scheme:dark}
 html,:root{background:var(--b15120f,#15120f)}
 #root{width:100%!important;max-width:100%!important;border-inline:none!important}
 
-/* ===== Tema Blu Milano: solo Mac e iPad (cornice desktop) ===== */
+/* ===== Stile nuovo (onde, vetro, oro) su tutti i temi: solo Mac e iPad ===== */
 .lgSub{display:none}
-html[data-tema="milano"] .dskBg{background:radial-gradient(40% 50% at 0% 100%,rgba(57,110,220,.45),transparent 70%),radial-gradient(35% 45% at 100% 100%,rgba(245,190,90,.40),transparent 70%),#06152f!important}
-html[data-tema="milano"] .dskBg>.fin{background:linear-gradient(rgba(6,14,34,.08),rgba(6,14,34,.08)),url(/sfondo-milano.jpg) center bottom/cover no-repeat,#0a1a3a!important;border-color:rgba(170,195,255,.24)!important}
-html[data-tema="milano"] .dskBg nav.lat{background:rgba(8,18,42,.38)!important;border-right-color:rgba(170,195,255,.14)!important}
-html[data-tema="milano"] .lgD{height:58px!important;margin-bottom:12px!important}
-html[data-tema="milano"] .lgD img{height:42px!important}
-html[data-tema="milano"] .lgD span{font-size:16px!important;line-height:1.15}
-html[data-tema="milano"] .lgSub{display:block;font:500 10.5px -apple-system,system-ui,sans-serif;color:#aab9d5;letter-spacing:0}
-html[data-tema="milano"] .dskBg .sb:not([aria-label="Esci"]){height:42px!important;border-radius:12px!important;font-size:14.5px!important;color:#e6ebf6!important}
-html[data-tema="milano"] .dskBg .sb.att{height:42px!important;background:linear-gradient(90deg,rgba(240,200,110,.42),rgba(170,130,60,.20))!important;border:1px solid rgba(250,215,140,.55)!important;color:#fff!important;box-shadow:0 0 22px rgba(240,190,90,.22),inset 0 1px 0 rgba(255,240,205,.35)}
-html[data-tema="milano"] .dskBg .sb.att .sbi{color:#2a1c06;background:linear-gradient(160deg,#ffe3a0,#d9a443);border-radius:8px;padding:4px;margin-left:-4px}
-html[data-tema="milano"] .hdrD{background:transparent!important;border-bottom-color:transparent!important;height:64px!important}
-html[data-tema="milano"] .hdrD .ctl,html[data-tema="milano"] .hdrD>div>div{height:38px!important;border-radius:13px!important;border:1px solid rgba(170,195,255,.22)!important;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)!important;padding:0 14px!important;color:#eef2fb}
-html[data-tema="milano"] .hdrD .ctl.oroD{background:linear-gradient(180deg,#ffe19a,#efc062)!important;border:none!important;color:#1a1408!important;box-shadow:0 4px 18px rgba(240,190,90,.30),inset 0 1px 0 rgba(255,255,255,.5)!important}
-@media (prefers-reduced-transparency: reduce){html[data-tema="milano"] .dskBg nav.lat{background:#0b1a3a!important}}
+html[data-tema]{--onde:none;--ondeBg:#100d0b;--glowA:transparent;--glowB:transparent;--latBg:rgba(0,0,0,.3);--latBd:rgba(255,255,255,.1);--sbTx:#eee;--sub:#aaa;--ctlBd:rgba(255,255,255,.2);--ctlTx:#eee;--ctlA:rgba(255,255,255,.10);--ctlB:rgba(255,255,255,.03);--winBd:rgba(255,255,255,.2);--attTx:#fff;--velo:rgba(0,0,0,.08)}
+html[data-tema="milano"]{--onde:url(/sfondo-milano.jpg);--ondeBg:#06152f;--glowA:rgba(57,110,220,.45);--glowB:rgba(245,190,90,.40);--latBg:rgba(8,18,42,.38);--latBd:rgba(170,195,255,.14);--sbTx:#e6ebf6;--sub:#aab9d5;--ctlBd:rgba(170,195,255,.22);--ctlTx:#eef2fb;--winBd:rgba(170,195,255,.24);--velo:rgba(6,14,34,.08)}
+html[data-tema="marrone"]{--onde:url(/sfondo-marrone.jpg);--ondeBg:#16100b;--glowA:rgba(200,140,60,.35);--glowB:rgba(245,190,90,.40);--latBg:rgba(22,15,9,.40);--latBd:rgba(255,226,170,.14);--sbTx:#efe6d6;--sub:#b9ab92;--ctlBd:rgba(255,226,170,.22);--ctlTx:#f2ead9;--winBd:rgba(255,226,170,.22);--velo:rgba(20,14,8,.08)}
+html[data-tema="grafite"]{--onde:url(/sfondo-grafite.jpg);--ondeBg:#111113;--glowA:rgba(170,175,190,.25);--glowB:rgba(240,205,140,.32);--latBg:rgba(14,14,16,.40);--latBd:rgba(255,255,255,.12);--sbTx:#ececef;--sub:#a8a8b0;--ctlBd:rgba(255,255,255,.20);--ctlTx:#f0f0f3;--winBd:rgba(255,255,255,.20);--velo:rgba(10,10,12,.08)}
+html[data-tema="blu"]{--onde:url(/sfondo-blu.jpg);--ondeBg:#0d1322;--glowA:rgba(90,130,210,.35);--glowB:rgba(240,190,100,.35);--latBg:rgba(12,18,32,.40);--latBd:rgba(170,195,255,.14);--sbTx:#e4e9f3;--sub:#a3aec4;--ctlBd:rgba(170,195,255,.22);--ctlTx:#eef1f7;--winBd:rgba(170,195,255,.22);--velo:rgba(10,14,26,.08)}
+html[data-tema="chiaro"]{--onde:url(/sfondo-chiaro.jpg);--ondeBg:#e6cfd3;--glowA:rgba(255,255,255,.6);--glowB:rgba(240,200,140,.45);--latBg:rgba(255,255,255,.42);--latBd:rgba(90,40,50,.14);--sbTx:#3a242a;--sub:#7a5a62;--ctlBd:rgba(90,40,50,.20);--ctlTx:#3a242a;--ctlA:rgba(255,255,255,.75);--ctlB:rgba(255,255,255,.45);--winBd:rgba(90,40,50,.18);--attTx:#2a1c06;--velo:rgba(255,255,255,.10)}
+html[data-tema] .dskBg{background:radial-gradient(40% 50% at 0% 100%,var(--glowA),transparent 70%),radial-gradient(35% 45% at 100% 100%,var(--glowB),transparent 70%),var(--ondeBg)!important}
+html[data-tema] .dskBg>.fin{background:linear-gradient(var(--velo),var(--velo)),var(--onde) center bottom/cover no-repeat,var(--ondeBg)!important;border-color:var(--winBd)!important}
+html[data-tema] .dskBg nav.lat{background:var(--latBg)!important;border-right-color:var(--latBd)!important}
+html[data-tema] .lgD{height:58px!important;margin-bottom:12px!important}
+html[data-tema] .lgD img{height:42px!important}
+html[data-tema] .lgD span{font-size:16px!important;line-height:1.15}
+html[data-tema] .lgSub{display:block;font:500 10.5px -apple-system,system-ui,sans-serif;color:var(--sub);letter-spacing:0}
+html[data-tema] .dskBg .sb:not([aria-label="Esci"]){height:42px!important;border-radius:12px!important;font-size:14.5px!important;color:var(--sbTx)!important}
+html[data-tema] .dskBg .sb.att{height:42px!important;background:linear-gradient(90deg,rgba(240,200,110,.42),rgba(170,130,60,.20))!important;border:1px solid rgba(250,215,140,.55)!important;color:var(--attTx)!important;box-shadow:0 0 22px rgba(240,190,90,.22),inset 0 1px 0 rgba(255,240,205,.35)}
+html[data-tema] .dskBg .sb.att .sbi{color:#2a1c06;background:linear-gradient(160deg,#ffe3a0,#d9a443);border-radius:8px;padding:4px;margin-left:-4px}
+html[data-tema] .hdrD{background:transparent!important;border-bottom-color:transparent!important;height:64px!important}
+html[data-tema] .hdrD .ctl,html[data-tema] .hdrD>div>div{height:38px!important;border-radius:13px!important;border:1px solid var(--ctlBd)!important;background:linear-gradient(180deg,var(--ctlA),var(--ctlB))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)!important;padding:0 14px!important;color:var(--ctlTx)}
+html[data-tema] .hdrD .ctl.oroD{background:linear-gradient(180deg,#ffe19a,#efc062)!important;border:none!important;color:#1a1408!important;box-shadow:0 4px 18px rgba(240,190,90,.30),inset 0 1px 0 rgba(255,255,255,.5)!important}
+@media (prefers-reduced-transparency: reduce){html[data-tema] .dskBg nav.lat{background:var(--ondeBg)!important}}
 
 /* Blu Milano: i servizi pagati non vengono sbiaditi troppo */
 html[data-tema="milano"] [id^="srv-"]{opacity:.95!important}
