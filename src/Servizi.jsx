@@ -223,7 +223,7 @@ function Servizi({servizi,setServizi,clienti,driver,anno,bozza,onBozzaUsata,apri
               <div style={{color:"var(--te6e0d4,#e6e0d4)",fontSize:15,fontWeight:600,marginTop:3}}>{fmtD(s.data)} {s.ora} — {s.nomeUtente||"—"}</div>
               <div style={{color:"var(--ta39a8a,#a39a8a)",fontSize:13}}><span style={{fontWeight:700,color:"var(--tf0cc7c,#f0cc7c)",fontSize:15}}>{cli?.nome||"—"}</span> · <span style={{color:col}}>{drv?.nome||"—"} {drv?.targa&&"("+drv.targa+")"}</span></div>
               <div style={{color:"var(--ta39a8a,#a39a8a)",fontSize:13}}>{s.tratte&&s.tratte.length?s.tratte.map((t,i)=><div key={t.id||i}>{descrVoce(t)}</div>):[s.pickup,s.dropoff].filter(Boolean).join(" → ")}</div>
-              {(s.passeggeri>1||s.bagagli)&&<div style={{color:"var(--ta39a8a,#a39a8a)",fontSize:11}}>👥 {s.passeggeri||1} pax {s.bagagli?"· 🧳 "+s.bagagli+" bag":""}</div>}
+              {(s.passeggeri>1||parseInt(s.bagagli)>0)&&<div style={{color:"var(--ta39a8a,#a39a8a)",fontSize:11}}>👥 {s.passeggeri||1} pax {s.bagagli?"· 🧳 "+s.bagagli+" bag":""}</div>}
               {telefoniDi(s).length>0&&<div style={{color:"var(--ta39a8a,#a39a8a)",fontSize:11}}>Pass. WA: {telefoniDi(s).join(" · ")}</div>}
               {s.dataPagamento&&<div style={{color:"var(--t5a564e,#5a564e)",fontSize:11}}>Pagato {fmtD(s.dataPagamento)} · {s.metodoPagamento}</div>}
             </div>
