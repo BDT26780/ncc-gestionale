@@ -65,6 +65,73 @@ export const TEMI={
 "--hov": "rgba(255,255,255,0.06)",
 "--selt": "#ffffff"
 },
+"milano": {
+"--t0b0906": "#06070b",
+"--t0e0b08": "#07090f",
+"--t111111": "#0c0f16",
+"--t5a564e": "#39486f",
+"--t666666": "#455887",
+"--t8c877c": "#757e93",
+"--ta39a8a": "#8a91a3",
+"--tb5ac9c": "#9ea4b3",
+"--te6e0d4": "#d9dbe1",
+"--tf0f2f5": "#f1f2f4",
+"--tf2efe8": "#ebecef",
+"--b0b0906": "#071225",
+"--b0e0b08": "#091429",
+"--b100d0b": "#09162d",
+"--b111111": "#0a1934",
+"--b15110d": "#0a1934",
+"--b15120f": "#0b1a35",
+"--b16120d": "#0a1934",
+"--b17130f": "#0b1a37",
+"--b1a1410": "#0c1c3b",
+"--b1a1612": "#0c1d3c",
+"--b1c1611": "#0c1e3d",
+"--b1d1813": "#0d1f40",
+"--b201a14": "#0d2043",
+"--b221c15": "#0e2145",
+"--b231c15": "#091732",
+"--b231d17": "#0e2248",
+"--b262019": "#0f254e",
+"--b28211a": "#10264f",
+"--b2a2218": "#10264f",
+"--b2a231c": "#102753",
+"--b2c2319": "#102751",
+"--b2e271e": "#122b58",
+"--b3a3127": "#15336b",
+"--b3a3226": "#153369",
+"--b3b2f21": "#143166",
+"--ba39a8a": "#7591c4",
+"--beeeeee": "#f1f4f9",
+"--bf0f0f0": "#f1f4f9",
+"--bf2efe8": "#f1f4f9",
+"--bf5f5f5": "#f1f4f9",
+"--l111111": "#060e1d",
+"--l222222": "#0a1c3c",
+"--l2a231c": "#0b1d3e",
+"--l2e271e": "#0c1f43",
+"--l333333": "#102a5a",
+"--l3a3020": "#0f254f",
+"--l3a3226": "#102854",
+"--l444444": "#153879",
+"--l4a3d2a": "#112f67",
+"--l5a564e": "#1a4595",
+"--l7d6744": "#1f4faa",
+"--l8c877c": "#5a7bb9",
+"--lbbbbbb": "#aabbda",
+"--lcccccc": "#c3cfe5",
+"--ldddddd": "#dce3f0",
+"--td9d1c2": "#cdd3e0",
+"--bb07a34": "#153b81",
+"--b78542c": "#102c61",
+"--b000000": "#040b17",
+"--b13221a": "#1c3227",
+"--b1a2a1e": "#243a29",
+"--sel": "rgba(240,200,110,0.30)",
+"--hov": "rgba(160,190,255,0.08)",
+"--selt": "#ffffff"
+},
 "blu": {
 "--t0b0906": "#06070b",
 "--t0e0b08": "#07090f",
@@ -277,13 +344,14 @@ export const TEMI={
 "--b3b2f21": "#4b3c2a"
 }
 };
-export const SFONDI={"marrone": "#221c16", "grafite": "#1f1f22", "blu": "#161c2c", "chiaro": "#e9cfd3"};
-export const NOMI_TEMI=[["marrone","Marrone"],["grafite","Grafite"],["blu","Blu notte"],["chiaro","Chiaro"]];
+export const SFONDI={"marrone": "#221c16", "grafite": "#1f1f22", "blu": "#161c2c", "chiaro": "#e9cfd3", "milano": "#06152f"};
+export const NOMI_TEMI=[["marrone","Marrone"],["grafite","Grafite"],["blu","Blu notte"],["milano","Blu Milano"],["chiaro","Chiaro"]];
 export function applicaTema(t){
   const r=document.documentElement;
   Object.values(TEMI).forEach(o=>Object.keys(o).forEach(k=>r.style.removeProperty(k)));
   const o=TEMI[t]||{};Object.entries(o).forEach(([k,v])=>r.style.setProperty(k,v));
   r.style.colorScheme=t==="chiaro"?"light":"dark";
+  r.dataset.tema=t;
   document.body.style.background=SFONDI[t]||SFONDI.marrone;
   try{localStorage.setItem("temaColori",t);}catch(e){}
 }

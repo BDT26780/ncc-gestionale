@@ -52,7 +52,7 @@ function Impostazioni({regole,setRegole,sugg,setSugg,onClose}){
     <div style={{height:1,background:"var(--b2e271e,#2e271e)",margin:"18px 0 14px"}}/>
     <div style={{fontSize:15,fontWeight:600,marginBottom:8}}>Colori</div>
     <div style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:8,marginBottom:4}}>
-      {NOMI_TEMI.map(([k,l])=>{const att=tema===k;const sf={marrone:"#262019",grafite:"#1c1c1f",blu:"#1a1f2e",chiaro:"#ffffff"}[k];const tx=k==="chiaro"?"#1f1a14":"#f2efe8";return <button key={k} onClick={()=>{applicaTema(k);setTema(k);}} aria-pressed={att} style={{padding:"10px 6px",borderRadius:12,border:att?"2px solid var(--lf0cc7c,#f0cc7c)":"1px solid var(--l4a3d2a,#4a3d2a)",background:sf,color:tx,cursor:"pointer",fontFamily:"inherit",display:"flex",flexDirection:"column",alignItems:"center",gap:6}}>
+      {NOMI_TEMI.map(([k,l])=>{const att=tema===k;const sf={marrone:"#262019",grafite:"#1c1c1f",blu:"#1a1f2e",chiaro:"#ffffff",milano:"#0b2854"}[k];const tx=k==="chiaro"?"#1f1a14":"#f2efe8";return <button key={k} onClick={()=>{applicaTema(k);setTema(k);}} aria-pressed={att} style={{padding:"10px 6px",borderRadius:12,border:att?"2px solid var(--lf0cc7c,#f0cc7c)":"1px solid var(--l4a3d2a,#4a3d2a)",background:sf,color:tx,cursor:"pointer",fontFamily:"inherit",display:"flex",flexDirection:"column",alignItems:"center",gap:6}}>
         <span style={{display:"flex",gap:3}}>{["#f0cc7c","#7fc99a","#e8826b"].map(c=><span key={c} style={{width:10,height:10,borderRadius:5,background:k==="chiaro"?{"#f0cc7c":"#9a7420","#7fc99a":"#2f8a55","#e8826b":"#c4492f"}[c]:c}}/>)}</span>
         <span style={{fontSize:12,fontWeight:att?700:500}}>{l}</span></button>;})}
     </div>

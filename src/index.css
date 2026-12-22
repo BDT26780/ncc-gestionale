@@ -136,3 +136,20 @@ input,select,textarea{color-scheme:dark}
 /* niente bordi bianchi ai lati */
 html,:root{background:var(--b15120f,#15120f)}
 #root{width:100%!important;max-width:100%!important;border-inline:none!important}
+
+/* ===== Tema Blu Milano: solo Mac e iPad (cornice desktop) ===== */
+.lgSub{display:none}
+html[data-tema="milano"] .dskBg{background:radial-gradient(40% 50% at 0% 100%,rgba(57,110,220,.45),transparent 70%),radial-gradient(35% 45% at 100% 100%,rgba(245,190,90,.40),transparent 70%),#06152f!important}
+html[data-tema="milano"] .dskBg>.fin{background:linear-gradient(rgba(6,14,34,.08),rgba(6,14,34,.08)),url(/sfondo-milano.jpg) center bottom/cover no-repeat,#0a1a3a!important;border-color:rgba(170,195,255,.24)!important}
+html[data-tema="milano"] .dskBg nav.lat{background:rgba(8,18,42,.38)!important;border-right-color:rgba(170,195,255,.14)!important}
+html[data-tema="milano"] .lgD{height:58px!important;margin-bottom:12px!important}
+html[data-tema="milano"] .lgD img{height:42px!important}
+html[data-tema="milano"] .lgD span{font-size:16px!important;line-height:1.15}
+html[data-tema="milano"] .lgSub{display:block;font:500 10.5px -apple-system,system-ui,sans-serif;color:#aab9d5;letter-spacing:0}
+html[data-tema="milano"] .dskBg .sb:not([aria-label="Esci"]){height:42px!important;border-radius:12px!important;font-size:14.5px!important;color:#e6ebf6!important}
+html[data-tema="milano"] .dskBg .sb.att{height:42px!important;background:linear-gradient(90deg,rgba(240,200,110,.42),rgba(170,130,60,.20))!important;border:1px solid rgba(250,215,140,.55)!important;color:#fff!important;box-shadow:0 0 22px rgba(240,190,90,.22),inset 0 1px 0 rgba(255,240,205,.35)}
+html[data-tema="milano"] .dskBg .sb.att .sbi{color:#2a1c06;background:linear-gradient(160deg,#ffe3a0,#d9a443);border-radius:8px;padding:4px;margin-left:-4px}
+html[data-tema="milano"] .hdrD{background:transparent!important;border-bottom-color:transparent!important;height:64px!important}
+html[data-tema="milano"] .hdrD .ctl,html[data-tema="milano"] .hdrD>div>div{height:38px!important;border-radius:13px!important;border:1px solid rgba(170,195,255,.22)!important;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.10)!important;padding:0 14px!important;color:#eef2fb}
+html[data-tema="milano"] .hdrD .ctl.oroD{background:linear-gradient(180deg,#ffe19a,#efc062)!important;border:none!important;color:#1a1408!important;box-shadow:0 4px 18px rgba(240,190,90,.30),inset 0 1px 0 rgba(255,255,255,.5)!important}
+@media (prefers-reduced-transparency: reduce){html[data-tema="milano"] .dskBg nav.lat{background:#0b1a3a!important}}
