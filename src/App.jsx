@@ -851,7 +851,7 @@ function AppContent(){
   const voce3={width:"100%",height:44,flex:"none",display:"flex",alignItems:"center",gap:12,padding:"0 13px",boxSizing:"border-box",border:"none",borderRadius:14,cursor:"pointer",fontFamily:"inherit",fontSize:15,textAlign:"left",whiteSpace:"nowrap",position:"relative"};
   const ctl={height:34,padding:"0 12px",borderRadius:11,border:"1px solid color-mix(in srgb,var(--lffe2aa,#ffe2aa) 12%,transparent)",background:"color-mix(in srgb,var(--bffecc8,#ffecc8) 5%,transparent)",color:"var(--tf0cc7c,#f0cc7c)",fontSize:13,cursor:"pointer",fontFamily:"inherit",display:"flex",alignItems:"center",gap:6};
   const mostraDestra=false;
-  const tiltOn=!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const tiltOn=false;
   const muovi=e=>{if(!tiltOn||e.pointerType!=="mouse"||!rif3D.current)return;const x=e.clientX/window.innerWidth-0.5,y=e.clientY/window.innerHeight-0.5;rif3D.current.style.setProperty("--tx",(-y*3).toFixed(2)+"deg");rif3D.current.style.setProperty("--ty",(x*4).toFixed(2)+"deg");};
   const ferma=()=>{if(rif3D.current){rif3D.current.style.setProperty("--tx","0deg");rif3D.current.style.setProperty("--ty","0deg");}};
   const sezione=(titolo,destraTxt,corpo,extra)=><section className="gl" style={{padding:"16px 18px",...(extra||{})}}>
