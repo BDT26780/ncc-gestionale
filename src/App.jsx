@@ -860,7 +860,7 @@ function AppContent(){
 
 
   const CSSW=".sb{transition:background 160ms ease,color 160ms ease,transform 100ms ease-out}.sb:active{transform:scale(0.97)}.sb .sbi,.sb .sbt{transition:transform 220ms cubic-bezier(0.32,0.72,0,1)}.sb .sbt{transform-origin:left center}"
-   +"@media (hover:hover){.sb:not(.att):hover{background:color-mix(in srgb,var(--bf0cc7c,#f0cc7c) 10%,transparent)!important;color:var(--tf7dc9e,#f7dc9e)!important}.sb:hover .sbi{transform:scale(1.18)}.sb:hover .sbt{transform:translateX(2px) scale(1.05)}.ctl:hover{background:color-mix(in srgb,var(--bffecc8,#ffecc8) 10%,transparent)!important}}"
+   +"@media (hover:hover){.sb:not(.att):hover{background:var(--hov,color-mix(in srgb,var(--bf0cc7c,#f0cc7c) 10%,transparent))!important;color:var(--tf7dc9e,#f7dc9e)!important}.sb:hover .sbi{transform:scale(1.18)}.sb:hover .sbt{transform:translateX(2px) scale(1.05)}.ctl:hover{background:color-mix(in srgb,var(--bffecc8,#ffecc8) 10%,transparent)!important}}"
    +".ctl{transition:background 160ms ease,transform 100ms ease-out}.ctl:active{transform:scale(0.96)}"
    +"@keyframes pgIn{from{opacity:0;transform:translateY(8px)}}.pgIn{animation:pgIn 380ms cubic-bezier(0.32,0.72,0,1) backwards}"
    +".fin{transition:transform 600ms cubic-bezier(0.32,0.72,0,1)}.lat{transition:width 360ms cubic-bezier(0.32,0.72,0,1),box-shadow 200ms ease}"
@@ -878,7 +878,7 @@ function AppContent(){
             <img src={logoBDT} alt="BDT" style={{height:30,width:"auto",flex:"none"}}/>
             {largoW&&<span style={{whiteSpace:"nowrap",fontFamily:"Georgia,serif",fontSize:15,fontWeight:700,color:"var(--tf0cc7c,#f0cc7c)",letterSpacing:-0.2}}>BDT Gestionale</span>}
           </div>
-          {NAV.map(n=>{const att=page===n.id;return <button key={n.id} className={"sb"+(att?" att":"")} onClick={()=>vai3(n.id)} aria-label={n.l} aria-current={att?"page":undefined} title={largoW?undefined:n.l} style={{...vS,background:att?"color-mix(in srgb,var(--bf0cc7c,#f0cc7c) 17%,transparent)":"none",color:att?"var(--tf0cc7c,#f0cc7c)":"var(--td9d1c2,#d9d1c2)",fontWeight:att?600:450}}>
+          {NAV.map(n=>{const att=page===n.id;return <button key={n.id} className={"sb"+(att?" att":"")} onClick={()=>vai3(n.id)} aria-label={n.l} aria-current={att?"page":undefined} title={largoW?undefined:n.l} style={{...vS,background:att?"var(--sel,color-mix(in srgb,var(--bf0cc7c,#f0cc7c) 17%,transparent))":"none",color:att?"var(--selt,var(--tf0cc7c,#f0cc7c))":"var(--td9d1c2,#d9d1c2)",fontWeight:att?600:450}}>
             <span className="sbi" style={{display:"flex",flex:"none",position:"relative"}}><Ic n={n.i} z={18}/>{!largoW&&n.badge>0&&<span style={{position:"absolute",top:-3,right:-4,width:8,height:8,borderRadius:4,background:"var(--bd9634b,#d9634b)"}}/>}</span>
             {largoW&&<span className="sbt" style={{flex:1,overflow:"hidden",textOverflow:"ellipsis"}}>{n.l}</span>}
             {largoW&&n.badge>0&&<span style={{minWidth:20,height:20,boxSizing:"border-box",padding:"0 6px",borderRadius:10,background:"var(--bd9634b,#d9634b)",color:"#fff",fontSize:11,fontWeight:700,lineHeight:"20px",textAlign:"center"}}>{n.badge}</span>}
